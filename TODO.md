@@ -1,0 +1,28 @@
+# TODO
+
+Actions correctives priorisées pour l'état actuel du fork JMR (migration Godot 4.7).
+
+## P1 — Bloquant : le projet ne s'exécute pas en Godot 4.7
+
+- T1. Migrer les 35 scripts `.gd` utilisant `export(...)`/`onready`/`setget`/`yield`/`tool` vers la syntaxe Godot 4 (`@export`, `@onready`, accesseurs, `await`, `@tool`).
+- T2. Corriger les 25 scripts `extends` de classes Godot 3 (`Spatial`, `KinematicBody`, …), en commençant par `world_object.gd` puis leurs dérivés (`Player.gd`, `Rail.gd`, `Wagon.gd`).
+- T3. Migrer les 61 scènes contenant des types Godot 3 (`Spatial`, `SpatialMaterial`, `StreamTexture`) vers leurs équivalents Godot 4 (`Node3D`, `StandardMaterial3D`, …).
+- T4. Valider l'absence d'erreurs de parsing et de chargement en exécutant Godot 4.7 headless (`--check-only` puis `--quit-after` sur chaque scène) et corriger les erreurs remontées.
+- T5. Revérifier la configuration d'entrée et de rendu de `project.godot` pour Godot 4.7 et contrôler le mapping des actions `[input]` au premier lancement.
+- T6. Realigner la CI d'export et `export_presets.cfg` sur Godot 4.7 stable (`GODOT_VERSION` dans `export.yml`, caches, presets) et produire un export de contrôle.
+
+## P2 — Hygiène du dépôt et qualité
+
+- T7. Ajouter `src/.godot/` au `.gitignore` et retirer les règles de cache Godot 3 sans objet (`src/.import/`, `*.csv.import`, `*.translation`).
+- T8. Mettre sous version Git les 187 fichiers `.uid` générés par Godot 4.4+.
+- T9. Ajouter un job CI de validation headless (import + `--check-only` + smoke-run) pour bloquer toute régression de scripts sur `master`.
+- T10. Initialiser une suite de tests reproductibles (gdUnit4) et couvrir en priorité les modules métier (`Math`, `Player`, `Rail`, `Signal`, PZB/SiFa).
+- T11. Corriger les chemins et la terminologie obsolètes dans `Documentation/LibreTrainSim_Trains.md` et `src/README.gd` (chemins `addons/Libre_Train_Sim_Editor/` supprimés, noms Godot 4).
+- T12. Isoler la migration dans un commit dédié avec message descriptif et renseigner `version/label`/`version/commit`.
+
+## P3 — Dette technique et maintenance
+
+- T13. Déplacer la logique de simulation dépendante du frame rate vers `_physics_process` dans les modules de conduite (Player, Wagon, Rail).
+- T14. Supprimer le code mort et les exemples Godot 3 restants (exemples d'addons, `Test.wav`/`Test.ogg`, utilitaires inutilisés).
+- T15. Uniformiser le style GDScript (indentation 4 espaces, typage des signatures, `@onready`) sur les fichiers migrés.
+- T16. Purger `src/.godot/` et tout artefact de cache avant engagement, et documenter la procédure de build/run Godot 4.7.

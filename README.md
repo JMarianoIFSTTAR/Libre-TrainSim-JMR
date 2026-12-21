@@ -33,3 +33,29 @@ Fork and clone the repository. Install the latest version of [Godot](https://god
 - Google Play: <https://play.google.com/store/apps/details?id=org.godotengine.libretrainsim>
 - Flathub: <https://flathub.org/apps/details/org.libretrainsim.Libre-TrainSim>
 - Discord: <https://discord.gg/AQdAtZZ>
+
+---
+
+## Développement (fork JMR)
+
+### Objet
+
+Fork de démonstration/expérimentation de Libre Train Sim (simulateur de conduite ferroviaire sous Godot, licence GPLv3). L'objectif de développement actuel du fork est la **migration du moteur Godot 3.6 vers Godot 4.7** puis la mise en place d'une chaîne de validation reproductible.
+
+### Structure
+
+- `src/` — projet Godot (config `project.godot`, scènes `.tscn`, scripts `.gd`, ressources).
+  - `src/Data/Scripts/` — logique de jeu (`Player.gd`, `Rail.gd`, `Wagon.gd`, singletons `Math`/`Root`/`ContentLoader`…).
+  - `src/Editor/` — éditeur de voie intégré (8 000+ lignes GDScript).
+  - `src/Trains/JFR1/` — unique train suivi (l'exclusion Git des autres trains/worlds est volontaire, voir `.gitignore`).
+  - `src/addons/` — plugins Godot tiers (jTools, controller_icons, debug_draw…).
+- `Documentation/` — documentation de modding (fichier Markdown + PDF).
+- `.github/workflows/export.yml` — CI d'export (Windows/Linux/macOS).
+
+### État
+
+- Branche `master`, dépôt à jour avec l'amont : 985 commits, HEAD = amont Godot **3.6.3** ; aucun commit propre au fork.
+- Working tree : **migration partielle vers Godot 4.7** — 682 fichiers modifiés, tous sur la couche d'import (`project.godot` en `config_version=5`, ~667 `.import` régénérés : `StreamTexture` → `CompressedTexture2D` + UID) ; **aucun script (`.gd`) ni scène (`.tscn`) migré**.
+- Code : 183 scripts / ~20 800 lignes, 147 scènes ; **61 scènes** et **35 scripts** contiennent encore de la syntaxe/des types Godot 3 (`Spatial`, `SpatialMaterial`, `export`, `onready`, `yield`, `setget`, `tool`) — le projet **ne se compile pas** en Godot 4.7 en l'état.
+- CI toujours épinglée à Godot **3.6.3** → incohérente avec le projet migré ; **aucune suite de tests** ; Godot 4.7 non présent sur la machine de travail (validation headless impossible sans installation).
+- Hygiène Git : `src/.godot/` non ignoré, 187 fichiers `.uid` non suivis (à committer, requis Godot 4.4+).
