@@ -31,7 +31,7 @@ func make_strings_from_actions(actions: Array) -> Array:
 	for action in actions:
 		assert(InputMap.has_action(action))
 		var found_event := false
-		for event in InputMap.get_action_list(action):
+		for event in InputMap.action_get_events(action):
 			if last_control_type == ControlType.Keyboard and event is InputEventKey:
 				controls.push_back(event.as_text())
 				found_event = true
@@ -41,7 +41,7 @@ func make_strings_from_actions(actions: Array) -> Array:
 				found_event = true
 				break
 			elif last_control_type & ControlType.Joypad and event is InputEventJoypadMotion:
-				controls.push_back(Input.get_joy_axis_string(event.axis))
+				controls.push_back(get_joy_axis_name(event.axis))
 				found_event = true
 				break
 		if !found_event:
@@ -65,38 +65,34 @@ func get_joy_axis_name(axis: int) -> String:
 
 func _get_xbox_button_name(button_index: int) -> String:
 	match button_index:
-		JOY_XBOX_A:
+		JOY_BUTTON_A:
 			return "A"
-		JOY_XBOX_B:
+		JOY_BUTTON_B:
 			return "B"
-		JOY_XBOX_X:
+		JOY_BUTTON_X:
 			return "X"
-		JOY_XBOX_Y:
+		JOY_BUTTON_Y:
 			return "Y"
-		JOY_L3:
+		JOY_BUTTON_LEFT_STICK:
 			return "Left Stick"
-		JOY_R3:
+		JOY_BUTTON_RIGHT_STICK:
 			return "Right Stick"
-		JOY_DPAD_UP:
+		JOY_BUTTON_DPAD_UP:
 			return "DPAD Up"
-		JOY_DPAD_DOWN:
+		JOY_BUTTON_DPAD_DOWN:
 			return "DPAD Down"
-		JOY_DPAD_LEFT:
+		JOY_BUTTON_DPAD_LEFT:
 			return "DPAD Left"
-		JOY_DPAD_RIGHT:
+		JOY_BUTTON_DPAD_RIGHT:
 			return "DPAD Right"
-		JOY_SELECT:
+		JOY_BUTTON_BACK:
 			return "Back"
-		JOY_START:
+		JOY_BUTTON_START:
 			return "Start"
-		JOY_L:
+		JOY_BUTTON_LEFT_SHOULDER:
 			return "LB"
-		JOY_L2:
-			return "LT"
-		JOY_R:
+		JOY_BUTTON_RIGHT_SHOULDER:
 			return "RB"
-		JOY_R2:
-			return "RT"
 		_:
 			assert(false) # Add button to list above
 			return "n/a"
@@ -104,38 +100,34 @@ func _get_xbox_button_name(button_index: int) -> String:
 
 func _get_playstation_button_name(button_index: int) -> String:
 	match button_index:
-		JOY_SONY_X:
+		JOY_BUTTON_A:
 			return "X"
-		JOY_SONY_CIRCLE:
+		JOY_BUTTON_B:
 			return "Circle"
-		JOY_SONY_SQUARE:
+		JOY_BUTTON_X:
 			return "Square"
-		JOY_SONY_TRIANGLE:
+		JOY_BUTTON_Y:
 			return "Triangle"
-		JOY_L3:
+		JOY_BUTTON_LEFT_STICK:
 			return "Left Stick"
-		JOY_R3:
+		JOY_BUTTON_RIGHT_STICK:
 			return "Right Stick"
-		JOY_DPAD_UP:
+		JOY_BUTTON_DPAD_UP:
 			return "DPAD Up"
-		JOY_DPAD_DOWN:
+		JOY_BUTTON_DPAD_DOWN:
 			return "DPAD Down"
-		JOY_DPAD_LEFT:
+		JOY_BUTTON_DPAD_LEFT:
 			return "DPAD Left"
-		JOY_DPAD_RIGHT:
+		JOY_BUTTON_DPAD_RIGHT:
 			return "DPAD Right"
-		JOY_SELECT:
+		JOY_BUTTON_BACK:
 			return "Share"
-		JOY_START:
+		JOY_BUTTON_START:
 			return "Options"
-		JOY_L:
+		JOY_BUTTON_LEFT_SHOULDER:
 			return "L1"
-		JOY_L2:
-			return "L2"
-		JOY_R:
+		JOY_BUTTON_RIGHT_SHOULDER:
 			return "R1"
-		JOY_R2:
-			return "R2"
 		_:
 			assert(false) # Add button to list above
 			return "n/a"
@@ -143,17 +135,17 @@ func _get_playstation_button_name(button_index: int) -> String:
 
 func _get_xbox_axis_name(axis: int) -> String:
 	match axis:
-		JOY_ANALOG_LX:
+		JOY_AXIS_LEFT_X:
 			return "Left Stick Horizontal"
-		JOY_ANALOG_LY:
+		JOY_AXIS_LEFT_Y:
 			return "Left Stick Vertical"
-		JOY_ANALOG_RX:
+		JOY_AXIS_RIGHT_X:
 			return "Right Stick Horizontal"
-		JOY_ANALOG_RY:
+		JOY_AXIS_RIGHT_Y:
 			return "Right Stick Vertical"
-		JOY_ANALOG_L2:
+		JOY_AXIS_TRIGGER_LEFT:
 			return "LT"
-		JOY_ANALOG_R2:
+		JOY_AXIS_TRIGGER_RIGHT:
 			return "RT"
 		_:
 			assert(false) # Add button to list above
@@ -162,17 +154,17 @@ func _get_xbox_axis_name(axis: int) -> String:
 
 func _get_playstation_axis_name(axis: int) -> String:
 	match axis:
-		JOY_ANALOG_LX:
+		JOY_AXIS_LEFT_X:
 			return "Left Stick Horizontal"
-		JOY_ANALOG_LY:
+		JOY_AXIS_LEFT_Y:
 			return "Left Stick Vertical"
-		JOY_ANALOG_RX:
+		JOY_AXIS_RIGHT_X:
 			return "Right Stick Horizontal"
-		JOY_ANALOG_RY:
+		JOY_AXIS_RIGHT_Y:
 			return "Right Stick Vertical"
-		JOY_ANALOG_L2:
+		JOY_AXIS_TRIGGER_LEFT:
 			return "L2"
-		JOY_ANALOG_R2:
+		JOY_AXIS_TRIGGER_RIGHT:
 			return "R2"
 		_:
 			assert(false) # Add button to list above

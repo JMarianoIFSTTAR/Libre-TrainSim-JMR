@@ -34,7 +34,7 @@ func load_content_packs() -> void:
 	# build dependency tree
 	var mods_to_load = build_dependency_tree()  # return leaf nodes
 
-	while not mods_to_load.empty():
+	while not mods_to_load.is_empty():
 		var node: Node = mods_to_load.pop_front()
 		if node == null:
 			continue
@@ -70,7 +70,7 @@ func find_content_packs() -> void:
 
 	for content_pack in found_content_packs:
 		found_mods["content.pck"].append(content_pack)
-		found_mods["content.tres"].append(load(content_pack.get_base_dir().plus_file("content.tres")))
+		found_mods["content.tres"].append(load(content_pack.get_base_dir().path_join("content.tres")))
 
 
 func build_dependency_tree() -> Array:
@@ -124,7 +124,7 @@ func build_dependency_tree() -> Array:
 
 	var stack := dependency_tree_root.get_children()
 	var load_order := []
-	while not stack.empty():
+	while not stack.is_empty():
 		var child = stack.pop_front()
 		load_order.push_front(child)
 		stack.append_array(child.get_children())
@@ -147,7 +147,7 @@ func _remove_top_most_mod_except_siblings(node: Node) -> void:
 
 	var top_most := _get_top_most_mod(node)
 	var stack := [top_most]
-	while not stack.empty():
+	while not stack.is_empty():
 		var n: Node = stack.pop_front()
 		if n == node or n.find_node(node.name, true, false):
 			# this mod depends on the broken one, can't load anymore
@@ -201,7 +201,7 @@ func get_editor_tracks() -> Dictionary:
 
 
 func get_scenarios_for_track(track_folder: String) -> Array:
-	var scenario_dir: String = track_folder.plus_file("scenarios")
+	var scenario_dir: String = track_folder.path_join("scenarios")
 	var result: Array = []
 	Root.crawl_directory(result, scenario_dir, ["tres"], 2)
 	return result

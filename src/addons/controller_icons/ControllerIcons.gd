@@ -436,41 +436,37 @@ func _convert_mouse_button_to_path(button_index: int):
 func _convert_joypad_button_to_path(button_index: int):
 	var path
 	match button_index:
-		JOY_XBOX_A:
+		JOY_BUTTON_A:
 			path = "joypad/a"
-		JOY_XBOX_B:
+		JOY_BUTTON_B:
 			path = "joypad/b"
-		JOY_XBOX_X:
+		JOY_BUTTON_X:
 			path = "joypad/x"
-		JOY_XBOX_Y:
+		JOY_BUTTON_Y:
 			path = "joypad/y"
-		JOY_L:
+		JOY_BUTTON_LEFT_SHOULDER:
 			path = "joypad/lb"
-		JOY_R:
+		JOY_BUTTON_RIGHT_SHOULDER:
 			path = "joypad/rb"
-		JOY_L2:
-			path = "joypad/lt"
-		JOY_R2:
-			path = "joypad/rt"
-		JOY_L3:
+		JOY_BUTTON_LEFT_STICK:
 			path = "joypad/l_stick_click"
-		JOY_R3:
+		JOY_BUTTON_RIGHT_STICK:
 			path = "joypad/r_stick_click"
-		JOY_SELECT:
+		JOY_BUTTON_BACK:
 			path = "joypad/select"
-		JOY_START:
+		JOY_BUTTON_START:
 			path = "joypad/start"
-		JOY_DPAD_UP:
+		JOY_BUTTON_DPAD_UP:
 			path = "joypad/dpad_up"
-		JOY_DPAD_DOWN:
+		JOY_BUTTON_DPAD_DOWN:
 			path = "joypad/dpad_down"
-		JOY_DPAD_LEFT:
+		JOY_BUTTON_DPAD_LEFT:
 			path = "joypad/dpad_left"
-		JOY_DPAD_RIGHT:
+		JOY_BUTTON_DPAD_RIGHT:
 			path = "joypad/dpad_right"
-		JOY_GUIDE:
+		JOY_BUTTON_GUIDE:
 			path = "joypad/home"
-		JOY_MISC1:
+		JOY_BUTTON_MISC1:
 			path = "joypad/share"
 		_:
 			return ""
@@ -479,13 +475,13 @@ func _convert_joypad_button_to_path(button_index: int):
 func _convert_joypad_motion_to_path(axis: int):
 	var path : String
 	match axis:
-		JOY_ANALOG_LX, JOY_ANALOG_LY:
+		JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y:
 			path = "joypad/l_stick"
-		JOY_ANALOG_RX, JOY_ANALOG_RY:
+		JOY_AXIS_RIGHT_X, JOY_AXIS_RIGHT_Y:
 			path = "joypad/r_stick"
-		JOY_L2:
+		JOY_AXIS_TRIGGER_LEFT:
 			path = "joypad/lt"
-		JOY_R2:
+		JOY_AXIS_TRIGGER_RIGHT:
 			path = "joypad/rt"
 		_:
 			return ""
