@@ -7,7 +7,7 @@
 [ext_resource path="res://Data/UI/styles/button_left.tres" type="Theme" id=5]
 
 [node name="JSettings" type="CanvasLayer"]
-pause_mode = 2
+process_mode = 3
 layer = 2
 script = ExtResource( 1 )
 
@@ -25,10 +25,10 @@ margin_left = 6.0
 margin_top = 10.0
 margin_right = 994.0
 margin_bottom = 572.0
-custom_constants/margin_right = 8
-custom_constants/margin_top = 8
-custom_constants/margin_left = 8
-custom_constants/margin_bottom = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_bottom = 8
 
 [node name="VBoxContainer" type="VBoxContainer" parent="JSettings/MarginContainer"]
 margin_left = 8.0
@@ -70,7 +70,7 @@ __meta__ = {
 margin_right = 468.0
 margin_bottom = 45.0
 size_flags_horizontal = 3
-custom_colors/font_color = Color( 0.0392157, 0.145098, 0.2, 1 )
+theme_override_colors/font_color = Color( 0.0392157, 0.145098, 0.2, 1 )
 text = "MENU_ACCESSIBILITY_SETTINGS"
 valign = 1
 
@@ -113,7 +113,7 @@ margin_top = 128.0
 margin_right = 468.0
 margin_bottom = 173.0
 size_flags_horizontal = 3
-custom_colors/font_color = Color( 0.0392157, 0.145098, 0.2, 1 )
+theme_override_colors/font_color = Color( 0.0392157, 0.145098, 0.2, 1 )
 text = "MENU_GAMEPLAY_SETTINGS"
 valign = 1
 
@@ -217,7 +217,7 @@ margin_top = 407.0
 margin_right = 468.0
 margin_bottom = 452.0
 size_flags_horizontal = 3
-custom_colors/font_color = Color( 0.0392157, 0.145098, 0.2, 1 )
+theme_override_colors/font_color = Color( 0.0392157, 0.145098, 0.2, 1 )
 text = "MENU_DIFFICULTY_SETTINGS"
 valign = 1
 
@@ -282,7 +282,7 @@ columns = 2
 margin_right = 468.0
 margin_bottom = 45.0
 size_flags_horizontal = 3
-custom_colors/font_color = Color( 0.0392157, 0.145098, 0.2, 1 )
+theme_override_colors/font_color = Color( 0.0392157, 0.145098, 0.2, 1 )
 text = "MENU_DISPLAY_SETTINGS"
 valign = 1
 
@@ -375,7 +375,7 @@ margin_top = 275.0
 margin_right = 468.0
 margin_bottom = 320.0
 size_flags_horizontal = 3
-custom_colors/font_color = Color( 0.0392157, 0.145098, 0.2, 1 )
+theme_override_colors/font_color = Color( 0.0392157, 0.145098, 0.2, 1 )
 text = "MENU_DETAIL_SETTINGS"
 valign = 1
 
@@ -583,7 +583,7 @@ margin_left = 6.0
 margin_top = 10.0
 margin_right = 994.0
 margin_bottom = 572.0
-window_title = "MENU_SETTINGS_RESET"
+title = "MENU_SETTINGS_RESET"
 dialog_text = "MENU_SETTINGS_RESET_CONFIRM_TEXT"
 dialog_autowrap = true
 

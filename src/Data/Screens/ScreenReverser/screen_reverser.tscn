@@ -34,7 +34,7 @@ margin_top = 42.0
 margin_right = 1150.0
 margin_bottom = 221.0
 size_flags_vertical = 6
-custom_fonts/font = SubResource( 1 )
+theme_override_fonts/font = SubResource( 1 )
 text = "FORWARD"
 uppercase = true
 
@@ -43,7 +43,7 @@ margin_top = 310.0
 margin_right = 1150.0
 margin_bottom = 489.0
 size_flags_vertical = 6
-custom_fonts/font = SubResource( 1 )
+theme_override_fonts/font = SubResource( 1 )
 text = "NEUTRAL"
 uppercase = true
 
@@ -52,6 +52,6 @@ margin_top = 578.0
 margin_right = 1150.0
 margin_bottom = 757.0
 size_flags_vertical = 6
-custom_fonts/font = SubResource( 1 )
+theme_override_fonts/font = SubResource( 1 )
 text = "REVERSE"
 uppercase = true

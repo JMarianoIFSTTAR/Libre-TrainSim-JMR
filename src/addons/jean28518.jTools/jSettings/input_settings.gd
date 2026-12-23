@@ -33,7 +33,7 @@ func _add_entry(action: String):
 	var label := TranslatedRichTextLabel.new()
 	label.text = "INPUT_" + action.to_upper()
 	label.size_flags_horizontal = SIZE_EXPAND_FILL
-	label.set("custom_fonts/normal_font", load("res://Data/Fonts/FontMedium.tres"))
+	label.add_theme_font_override("normal_font", load("res://Data/Fonts/FontMedium.tres"))
 	_input_grid.add_child(label)
 	
 	# Add InputButton

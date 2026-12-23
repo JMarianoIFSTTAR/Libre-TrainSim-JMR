@@ -133,7 +133,7 @@ margin_bottom = -11.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 margin_right = -7.224
-custom_styles/panel = SubResource( 1 )
+theme_override_styles/panel = SubResource( 1 )
 
 [node name="RailBuilder" parent="EditorHUD/Settings/TabContainer" instance=ExtResource( 6 )]
 margin_left = 8.0
@@ -245,7 +245,7 @@ margin_left = -375.0
 margin_top = 30.0
 margin_right = 375.0
 margin_bottom = 84.0
-custom_styles/panel = SubResource( 2 )
+theme_override_styles/panel = SubResource( 2 )
 script = ExtResource( 30 )
 
 [node name="HBoxContainer" type="HBoxContainer" parent="EditorHUD/ObjectTransform"]
@@ -351,8 +351,8 @@ margin_right = 234.0
 margin_bottom = 380.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
-custom_constants/margin_right = 8
-custom_constants/margin_left = 34
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_left = 34
 
 [node name="Content" type="VBoxContainer" parent="EditorHUD/Objects/MarginContainer"]
 margin_left = 34.0
@@ -604,7 +604,7 @@ __meta__ = {
 }
 
 [node name="Pause" type="Control" parent="EditorHUD"]
-pause_mode = 2
+process_mode = 3
 visible = false
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -632,7 +632,7 @@ __meta__ = {
 margin_right = 326.0
 margin_bottom = 49.0
 theme = ExtResource( 13 )
-custom_fonts/font = ExtResource( 5 )
+theme_override_fonts/font = ExtResource( 5 )
 text = "BACK"
 
 [node name="ExitWithoutSave" type="Button" parent="EditorHUD/Pause/VBoxContainer"]
@@ -640,7 +640,7 @@ margin_top = 53.0
 margin_right = 326.0
 margin_bottom = 102.0
 theme = ExtResource( 13 )
-custom_fonts/font = ExtResource( 5 )
+theme_override_fonts/font = ExtResource( 5 )
 text = "EXIT_WITHOUT_SAVING"
 
 [node name="SaveAndExit" type="Button" parent="EditorHUD/Pause/VBoxContainer"]
@@ -648,7 +648,7 @@ margin_top = 106.0
 margin_right = 326.0
 margin_bottom = 155.0
 theme = ExtResource( 13 )
-custom_fonts/font = ExtResource( 5 )
+theme_override_fonts/font = ExtResource( 5 )
 text = "SAVE_AND_EXIT"
 
 [node name="SnapDialog" type="ConfirmationDialog" parent="EditorHUD"]
@@ -660,7 +660,7 @@ margin_left = -150.0
 margin_top = -54.5
 margin_right = 150.0
 margin_bottom = 54.5
-window_title = "Please confirm..."
+title = "Please confirm..."
 dialog_text = "Do you want to automatically correct this rail so it is drivable?"
 dialog_autowrap = true
 __meta__ = {

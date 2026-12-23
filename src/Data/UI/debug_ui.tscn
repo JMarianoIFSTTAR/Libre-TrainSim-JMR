@@ -29,7 +29,7 @@ grow_horizontal = 0
 margin_right = 24.0
 margin_bottom = 14.0
 grow_horizontal = 0
-custom_colors/font_color = Color( 0.0352941, 0.913725, 0.854902, 1 )
+theme_override_colors/font_color = Color( 0.0352941, 0.913725, 0.854902, 1 )
 text = "999"
 valign = 1
 
@@ -38,7 +38,7 @@ margin_top = 18.0
 margin_right = 24.0
 margin_bottom = 32.0
 grow_horizontal = 0
-custom_colors/font_color = Color( 0.0352941, 0.913725, 0.854902, 1 )
+theme_override_colors/font_color = Color( 0.0352941, 0.913725, 0.854902, 1 )
 text = "999"
 valign = 1
 
@@ -47,7 +47,7 @@ margin_top = 36.0
 margin_right = 24.0
 margin_bottom = 50.0
 grow_horizontal = 0
-custom_colors/font_color = Color( 0.0352941, 0.913725, 0.854902, 1 )
+theme_override_colors/font_color = Color( 0.0352941, 0.913725, 0.854902, 1 )
 text = "999"
 valign = 1
 
@@ -56,7 +56,7 @@ margin_top = 54.0
 margin_right = 24.0
 margin_bottom = 68.0
 grow_horizontal = 0
-custom_colors/font_color = Color( 0.0352941, 0.913725, 0.854902, 1 )
+theme_override_colors/font_color = Color( 0.0352941, 0.913725, 0.854902, 1 )
 text = "999"
 valign = 1
 
@@ -65,7 +65,7 @@ margin_top = 72.0
 margin_right = 24.0
 margin_bottom = 86.0
 grow_horizontal = 0
-custom_colors/font_color = Color( 0.0352941, 0.913725, 0.854902, 1 )
+theme_override_colors/font_color = Color( 0.0352941, 0.913725, 0.854902, 1 )
 text = "999"
 valign = 1
 
@@ -74,7 +74,7 @@ margin_top = 90.0
 margin_right = 24.0
 margin_bottom = 104.0
 grow_horizontal = 0
-custom_colors/font_color = Color( 0.0352941, 0.913725, 0.854902, 1 )
+theme_override_colors/font_color = Color( 0.0352941, 0.913725, 0.854902, 1 )
 text = "999"
 valign = 1
 
@@ -83,7 +83,7 @@ margin_top = 108.0
 margin_right = 24.0
 margin_bottom = 122.0
 grow_horizontal = 0
-custom_colors/font_color = Color( 0.0352941, 0.913725, 0.854902, 1 )
+theme_override_colors/font_color = Color( 0.0352941, 0.913725, 0.854902, 1 )
 text = "999"
 valign = 1
 
@@ -92,7 +92,7 @@ margin_top = 126.0
 margin_right = 24.0
 margin_bottom = 140.0
 grow_horizontal = 0
-custom_colors/font_color = Color( 0.0352941, 0.913725, 0.854902, 1 )
+theme_override_colors/font_color = Color( 0.0352941, 0.913725, 0.854902, 1 )
 text = "999"
 valign = 1
 
@@ -101,7 +101,7 @@ margin_top = 144.0
 margin_right = 24.0
 margin_bottom = 158.0
 grow_horizontal = 0
-custom_colors/font_color = Color( 0.0352941, 0.913725, 0.854902, 1 )
+theme_override_colors/font_color = Color( 0.0352941, 0.913725, 0.854902, 1 )
 text = "999"
 valign = 1
 
@@ -110,7 +110,7 @@ margin_top = 162.0
 margin_right = 24.0
 margin_bottom = 176.0
 grow_horizontal = 0
-custom_colors/font_color = Color( 0.0352941, 0.913725, 0.854902, 1 )
+theme_override_colors/font_color = Color( 0.0352941, 0.913725, 0.854902, 1 )
 text = "999"
 valign = 1
 
@@ -119,7 +119,7 @@ margin_top = 180.0
 margin_right = 24.0
 margin_bottom = 194.0
 grow_horizontal = 0
-custom_colors/font_color = Color( 0.0352941, 0.913725, 0.854902, 1 )
+theme_override_colors/font_color = Color( 0.0352941, 0.913725, 0.854902, 1 )
 text = "999"
 valign = 1
 

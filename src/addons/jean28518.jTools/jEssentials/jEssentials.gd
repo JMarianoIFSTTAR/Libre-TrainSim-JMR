@@ -62,7 +62,7 @@ func remove_duplicates(array : Array):
 func show_message(message : String, title : String = ""):
 	var message_box = AcceptDialog.new()
 	message_box.dialog_text = message
-	message_box.window_title = title
+	message_box.title = title
 	get_tree().current_scene.add_child(message_box)
 	message_box.anchor_left = 0.4
 	message_box.anchor_right = 0.5

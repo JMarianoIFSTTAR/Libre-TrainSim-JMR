@@ -56,7 +56,7 @@ func _on_about_to_popup() -> void:
 	get_tree().paused = true
 
 
-func _on_visibility_changed(visible: bool) -> void:
+func _on_visibility_changed() -> void:
 	if not visible:
 		get_tree().paused = false
 		queue_free()

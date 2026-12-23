@@ -42,7 +42,7 @@ func update_text(_x = null) -> void:
 	text = tr(translation_id) % replaces
 
 func get_font_specifier() -> String:
-	var font = get("custom_fonts/normal_font").resource_path.get_file()
+	var font = get_theme_font("normal_font").resource_path.get_file()
 	if font == "FontMedium.tres":
 		return "medium"
 	return "ingame"

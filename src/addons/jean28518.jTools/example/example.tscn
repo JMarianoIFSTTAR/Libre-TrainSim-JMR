@@ -253,7 +253,7 @@ margin_left = 529.0
 margin_top = 21.7091
 margin_right = -124.0
 margin_bottom = 41.7091
-custom_constants/separation = 10
+theme_override_constants/separation = 10
 alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false

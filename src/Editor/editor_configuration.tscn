@@ -21,7 +21,7 @@ script = ExtResource( 2 )
 [node name="PanelContainer" type="PanelContainer" parent="."]
 anchor_right = 1.0
 anchor_bottom = 1.0
-custom_styles/panel = ExtResource( 5 )
+theme_override_styles/panel = ExtResource( 5 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -45,8 +45,8 @@ size_flags_horizontal = 3
 margin_top = 2.0
 margin_right = 283.0
 margin_bottom = 47.0
-custom_colors/font_color = Color( 0, 0, 0, 1 )
-custom_fonts/font = ExtResource( 3 )
+theme_override_colors/font_color = Color( 0, 0, 0, 1 )
+theme_override_fonts/font = ExtResource( 3 )
 text = "ABSOLUTE_EDITOR_PATH: "
 
 [node name="EditorPath" type="LineEdit" parent="PanelContainer/VBoxContainer/HBoxContainer"]
@@ -55,11 +55,11 @@ margin_right = 885.0
 margin_bottom = 49.0
 size_flags_horizontal = 3
 theme = ExtResource( 11 )
-custom_colors/selection_color = Color( 0.45098, 0.843137, 0.819608, 1 )
-custom_colors/cursor_color = Color( 0, 0, 0, 1 )
-custom_colors/font_color_selected = Color( 0.27451, 0.286275, 0.360784, 1 )
-custom_colors/font_color = Color( 0, 0, 0, 1 )
-custom_colors/font_color_uneditable = Color( 0.219608, 0.219608, 0.219608, 1 )
+theme_override_colors/selection_color = Color( 0.45098, 0.843137, 0.819608, 1 )
+theme_override_colors/cursor_color = Color( 0, 0, 0, 1 )
+theme_override_colors/font_color_selected = Color( 0.27451, 0.286275, 0.360784, 1 )
+theme_override_colors/font_color = Color( 0, 0, 0, 1 )
+theme_override_colors/font_color_uneditable = Color( 0.219608, 0.219608, 0.219608, 1 )
 text = "Hallo Welt"
 caret_blink = true
 caret_blink_speed = 0.5
@@ -69,7 +69,7 @@ margin_left = 889.0
 margin_right = 1012.0
 margin_bottom = 49.0
 theme = ExtResource( 8 )
-custom_fonts/font = ExtResource( 3 )
+theme_override_fonts/font = ExtResource( 3 )
 text = "UPDATE"
 
 [node name="HSeparator" type="HSeparator" parent="PanelContainer/VBoxContainer"]
@@ -103,7 +103,7 @@ action_button_text = "OPEN"
 margin_right = 1012.0
 margin_bottom = 471.0
 theme = ExtResource( 7 )
-custom_fonts/font = ExtResource( 3 )
+theme_override_fonts/font = ExtResource( 3 )
 select_mode = 0
 script = ExtResource( 6 )
 
@@ -124,20 +124,20 @@ margin_left = 103.0
 margin_right = 747.0
 margin_bottom = 49.0
 theme = ExtResource( 11 )
-custom_fonts/font = ExtResource( 3 )
+theme_override_fonts/font = ExtResource( 3 )
 
 [node name="Add" parent="PanelContainer/VBoxContainer/TracksList/VBoxContainer/HBoxContainer" index="2"]
 margin_left = 751.0
 margin_right = 809.0
 margin_bottom = 49.0
 theme = ExtResource( 9 )
-custom_fonts/font = ExtResource( 3 )
+theme_override_fonts/font = ExtResource( 3 )
 text = "NEW"
 
 [node name="Remove" parent="PanelContainer/VBoxContainer/TracksList/VBoxContainer/HBoxContainer" index="3"]
 visible = false
 theme = ExtResource( 9 )
-custom_fonts/font = ExtResource( 3 )
+theme_override_fonts/font = ExtResource( 3 )
 text = "REMOVE"
 
 [node name="Rename" parent="PanelContainer/VBoxContainer/TracksList/VBoxContainer/HBoxContainer" index="4"]
@@ -146,24 +146,24 @@ margin_left = 813.0
 margin_right = 912.0
 margin_bottom = 49.0
 theme = ExtResource( 9 )
-custom_fonts/font = ExtResource( 3 )
+theme_override_fonts/font = ExtResource( 3 )
 text = "RENAME"
 
 [node name="Duplicate" parent="PanelContainer/VBoxContainer/TracksList/VBoxContainer/HBoxContainer" index="5"]
 margin_left = 557.0
 margin_right = 688.0
 margin_bottom = 51.0
-custom_fonts/font = ExtResource( 3 )
+theme_override_fonts/font = ExtResource( 3 )
 text = "DUPLICATE"
 
 [node name="Copy" parent="PanelContainer/VBoxContainer/TracksList/VBoxContainer/HBoxContainer" index="6"]
-custom_fonts/font = ExtResource( 3 )
+theme_override_fonts/font = ExtResource( 3 )
 
 [node name="Paste" parent="PanelContainer/VBoxContainer/TracksList/VBoxContainer/HBoxContainer" index="7"]
-custom_fonts/font = ExtResource( 3 )
+theme_override_fonts/font = ExtResource( 3 )
 
 [node name="Save" parent="PanelContainer/VBoxContainer/TracksList/VBoxContainer/HBoxContainer" index="8"]
-custom_fonts/font = ExtResource( 3 )
+theme_override_fonts/font = ExtResource( 3 )
 
 [node name="Action" parent="PanelContainer/VBoxContainer/TracksList/VBoxContainer/HBoxContainer" index="9"]
 visible = true
@@ -171,14 +171,14 @@ margin_left = 916.0
 margin_right = 1012.0
 margin_bottom = 49.0
 theme = ExtResource( 8 )
-custom_fonts/font = ExtResource( 3 )
+theme_override_fonts/font = ExtResource( 3 )
 text = "OPEN"
 
 [node name="Label" parent="PanelContainer/VBoxContainer/TracksList/PopupDialog" index="0"]
-custom_fonts/font = ExtResource( 3 )
+theme_override_fonts/font = ExtResource( 3 )
 
 [node name="Okay" parent="PanelContainer/VBoxContainer/TracksList/PopupDialog" index="1"]
-custom_fonts/font = ExtResource( 3 )
+theme_override_fonts/font = ExtResource( 3 )
 
 [node name="ConfirmationDialog" parent="PanelContainer/VBoxContainer/TracksList" index="2"]
 margin_left = -255.0

@@ -11,7 +11,7 @@
 anchor_right = 1.0
 anchor_bottom = 1.0
 theme = ExtResource( 4 )
-custom_styles/panel = SubResource( 1 )
+theme_override_styles/panel = SubResource( 1 )
 script = ExtResource( 1 )
 
 [node name="ScrollContainer" type="ScrollContainer" parent="."]
@@ -38,7 +38,7 @@ columns = 2
 margin_right = 510.0
 margin_bottom = 45.0
 size_flags_horizontal = 3
-custom_colors/font_color = Color( 0.0392157, 0.145098, 0.2, 1 )
+theme_override_colors/font_color = Color( 0.0392157, 0.145098, 0.2, 1 )
 text = "MENU_LAYOUTS_FILE_IO"
 valign = 1
 
@@ -83,7 +83,7 @@ margin_top = 128.0
 margin_right = 510.0
 margin_bottom = 173.0
 size_flags_horizontal = 3
-custom_colors/font_color = Color( 0.0392157, 0.145098, 0.2, 1 )
+theme_override_colors/font_color = Color( 0.0392157, 0.145098, 0.2, 1 )
 text = "MENU_LAYOUTS"
 valign = 1
 
@@ -142,7 +142,7 @@ margin_top = 309.0
 margin_right = 510.0
 margin_bottom = 354.0
 size_flags_horizontal = 3
-custom_colors/font_color = Color( 0.0392157, 0.145098, 0.2, 1 )
+theme_override_colors/font_color = Color( 0.0392157, 0.145098, 0.2, 1 )
 text = "MENU_INPUT_MAP"
 valign = 1
 
@@ -167,7 +167,7 @@ margin_left = 7.0
 margin_top = 7.0
 margin_right = 207.0
 margin_bottom = 82.0
-window_title = "MENU_LAYOUT_LTS_CONFIRM_TITLE"
+title = "MENU_LAYOUT_LTS_CONFIRM_TITLE"
 dialog_text = "MENU_LAYOUT_LTS_CONFIRM_TEXT"
 dialog_autowrap = true
 
@@ -177,7 +177,7 @@ margin_left = 7.0
 margin_top = 7.0
 margin_right = 207.0
 margin_bottom = 82.0
-window_title = "MENU_LAYOUT_OPENBVE_CONFIRM_TITLE"
+title = "MENU_LAYOUT_OPENBVE_CONFIRM_TITLE"
 dialog_text = "MENU_LAYOUT_OPENBVE_CONFIRM_TEXT"
 dialog_autowrap = true
 
@@ -185,7 +185,7 @@ dialog_autowrap = true
 unique_name_in_owner = true
 margin_right = 1024.0
 margin_bottom = 600.0
-popup_exclusive = true
+exclusive = true
 dialog_hide_on_ok = true
 dialog_autowrap = true
 access = 1
@@ -195,8 +195,8 @@ filters = PoolStringArray( "*.tres" )
 unique_name_in_owner = true
 margin_right = 1024.0
 margin_bottom = 600.0
-popup_exclusive = true
-window_title = "Open a File"
+exclusive = true
+title = "Open a File"
 dialog_hide_on_ok = true
 dialog_autowrap = true
 mode = 0

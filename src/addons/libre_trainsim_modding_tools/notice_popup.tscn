@@ -11,12 +11,12 @@ margin_left = -200.0
 margin_top = -54.5
 margin_right = 200.0
 margin_bottom = 54.5
-popup_exclusive = true
-window_title = "Information"
+exclusive = true
+title = "Information"
 dialog_text = "Godot needs to reload the project in order to import your newly created mod.
 When you click OK, Godot will close, just open it again."
 dialog_autowrap = true
 script = ExtResource( 1 )
 
 [connection signal="confirmed" from="." to="." method="_on_Control_confirmed"]
-[connection signal="popup_hide" from="." to="." method="_on_Control_popup_hide"]
+[connection signal="visibility_changed" from="." to="." method="_on_Control_visibility_changed"]

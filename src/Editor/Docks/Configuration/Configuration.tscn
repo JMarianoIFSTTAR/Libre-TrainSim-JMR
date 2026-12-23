@@ -117,9 +117,9 @@ size_flags_vertical = 3
 margin_top = 456.0
 margin_right = 819.0
 margin_bottom = 480.0
-custom_constants/margin_right = 4
-custom_constants/margin_left = 4
-custom_constants/margin_bottom = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_bottom = 4
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Configuration/MarginContainer"]
 margin_left = 4.0

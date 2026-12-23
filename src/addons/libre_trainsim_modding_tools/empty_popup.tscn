@@ -9,9 +9,7 @@ margin_left = -200.0
 margin_top = -54.5
 margin_right = 200.0
 margin_bottom = 54.5
-popup_exclusive = true
-window_title = "Information"
+exclusive = true
+title = "Information"
 dialog_text = "Please insert a valid unique mod name. Empty mod names are not allowed. Please note the automatic stripping of invalid characters."
 dialog_autowrap = true
-
-[connection signal="popup_hide" from="." to="." method="_on_Control_popup_hide"]

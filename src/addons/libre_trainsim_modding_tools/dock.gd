@@ -24,7 +24,7 @@ func _on_open_addons_dir_pressed() -> void:
 func _on_export_mod_pressed() -> void:
 	dir_select_dialog = FileDialog.new()
 	dir_select_dialog.resizable = true
-	dir_select_dialog.window_title = "Select Mod to Export"
+	dir_select_dialog.title = "Select Mod to Export"
 	dir_select_dialog.file_mode = FileDialog.FILE_MODE_OPEN_DIR
 	dir_select_dialog.access = FileDialog.ACCESS_RESOURCES
 	dir_select_dialog.current_dir = "res://Mods"
@@ -72,7 +72,7 @@ func _on_export_dir_selected(dir: String) -> void:
 		Log.err("Unable to copy content.tres to mod folder! (Reason: %s)" % err, self)
 
 	var done_popup = AcceptDialog.new()
-	done_popup.window_title = "Success!"
+	done_popup.title = "Success!"
 	done_popup.dialog_text = "Mod successfully exported to %s" % ProjectSettings.globalize_path(mod_path)
 	base.add_child(done_popup)
 	done_popup.popup_centered()
