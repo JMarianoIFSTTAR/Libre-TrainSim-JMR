@@ -4,7 +4,7 @@
 [ext_resource path="res://Editor/Scripts/Editor.gd" type="Script" id=2]
 [ext_resource path="res://Editor/Modules/RailLogic.tscn" type="PackedScene" id=3]
 [ext_resource path="res://Data/Postprocess/OutlinesPP.tscn" type="PackedScene" id=4]
-[ext_resource path="res://Data/Fonts/FontMedium.tres" type="DynamicFont" id=5]
+[ext_resource path="res://Data/Fonts/FontMedium.tres" type="Font" id=5]
 [ext_resource path="res://Editor/Docks/RailBuilder/RailBuilder.tscn" type="PackedScene" id=6]
 [ext_resource path="res://Editor/Docks/RailAttachments/RailAttachments.tscn" type="PackedScene" id=7]
 [ext_resource path="res://Data/UI/blur.tres" type="Material" id=8]
@@ -633,6 +633,7 @@ offset_right = 326.0
 offset_bottom = 49.0
 theme = ExtResource( 13 )
 theme_override_fonts/font = ExtResource( 5 )
+theme_override_font_sizes/font_size = 30
 text = "BACK"
 
 [node name="ExitWithoutSave" type="Button" parent="EditorHUD/Pause/VBoxContainer"]
@@ -641,6 +642,7 @@ offset_right = 326.0
 offset_bottom = 102.0
 theme = ExtResource( 13 )
 theme_override_fonts/font = ExtResource( 5 )
+theme_override_font_sizes/font_size = 30
 text = "EXIT_WITHOUT_SAVING"
 
 [node name="SaveAndExit" type="Button" parent="EditorHUD/Pause/VBoxContainer"]
@@ -649,6 +651,7 @@ offset_right = 326.0
 offset_bottom = 155.0
 theme = ExtResource( 13 )
 theme_override_fonts/font = ExtResource( 5 )
+theme_override_font_sizes/font_size = 30
 text = "SAVE_AND_EXIT"
 
 [node name="SnapDialog" type="ConfirmationDialog" parent="EditorHUD"]

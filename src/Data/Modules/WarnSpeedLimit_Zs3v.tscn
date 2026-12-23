@@ -5,15 +5,11 @@
 [ext_resource path="res://Resources/Objects/zs3.obj" type="ArrayMesh" id=4]
 [ext_resource path="res://Resources/Materials/Zs3v_sign.tres" type="Material" id=5]
 
-[sub_resource type="DynamicFontData" id=4]
-font_path = "res://Data/Fonts/Oswald-Bold.ttf"
-
-[sub_resource type="DynamicFont" id=5]
-size = 190
-extra_spacing_top = -30
-extra_spacing_bottom = -30
-font_data = SubResource( 4 )
-
+[ext_resource path="res://Data/Fonts/Oswald-Bold.ttf" type="FontFile" id=2]
+[sub_resource type="FontVariation" id=5]
+spacing_top = -30
+spacing_bottom = -30
+base_font = ExtResource( 2 )
 [sub_resource type="BoxShape" id=3]
 extents = Vector3( 0.0652475, 1.54335, 0.380664 )
 
@@ -35,6 +31,7 @@ double_sided = false
 modulate = Color( 1, 0.8, 0, 1 )
 text = "16"
 font = SubResource( 5 )
+font_size = 190
 
 [node name="SelectCollider" type="StaticBody" parent="."]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.080495, -1, 1.5822 )

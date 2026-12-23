@@ -1,6 +1,6 @@
-[gd_resource type="Theme" load_steps=9 format=2]
+[gd_resource type="Theme" load_steps=2 format=2]
 
-[ext_resource path="res://Data/Fonts/FontMedium.tres" type="DynamicFont" id=1]
+[ext_resource path="res://Data/Fonts/FontMedium.tres" type="Font" id=1]
 
 [sub_resource type="StyleBoxEmpty" id=1]
 
@@ -59,6 +59,7 @@ anti_aliasing = false
 
 [resource]
 default_font = ExtResource( 1 )
+default_font_size = 30
 ItemList/colors/font_color = Color( 0, 0, 0, 1 )
 ItemList/colors/font_color_selected = Color( 0.905882, 0.905882, 0.905882, 1 )
 ItemList/colors/guide_color = Color( 0.439216, 0.439216, 0.439216, 1 )
@@ -67,6 +68,7 @@ ItemList/constants/icon_margin = 4
 ItemList/constants/line_separation = 2
 ItemList/constants/vseparation = 2
 ItemList/fonts/font = ExtResource( 1 )
+ItemList/font_sizes/font_size = 30
 ItemList/styles/bg = SubResource( 1 )
 ItemList/styles/bg_focus = SubResource( 1 )
 ItemList/styles/cursor = null
@@ -81,6 +83,7 @@ Label/constants/shadow_as_outline = 0
 Label/constants/shadow_offset_x = 1
 Label/constants/shadow_offset_y = 1
 Label/fonts/font = ExtResource( 1 )
+Label/font_sizes/font_size = 30
 Label/styles/normal = null
 VScrollBar/icons/decrement = null
 VScrollBar/icons/decrement_highlight = null

@@ -1,8 +1,8 @@
 [gd_scene load_steps=8 format=2]
 
-[ext_resource path="res://Data/Fonts/FontIngame.tres" type="DynamicFont" id=1]
-[ext_resource path="res://Data/Fonts/FontMediumBold.tres" type="DynamicFont" id=2]
-[ext_resource path="res://Data/Fonts/FontMedium.tres" type="DynamicFont" id=3]
+[ext_resource path="res://Data/Fonts/FontIngame.tres" type="Font" id=1]
+[ext_resource path="res://Data/Fonts/FontMediumBold.tres" type="Font" id=2]
+[ext_resource path="res://Data/Fonts/FontMedium.tres" type="Font" id=3]
 [ext_resource path="res://Data/UI/loading_screen.gd" type="Script" id=4]
 [ext_resource path="res://Data/UI/translated_rich_rext_label.gd" type="Script" id=5]
 
@@ -60,6 +60,7 @@ offset_bottom = 200.0
 size_flags_horizontal = 3
 theme_override_colors/default_color = Color( 0, 0, 0, 1 )
 theme_override_fonts/normal_font = ExtResource( 1 )
+theme_override_font_sizes/normal_font_size = 20
 script = ExtResource( 5 )
 
 [node name="Info" type="VBoxContainer" parent="Info"]
@@ -71,18 +72,21 @@ offset_bottom = 200.0
 offset_bottom = 30.0
 theme_override_colors/font_color = Color( 0, 0, 0, 1 )
 theme_override_fonts/font = ExtResource( 1 )
+theme_override_font_sizes/font_size = 20
 
 [node name="ReleaseDate" type="Label" parent="Info/Info"]
 offset_top = 34.0
 offset_bottom = 64.0
 theme_override_colors/font_color = Color( 0, 0, 0, 1 )
 theme_override_fonts/font = ExtResource( 1 )
+theme_override_font_sizes/font_size = 20
 
 [node name="Duration" type="Label" parent="Info/Info"]
 offset_top = 68.0
 offset_bottom = 98.0
 theme_override_colors/font_color = Color( 0, 0, 0, 1 )
 theme_override_fonts/font = ExtResource( 1 )
+theme_override_font_sizes/font_size = 20
 
 [node name="ProgressBar" type="VBoxContainer" parent="."]
 anchor_top = 1.0
@@ -98,6 +102,7 @@ offset_right = 1024.0
 offset_bottom = 45.0
 pivot_offset = Vector2( -477.088, -120.927 )
 theme_override_fonts/font = ExtResource( 3 )
+theme_override_font_sizes/font_size = 30
 align = 1
 max_lines_visible = 1
 __meta__ = {
@@ -110,6 +115,7 @@ offset_right = 1024.0
 offset_bottom = 98.0
 theme_override_colors/font_color = Color( 0.117647, 0.423529, 0.576471, 1 )
 theme_override_fonts/font = ExtResource( 2 )
+theme_override_font_sizes/font_size = 30
 theme_override_styles/fill = SubResource( 1 )
 theme_override_styles/background = SubResource( 2 )
 __meta__ = {

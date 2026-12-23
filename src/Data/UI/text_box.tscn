@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=2]
 
-[ext_resource path="res://Data/Fonts/message_font.tres" type="DynamicFont" id=1]
-[ext_resource path="res://Data/Fonts/button_font.tres" type="DynamicFont" id=2]
+[ext_resource path="res://Data/Fonts/message_font.tres" type="Font" id=1]
+[ext_resource path="res://Data/Fonts/button_font.tres" type="Font" id=2]
 [ext_resource path="res://Data/UI/styles/panel_background.tres" type="StyleBox" id=3]
 [ext_resource path="res://Data/UI/text_box.gd" type="Script" id=4]
 [ext_resource path="res://Data/UI/translated_rich_rext_label.gd" type="Script" id=5]
@@ -43,6 +43,7 @@ offset_bottom = 445.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_fonts/normal_font = ExtResource( 1 )
+theme_override_font_sizes/normal_font_size = 20
 text = "Test Test meine Freunde"
 script = ExtResource( 5 )
 __meta__ = {
@@ -58,6 +59,7 @@ grow_vertical = 0
 custom_minimum_size = Vector2( 100, 36 )
 theme = ExtResource( 6 )
 theme_override_fonts/font = ExtResource( 2 )
+theme_override_font_sizes/font_size = 20
 text = "OK"
 __meta__ = {
 "_edit_use_anchors_": false

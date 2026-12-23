@@ -5,8 +5,8 @@
 [ext_resource path="res://authors.tres" type="Resource" id=3]
 [ext_resource path="res://Data/UI/styles/panel_background.tres" type="StyleBox" id=4]
 [ext_resource path="res://Data/UI/styles/v_scrollbar.tres" type="Theme" id=5]
-[ext_resource path="res://Data/Fonts/FontMedium.tres" type="DynamicFont" id=7]
-[ext_resource path="res://Data/Fonts/FontMenu.tres" type="DynamicFont" id=8]
+[ext_resource path="res://Data/Fonts/FontMedium.tres" type="Font" id=7]
+[ext_resource path="res://Data/Fonts/FontMenu.tres" type="Font" id=8]
 
 [node name="About" type="PanelContainer"]
 anchor_right = 1.0
@@ -33,6 +33,7 @@ offset_right = 980.0
 offset_bottom = 90.0
 theme_override_colors/font_color = Color( 0, 0, 0, 1 )
 theme_override_fonts/font = ExtResource( 8 )
+theme_override_font_sizes/font_size = 60
 text = "MENU_ABOUT"
 align = 1
 valign = 1
@@ -69,6 +70,7 @@ offset_right = 980.0
 offset_bottom = 45.0
 theme_override_colors/font_color = Color( 0, 0, 0, 1 )
 theme_override_fonts/font = ExtResource( 7 )
+theme_override_font_sizes/font_size = 30
 text = "ABOUT_DEVELOPERS"
 align = 1
 valign = 1
@@ -96,6 +98,7 @@ offset_right = 980.0
 offset_bottom = 45.0
 theme_override_colors/font_color = Color( 0, 0, 0, 1 )
 theme_override_fonts/font = ExtResource( 7 )
+theme_override_font_sizes/font_size = 30
 text = "ABOUT_CONTRIBUTORS"
 align = 1
 valign = 1
@@ -123,6 +126,7 @@ offset_right = 980.0
 offset_bottom = 45.0
 theme_override_colors/font_color = Color( 0, 0, 0, 1 )
 theme_override_fonts/font = ExtResource( 7 )
+theme_override_font_sizes/font_size = 30
 text = "ABOUT_TRANSLATORS"
 align = 1
 valign = 1
@@ -145,6 +149,7 @@ custom_minimum_size = Vector2( 200, 0 )
 focus_neighbor_top = NodePath(".")
 theme = ExtResource( 2 )
 theme_override_fonts/font = ExtResource( 7 )
+theme_override_font_sizes/font_size = 30
 text = "MENU_BACK"
 
 [connection signal="pressed" from="Control/Back" to="." method="_on_Back_pressed"]

@@ -1,15 +1,10 @@
 [gd_scene load_steps=4 format=2]
 
 [ext_resource path="res://Data/Scripts/RailMap.gd" type="Script" id=1]
-[ext_resource path="res://Data/Fonts/Oswald-Regular.ttf" type="DynamicFontData" id=2]
+[ext_resource path="res://Data/Fonts/Oswald-Regular.ttf" type="FontFile" id=2]
 
-[sub_resource type="DynamicFont" id=1]
-size = 100
-outline_size = 5
-outline_color = Color( 0, 0, 0, 1 )
-use_filter = true
-font_data = ExtResource( 2 )
-
+[sub_resource type="FontVariation" id=1]
+base_font = ExtResource( 2 )
 [node name="RailMap" type="SubViewport"]
 size = Vector2( 1200, 800 )
 size_2d_override_stretch = true
@@ -44,5 +39,8 @@ zoom = Vector2( 0.1, 0.1 )
 visible = false
 offset_bottom = 149.0
 theme_override_fonts/font = SubResource( 1 )
+theme_override_font_sizes/font_size = 100
+theme_override_constants/outline_size = 5
+theme_override_colors/font_outline_color = Color( 0, 0, 0, 1 )
 text = "Keep me hidden!
 Setup how you want Station Labels to look here :)"

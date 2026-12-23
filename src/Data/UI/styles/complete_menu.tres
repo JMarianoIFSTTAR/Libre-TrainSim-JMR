@@ -1,8 +1,8 @@
-[gd_resource type="Theme" load_steps=30 format=2]
+[gd_resource type="Theme" load_steps=25 format=2]
 
 [ext_resource path="res://Data/UI/styles/line_edit_read_only.tres" type="StyleBox" id=1]
-[ext_resource path="res://Data/Fonts/FontMedium.tres" type="DynamicFont" id=2]
-[ext_resource path="res://Data/Fonts/FontIngame.tres" type="DynamicFont" id=3]
+[ext_resource path="res://Data/Fonts/FontMedium.tres" type="Font" id=2]
+[ext_resource path="res://Data/Fonts/FontIngame.tres" type="Font" id=3]
 [ext_resource path="res://Data/UI/check_button/on.png" type="Texture" id=4]
 [ext_resource path="res://Data/UI/styles/line_edit_normal.tres" type="StyleBox" id=5]
 [ext_resource path="res://Data/UI/styles/button_center_focus.tres" type="StyleBox" id=6]
@@ -61,6 +61,7 @@ bg_color = Color( 0.705882, 0.729412, 0.713726, 1 )
 
 [resource]
 default_font = ExtResource( 2 )
+default_font_size = 30
 Button/colors/font_color = Color( 0.117647, 0.423529, 0.576471, 1 )
 Button/colors/font_color_disabled = Color( 0.219608, 0.219608, 0.219608, 1 )
 Button/colors/font_color_focus = Color( 0.0941176, 0.352941, 0.478431, 1 )
@@ -68,6 +69,7 @@ Button/colors/font_color_hover = Color( 0.14902, 0.54902, 0.74902, 1 )
 Button/colors/font_color_pressed = Color( 0.0941176, 0.345098, 0.470588, 1 )
 Button/constants/hseparation = 2
 Button/fonts/font = ExtResource( 2 )
+Button/font_sizes/font_size = 30
 Button/styles/disabled = ExtResource( 10 )
 Button/styles/focus = ExtResource( 18 )
 Button/styles/hover = ExtResource( 14 )
@@ -91,6 +93,7 @@ ItemList/constants/icon_margin = 0
 ItemList/constants/line_separation = 0
 ItemList/constants/vseparation = 0
 ItemList/fonts/font = ExtResource( 2 )
+ItemList/font_sizes/font_size = 30
 ItemList/styles/bg = SubResource( 1 )
 ItemList/styles/bg_focus = null
 ItemList/styles/cursor = null
@@ -104,6 +107,7 @@ Label/constants/shadow_as_outline = 0
 Label/constants/shadow_offset_x = 0
 Label/constants/shadow_offset_y = 0
 Label/fonts/font = ExtResource( 2 )
+Label/font_sizes/font_size = 30
 Label/styles/normal = null
 LineEdit/colors/clear_button_color = Color( 0.878431, 0.878431, 0.878431, 1 )
 LineEdit/colors/clear_button_color_pressed = Color( 1, 1, 1, 1 )
@@ -114,6 +118,7 @@ LineEdit/colors/font_color_uneditable = Color( 0.0941176, 0.345098, 0.470588, 0.
 LineEdit/colors/selection_color = Color( 0.117647, 0.423529, 0.576471, 1 )
 LineEdit/constants/minimum_spaces = 12
 LineEdit/fonts/font = ExtResource( 2 )
+LineEdit/font_sizes/font_size = 30
 LineEdit/icons/clear = null
 LineEdit/styles/focus = ExtResource( 8 )
 LineEdit/styles/normal = ExtResource( 5 )
@@ -126,6 +131,7 @@ OptionButton/colors/font_color_pressed = Color( 0.0941176, 0.345098, 0.470588, 1
 OptionButton/constants/arrow_margin = 0
 OptionButton/constants/hseparation = 0
 OptionButton/fonts/font = ExtResource( 2 )
+OptionButton/font_sizes/font_size = 30
 OptionButton/icons/arrow = null
 OptionButton/styles/disabled = ExtResource( 19 )
 OptionButton/styles/focus = ExtResource( 22 )
@@ -142,7 +148,9 @@ PopupMenu/colors/font_color_separator = Color( 0, 0, 0, 1 )
 PopupMenu/constants/hseparation = 4
 PopupMenu/constants/vseparation = 0
 PopupMenu/fonts/font = ExtResource( 2 )
+PopupMenu/font_sizes/font_size = 30
 PopupMenu/fonts/font_separator = ExtResource( 2 )
+PopupMenu/font_sizes/font_separator_size = 30
 PopupMenu/icons/checked = null
 PopupMenu/icons/radio_checked = null
 PopupMenu/icons/radio_unchecked = null
@@ -156,10 +164,12 @@ PopupMenu/styles/panel_disabled = null
 PopupMenu/styles/separator = null
 RichTextLabel/colors/default_color = Color( 0.117647, 0.423529, 0.576471, 1 )
 RichTextLabel/fonts/normal_font = ExtResource( 3 )
+RichTextLabel/font_sizes/normal_font_size = 20
 TabContainer/colors/font_color_bg = Color( 0.117647, 0.423529, 0.576471, 1 )
 TabContainer/colors/font_color_disabled = Color( 0.219608, 0.219608, 0.219608, 1 )
 TabContainer/colors/font_color_fg = Color( 0.160784, 0.588235, 0.8, 1 )
 TabContainer/fonts/font = ExtResource( 2 )
+TabContainer/font_sizes/font_size = 30
 TabContainer/icons/decrement = null
 TabContainer/icons/decrement_highlight = null
 TabContainer/icons/increment = null
@@ -176,6 +186,7 @@ WindowDialog/constants/close_v_ofs = 18
 WindowDialog/constants/scaleborder_size = 0
 WindowDialog/constants/title_height = 19
 WindowDialog/fonts/title_font = ExtResource( 2 )
+WindowDialog/font_sizes/title_font_size = 30
 WindowDialog/icons/close = null
 WindowDialog/icons/close_highlight = null
 WindowDialog/styles/panel = ExtResource( 24 )

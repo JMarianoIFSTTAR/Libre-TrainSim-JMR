@@ -1,7 +1,7 @@
 [gd_scene load_steps=11 format=2]
 
 [ext_resource path="res://Data/UI/styles/complete_menu.tres" type="Theme" id=1]
-[ext_resource path="res://Data/Fonts/FontIngame.tres" type="DynamicFont" id=2]
+[ext_resource path="res://Data/Fonts/FontIngame.tres" type="Font" id=2]
 [ext_resource path="res://Data/UI/styles/button_left_focus.tres" type="StyleBox" id=3]
 [ext_resource path="res://Data/UI/styles/button_left_disabled.tres" type="StyleBox" id=4]
 [ext_resource path="res://Data/UI/styles/button_left_pressed.tres" type="StyleBox" id=5]
@@ -35,6 +35,7 @@ __meta__ = {
 offset_right = 984.0
 offset_bottom = 30.0
 theme_override_fonts/font = ExtResource( 2 )
+theme_override_font_sizes/font_size = 20
 text = "Hainfurt > Standart - Scenario > S1: Hainfurt - Buchenhain > 12:30:00"
 clip_text = true
 
@@ -90,6 +91,7 @@ offset_right = 280.0
 offset_bottom = 453.0
 size_flags_vertical = 3
 theme_override_fonts/normal_font = ExtResource( 2 )
+theme_override_font_sizes/normal_font_size = 20
 script = ExtResource( 9 )
 __meta__ = {
 "_edit_use_anchors_": false
@@ -293,6 +295,7 @@ offset_right = 280.0
 offset_bottom = 349.0
 size_flags_vertical = 3
 theme_override_fonts/normal_font = ExtResource( 2 )
+theme_override_font_sizes/normal_font_size = 20
 script = ExtResource( 9 )
 __meta__ = {
 "_edit_use_anchors_": false
@@ -316,6 +319,7 @@ offset_top = -16.0
 offset_right = 104.5
 offset_bottom = 16.0
 theme_override_fonts/font = ExtResource( 2 )
+theme_override_font_sizes/font_size = 20
 pressed = true
 text = "MENU_EASY_MODE"
 __meta__ = {

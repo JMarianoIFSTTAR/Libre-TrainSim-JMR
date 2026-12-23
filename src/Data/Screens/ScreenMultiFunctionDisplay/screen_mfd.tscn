@@ -1,12 +1,10 @@
-[gd_scene load_steps=10 format=2]
+[gd_scene load_steps=9 format=2]
 
 [ext_resource path="res://Data/Screens/ScreenMultiFunctionDisplay/screen_mfd.png" type="Texture" id=1]
-[ext_resource path="res://Data/Fonts/Oswald-Regular.ttf" type="DynamicFontData" id=2]
+[ext_resource path="res://Data/Fonts/Oswald-Regular.ttf" type="FontFile" id=2]
 [ext_resource path="res://Data/Screens/ScreenMultiFunctionDisplay/screen_mfd.gd" type="Script" id=3]
 
 [sub_resource type="Theme" id=1]
-
-[sub_resource type="DynamicFont" id=4]
 
 [sub_resource type="StyleBoxFlat" id=2]
 bg_color = Color( 0, 0.0470588, 0.741176, 1 )
@@ -17,10 +15,8 @@ bg_color = Color( 0.6, 0.6, 0.6, 0 )
 [sub_resource type="StyleBoxFlat" id=5]
 bg_color = Color( 0.741176, 0.364706, 0, 1 )
 
-[sub_resource type="DynamicFont" id=6]
-size = 40
-font_data = ExtResource( 2 )
-
+[sub_resource type="FontVariation" id=6]
+base_font = ExtResource( 2 )
 [node name="ScreenLeft" type="Node2D"]
 script = ExtResource( 3 )
 
@@ -37,7 +33,6 @@ rotation_degrees = -90.0
 pivot_offset = Vector2( 249.119, 36.5 )
 theme = SubResource( 1 )
 theme_override_colors/font_color = Color( 0, 0, 0, 0 )
-theme_override_fonts/font = SubResource( 4 )
 theme_override_styles/fill = SubResource( 2 )
 theme_override_styles/background = SubResource( 3 )
 min_value = 8.0
@@ -57,7 +52,6 @@ rotation_degrees = -90.0
 pivot_offset = Vector2( 249.119, 36.5 )
 theme = SubResource( 1 )
 theme_override_colors/font_color = Color( 0, 0, 0, 0 )
-theme_override_fonts/font = SubResource( 4 )
 theme_override_styles/fill = SubResource( 5 )
 theme_override_styles/background = SubResource( 3 )
 min_value = -0.01
@@ -75,7 +69,6 @@ rotation_degrees = -90.0
 pivot_offset = Vector2( 249.119, 36.5 )
 theme = SubResource( 1 )
 theme_override_colors/font_color = Color( 0, 0, 0, 0 )
-theme_override_fonts/font = SubResource( 4 )
 theme_override_styles/fill = SubResource( 5 )
 theme_override_styles/background = SubResource( 3 )
 min_value = -0.01
@@ -94,7 +87,6 @@ rotation_degrees = -90.0
 pivot_offset = Vector2( 249.119, 36.5 )
 theme = SubResource( 1 )
 theme_override_colors/font_color = Color( 0, 0, 0, 0 )
-theme_override_fonts/font = SubResource( 4 )
 theme_override_styles/fill = SubResource( 5 )
 theme_override_styles/background = SubResource( 3 )
 min_value = -0.01
@@ -113,7 +105,6 @@ rotation_degrees = -90.0
 pivot_offset = Vector2( 249.119, 36.5 )
 theme = SubResource( 1 )
 theme_override_colors/font_color = Color( 0, 0, 0, 0 )
-theme_override_fonts/font = SubResource( 4 )
 theme_override_styles/fill = SubResource( 5 )
 theme_override_styles/background = SubResource( 3 )
 min_value = -0.01
@@ -132,7 +123,6 @@ rotation_degrees = -90.0
 pivot_offset = Vector2( 249.119, 36.5 )
 theme = SubResource( 1 )
 theme_override_colors/font_color = Color( 0, 0, 0, 0 )
-theme_override_fonts/font = SubResource( 4 )
 theme_override_styles/fill = SubResource( 5 )
 theme_override_styles/background = SubResource( 3 )
 min_value = -0.01
@@ -151,7 +141,6 @@ rotation_degrees = -90.0
 pivot_offset = Vector2( 249.119, 36.5 )
 theme = SubResource( 1 )
 theme_override_colors/font_color = Color( 0, 0, 0, 0 )
-theme_override_fonts/font = SubResource( 4 )
 theme_override_styles/fill = SubResource( 2 )
 theme_override_styles/background = SubResource( 3 )
 min_value = -0.01
@@ -169,7 +158,6 @@ rotation_degrees = -90.0
 pivot_offset = Vector2( 249.119, 36.5 )
 theme = SubResource( 1 )
 theme_override_colors/font_color = Color( 0, 0, 0, 0 )
-theme_override_fonts/font = SubResource( 4 )
 theme_override_styles/fill = SubResource( 2 )
 theme_override_styles/background = SubResource( 3 )
 min_value = -0.01
@@ -188,7 +176,6 @@ rotation_degrees = -90.0
 pivot_offset = Vector2( 249.119, 36.5 )
 theme = SubResource( 1 )
 theme_override_colors/font_color = Color( 0, 0, 0, 0 )
-theme_override_fonts/font = SubResource( 4 )
 theme_override_styles/fill = SubResource( 2 )
 theme_override_styles/background = SubResource( 3 )
 min_value = -0.01
@@ -207,7 +194,6 @@ rotation_degrees = -90.0
 pivot_offset = Vector2( 249.119, 36.5 )
 theme = SubResource( 1 )
 theme_override_colors/font_color = Color( 0, 0, 0, 0 )
-theme_override_fonts/font = SubResource( 4 )
 theme_override_styles/fill = SubResource( 2 )
 theme_override_styles/background = SubResource( 3 )
 min_value = -0.01
@@ -226,7 +212,6 @@ rotation_degrees = -90.0
 pivot_offset = Vector2( 249.119, 36.5 )
 theme = SubResource( 1 )
 theme_override_colors/font_color = Color( 0, 0, 0, 0 )
-theme_override_fonts/font = SubResource( 4 )
 theme_override_styles/fill = SubResource( 2 )
 theme_override_styles/background = SubResource( 3 )
 min_value = -0.01
@@ -245,7 +230,6 @@ rotation_degrees = -90.0
 pivot_offset = Vector2( 249.119, 36.5 )
 theme = SubResource( 1 )
 theme_override_colors/font_color = Color( 0, 0, 0, 0 )
-theme_override_fonts/font = SubResource( 4 )
 theme_override_styles/fill = SubResource( 2 )
 theme_override_styles/background = SubResource( 3 )
 min_value = -0.01
@@ -261,6 +245,7 @@ offset_top = 18.5062
 offset_right = 1171.35
 offset_bottom = 78.5062
 theme_override_fonts/font = SubResource( 6 )
+theme_override_font_sizes/font_size = 40
 text = "12:00:00"
 __meta__ = {
 "_edit_use_anchors_": false

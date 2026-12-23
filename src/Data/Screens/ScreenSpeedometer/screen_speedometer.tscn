@@ -6,21 +6,17 @@
 [ext_resource path="res://Data/Screens/ScreenSpeedometer/DoorRight.png" type="Texture" id=4]
 [ext_resource path="res://Data/Screens/ScreenSpeedometer/DoorLeft.png" type="Texture" id=5]
 [ext_resource path="res://Data/Screens/ScreenSpeedometer/Doors.png" type="Texture" id=6]
-[ext_resource path="res://Data/Fonts/FontMediumBold.tres" type="DynamicFont" id=7]
-[ext_resource path="res://Data/Fonts/Oswald-Regular.ttf" type="DynamicFontData" id=9]
+[ext_resource path="res://Data/Fonts/FontMediumBold.tres" type="Font" id=7]
+[ext_resource path="res://Data/Fonts/Oswald-Regular.ttf" type="FontFile" id=9]
 [ext_resource path="res://Data/Screens/ScreenSpeedometer/richtung_fwd.png" type="Texture" id=10]
 [ext_resource path="res://Data/Screens/ScreenSpeedometer/richtung_bwd.png" type="Texture" id=11]
 [ext_resource path="res://Data/Screens/ScreenSpeedometer/richtung_neutral.png" type="Texture" id=12]
 [ext_resource path="res://Data/Screens/ScreenSpeedometer/screen_pzb.gd" type="Script" id=13]
 
-[sub_resource type="DynamicFont" id=1]
-size = 80
-font_data = ExtResource( 9 )
-
-[sub_resource type="DynamicFont" id=2]
-size = 45
-font_data = ExtResource( 9 )
-
+[sub_resource type="FontVariation" id=1]
+base_font = ExtResource( 9 )
+[sub_resource type="FontVariation" id=2]
+base_font = ExtResource( 9 )
 [node name="Screen1" type="Node2D"]
 process_mode = 1
 script = ExtResource( 1 )
@@ -37,6 +33,7 @@ offset_top = 380.005
 offset_right = 453.67
 offset_bottom = 500.005
 theme_override_fonts/font = SubResource( 1 )
+theme_override_font_sizes/font_size = 80
 text = "100"
 align = 1
 
@@ -46,6 +43,7 @@ offset_top = 19.8775
 offset_right = 738.367
 offset_bottom = 86.8775
 theme_override_fonts/font = SubResource( 2 )
+theme_override_font_sizes/font_size = 45
 text = "12:00:00"
 align = 1
 __meta__ = {
@@ -120,6 +118,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 6
 theme_override_colors/font_color = Color( 0, 0, 0, 1 )
 theme_override_fonts/font = ExtResource( 7 )
+theme_override_font_sizes/font_size = 30
 text = "ENFORCED_BREAKING"
 align = 1
 valign = 1
@@ -145,6 +144,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 6
 theme_override_colors/font_color = Color( 0, 0, 0, 1 )
 theme_override_fonts/font = ExtResource( 7 )
+theme_override_font_sizes/font_size = 30
 text = "ENGINE_OFF"
 align = 1
 valign = 1
@@ -170,6 +170,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 6
 theme_override_colors/font_color = Color( 0, 0, 0, 1 )
 theme_override_fonts/font = ExtResource( 7 )
+theme_override_font_sizes/font_size = 30
 text = "SIFA"
 align = 1
 valign = 1
@@ -196,6 +197,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 6
 theme_override_colors/font_color = Color( 0, 0, 0, 1 )
 theme_override_fonts/font = ExtResource( 7 )
+theme_override_font_sizes/font_size = 30
 text = "AUTOMATIC_DRIVING"
 align = 1
 valign = 1
@@ -230,6 +232,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 theme_override_colors/font_color = Color( 0, 0, 0, 1 )
 theme_override_fonts/font = ExtResource( 7 )
+theme_override_font_sizes/font_size = 30
 text = "55"
 align = 1
 valign = 1
@@ -250,6 +253,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 theme_override_colors/font_color = Color( 0, 0, 0, 1 )
 theme_override_fonts/font = ExtResource( 7 )
+theme_override_font_sizes/font_size = 30
 text = "70"
 align = 1
 valign = 1
@@ -270,6 +274,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 theme_override_colors/font_color = Color( 0, 0, 0, 1 )
 theme_override_fonts/font = ExtResource( 7 )
+theme_override_font_sizes/font_size = 30
 text = "85"
 align = 1
 valign = 1
@@ -289,6 +294,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 theme_override_colors/font_color = Color( 0, 0, 0, 1 )
 theme_override_fonts/font = ExtResource( 7 )
+theme_override_font_sizes/font_size = 30
 text = "Befehl 40"
 align = 1
 valign = 1
@@ -310,6 +316,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 theme_override_colors/font_color = Color( 0, 0, 0, 1 )
 theme_override_fonts/font = ExtResource( 7 )
+theme_override_font_sizes/font_size = 30
 text = "500 Hz"
 align = 1
 valign = 1
@@ -331,6 +338,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 theme_override_colors/font_color = Color( 0, 0, 0, 1 )
 theme_override_fonts/font = ExtResource( 7 )
+theme_override_font_sizes/font_size = 30
 text = "1000 Hz"
 align = 1
 valign = 1
