@@ -10,8 +10,11 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  GODOT_VERSION: 3.6.3
+  GODOT_VERSION: 4.7.2
   EXPORT_NAME: Libre_TrainSim
+  # Godot 4.x: the standard binary supports headless mode, and export templates
+  # install under <version>.stable in the platform data dir (see each job).
+  GODOT_BASE_URL: https://github.com/godotengine/godot/releases/download/${{env.GODOT_VERSION}}-stable
 
 jobs:
   export-windows:
@@ -20,151 +23,108 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
-        with:
-          fetch-depth: 0
+        uses: actions/checkout@v4
 
-      - name: Load Import Folder
-        uses: actions/cache/restore@v3
-        with:
-          path: src/.import
-          enableCrossOsArchive: true
-          key: Import-Windows-${{hashFiles('src/.import')}}
-          restore-keys: |
-            Import-Windows-${{hashFiles('src/.import')}}
-            Import-Windows-
-            Import-
-      
       - name: Download Godot
-        run: Invoke-WebRequest -o ../Godot_v${{env.GODOT_VERSION}}-stable_win64.exe.zip  https://github.com/godotengine/godot/releases/download/${{env.GODOT_VERSION}}-stable/Godot_v${{env.GODOT_VERSION}}-stable_win64.exe.zip
-      
+        run: Invoke-WebRequest -o ../Godot.zip $env:GODOT_BASE_URL/Godot_v$env:GODOT_VERSION-stable_win64.exe.zip
+
       - name: Extract Godot
-        run: 7z e ../Godot_v${{env.GODOT_VERSION}}-stable_win64.exe.zip -o".."
-      
+        run: |
+          Expand-Archive -Path ../Godot.zip -DestinationPath .. -Force
+          Get-ChildItem ../Godot_v$env:GODOT_VERSION-stable_win64.exe
+
       - name: Create Export Template Directory
-        run: mkdir "$env:appdata/godot/templates/"
-      
-      - name: Get Export Templates from Cache
-        id: export-templates-cache
-        uses: actions/cache@v3
-        with:
-          path: ../Godot_v${{env.GODOT_VERSION}}-stable_export_templates.tpz
-          key: Godot_v${{env.GODOT_VERSION}}-stable_export_templates.tpz
+        run: mkdir "$env:APPDATA/Godot/export_templates/"
 
       - name: Download Godot Release Templates
-        if: steps.export-templates-cache.outputs.cache-hit != 'true'
-        run: Invoke-WebRequest -o ../Godot_v${{env.GODOT_VERSION}}-stable_export_templates.tpz https://github.com/godotengine/godot/releases/download/${{env.GODOT_VERSION}}-stable/Godot_v${{env.GODOT_VERSION}}-stable_export_templates.tpz
+        run: Invoke-WebRequest -o ../templates.tpz $env:GODOT_BASE_URL/Godot_v$env:GODOT_VERSION-stable_export_templates.tpz
 
       - name: Extract and Install Templates
         run: |
-          7z e ../Godot_v${{env.GODOT_VERSION}}-stable_export_templates.tpz -o"$env:appdata/godot/templates/${{env.GODOT_VERSION}}.stable"
-          dir "$env:appdata/godot/templates/${{env.GODOT_VERSION}}.stable"
-      
+          tar -xf ../templates.tpz -C "$env:APPDATA/Godot/export_templates/$env:GODOT_VERSION.stable" --strip-components=1
+          dir "$env:APPDATA/Godot/export_templates/$env:GODOT_VERSION.stable"
+
       - name: Create Build Folders
         run: |
           mkdir build/windows
           mkdir build/windows-debug
 
-      # Export for Windows Release
+      - name: Import Project
+        run: ../Godot_v$env:GODOT_VERSION-stable_win64.exe --headless --path src --import
 
+      # Export for Windows Release
       - name: Export Windows Release
-        shell: bash
-        run: ../Godot_v${{env.GODOT_VERSION}}-stable_win64.exe src/project.godot -v --export "Windows Desktop" ../build/windows/${EXPORT_NAME}.exe
-      
+        run: ../Godot_v$env:GODOT_VERSION-stable_win64.exe --headless --path src --export-release "Windows Desktop" ../build/windows/${EXPORT_NAME}.exe
+
       - name: Upload Windows Release
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: windows
           path: build/windows
-      
-      # Export for Windows Debug
 
+      # Export for Windows Debug
       - name: Export Windows Debug
-        run: Start-Process ../Godot_v${{env.GODOT_VERSION}}-stable_win64.exe -ArgumentList 'src/project.godot -v --export-debug "Windows Desktop" ../build/windows-debug/${EXPORT_NAME}_debug.exe' -Wait -NoNewWindow -PassThru
-      
+        run: ../Godot_v$env:GODOT_VERSION-stable_win64.exe --headless --path src --export-debug "Windows Desktop" ../build/windows-debug/${EXPORT_NAME}_debug.exe
+
       - name: Upload Windows Debug
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: windows-debug
-          path: build/linux-windows
-      
-      - name: Store Import Folder
-        uses: actions/cache/save@v3
-        with:
-          path: src/.import
-          enableCrossOsArchive: true
-          key: Import-Windows-${{hashFiles('src/.import')}}
+          path: build/windows-debug
 
   export-linux:
-    # On Linux the import cache is just partially loaded for some weird reason. Probably due the headless build.
     name: Linux Exports
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
-        with:
-          fetch-depth: 0
+        uses: actions/checkout@v4
 
-      - name: Load Import Folder
-        uses: actions/cache/restore@v3
-        with:
-          path: src/.import
-          enableCrossOsArchive: true
-          key: Import-Linux-${{hashFiles('src/.import')}}
-          restore-keys: |
-            Import-Linux-${{hashFiles('src/.import')}}
-            Import-Linux-
-            Import-
-      
       - name: Download Godot
-        run: curl -L -o ../Godot_v${{env.GODOT_VERSION}}-stable_linux_headless.64.zip https://github.com/godotengine/godot/releases/download/${{env.GODOT_VERSION}}-stable/Godot_v${{env.GODOT_VERSION}}-stable_linux_headless.64.zip
-      
+        run: curl -sL -o ../Godot.zip ${{env.GODOT_BASE_URL}}/Godot_v${{env.GODOT_VERSION}}-stable_linux.x86_64.zip
+
       - name: Extract Godot
         run: |
-          unzip -d .. ../Godot_v${{env.GODOT_VERSION}}-stable_linux_headless.64.zip
-          ls -la ..
-      
+          unzip -j -o ../Godot.zip -d ..
+          chmod +x ../Godot_v${{env.GODOT_VERSION}}-stable_linux.x86_64
+
       - name: Create Export Template Directory
-        run: mkdir -v -p "${HOME}/.local/share/godot/templates/${{env.GODOT_VERSION}}.stable"
+        run: mkdir -v -p "${HOME}/.local/share/godot/export_templates/${{env.GODOT_VERSION}}.stable"
 
       - name: Download Godot Release Templates
-        run: curl -L -o ../Godot_v${{env.GODOT_VERSION}}-stable_export_templates.tpz https://github.com/godotengine/godot/releases/download/${{env.GODOT_VERSION}}-stable/Godot_v${{env.GODOT_VERSION}}-stable_export_templates.tpz
+        run: curl -sL -o ../templates.tpz ${{env.GODOT_BASE_URL}}/Godot_v${{env.GODOT_VERSION}}-stable_export_templates.tpz
 
       - name: Extract and Install Templates
         run: |
+          unzip -j -o -d "${HOME}/.local/share/godot/export_templates/${{env.GODOT_VERSION}}.stable" ../templates.tpz
+          ls -la "${HOME}/.local/share/godot/export_templates/${{env.GODOT_VERSION}}.stable"
 
-          unzip -j -d "${HOME}/.local/share/godot/templates/${{env.GODOT_VERSION}}.stable" ../Godot_v${{env.GODOT_VERSION}}-stable_export_templates.tpz
-          ls -la "${HOME}/.local/share/godot/templates/${{env.GODOT_VERSION}}.stable"
-      
       - name: Create Build Folders
         run: |
           mkdir -v -p build/linux
           mkdir -v -p build/linux-debug
 
+      - name: Import Project
+        run: ../Godot_v${{env.GODOT_VERSION}}-stable_linux.x86_64 --headless --path src --import
+
+      # Export for Linux Release
       - name: Export Linux Release
-        run: ../Godot_v${{env.GODOT_VERSION}}-stable_linux_headless.64 src/project.godot -v --export "Linux64" ../build/linux/${EXPORT_NAME}.x86_64
-      
+        run: ../Godot_v${{env.GODOT_VERSION}}-stable_linux.x86_64 --headless --path src --export-release "Linux64" ../build/linux/${EXPORT_NAME}.x86_64
+
       - name: Upload Linux Release
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: linux
           path: build/linux
 
+      # Export for Linux Debug
       - name: Export Linux Debug
-        run: ../Godot_v${{env.GODOT_VERSION}}-stable_linux_headless.64 src/project.godot -v --export-debug "Linux64" ../build/linux-debug/${EXPORT_NAME}_debug.x86_64
-      
+        run: ../Godot_v${{env.GODOT_VERSION}}-stable_linux.x86_64 --headless --path src --export-debug "Linux64" ../build/linux-debug/${EXPORT_NAME}_debug.x86_64
+
       - name: Upload Linux Debug
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: linux-debug
           path: build/linux-debug
-      
-      - name: Store Import Folder
-        uses: actions/cache/save@v3
-        with:
-          path: src/.import
-          enableCrossOsArchive: true
-          key: Import-Linux-${{hashFiles('src/.import')}}
 
   export-mac:
     # Yes, macOS has the most stable support... Contrary to linux, the caching works, we can do adhoc-notarisation, and it's faster
@@ -172,47 +132,25 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
-        with:
-          fetch-depth: 0
+        uses: actions/checkout@v4
 
-      - name: Load Import Folder
-        uses: actions/cache/restore@v3
-        with:
-          path: src/.import
-          enableCrossOsArchive: true
-          key: Import-Mac-${{hashFiles('src/.import')}}
-          restore-keys: |
-            Import-Mac-${{hashFiles('src/.import')}}
-            Import-Mac-
-            Import-
-      
       - name: Download Godot
-        run: curl -L -o ../Godot_v${{env.GODOT_VERSION}}-stable_osx.universal.zip https://github.com/godotengine/godot/releases/download/${{env.GODOT_VERSION}}-stable/Godot_v${{env.GODOT_VERSION}}-stable_osx.universal.zip
-      
+        run: curl -sL -o ../Godot.zip ${{env.GODOT_BASE_URL}}/Godot_v${{env.GODOT_VERSION}}-stable_macos.universal.zip
+
       - name: Extract Godot
-        run: unzip -d .. ../Godot_v${{env.GODOT_VERSION}}-stable_osx.universal.zip
-      
+        run: unzip -o ../Godot.zip -d ..
+
       - name: Create Export Template Directory
-        run: mkdir -v -p "${HOME}/Library/Application Support/Godot/templates/${{env.GODOT_VERSION}}.stable"
-      
-      - name: Get Export Templates from Cache
-        id: export-templates-cache
-        uses: actions/cache@v3
-        with:
-          path: ../Godot_v${{env.GODOT_VERSION}}-stable_export_templates.tpz
-          key: Godot_v${{env.GODOT_VERSION}}-stable_export_templates.tpz
+        run: mkdir -v -p "${HOME}/Library/Application Support/Godot/export_templates/${{env.GODOT_VERSION}}.stable"
 
       - name: Download Godot Release Templates
-        if: steps.export-templates-cache.outputs.cache-hit != 'true'
-        run: curl -L -o ../Godot_v${{env.GODOT_VERSION}}-stable_export_templates.tpz https://github.com/godotengine/godot/releases/download/${{env.GODOT_VERSION}}-stable/Godot_v${{env.GODOT_VERSION}}-stable_export_templates.tpz
+        run: curl -sL -o ../templates.tpz ${{env.GODOT_BASE_URL}}/Godot_v${{env.GODOT_VERSION}}-stable_export_templates.tpz
 
       - name: Extract and Install Templates
         run: |
+          unzip -j -o -d "${HOME}/Library/Application Support/Godot/export_templates/${{env.GODOT_VERSION}}.stable" ../templates.tpz
+          ls -la "${HOME}/Library/Application Support/Godot/export_templates/${{env.GODOT_VERSION}}.stable"
 
-          unzip -j -d "${HOME}/Library/Application Support/Godot/templates/${{env.GODOT_VERSION}}.stable" ../Godot_v${{env.GODOT_VERSION}}-stable_export_templates.tpz
-          ls -la "${HOME}/Library/Application Support/Godot/templates/${{env.GODOT_VERSION}}.stable"
-      
       - name: Create Build Folders
         run: |
           mkdir -v -p build/mac
@@ -220,47 +158,45 @@ jobs:
           mkdir -v -p build/windows
           mkdir -v -p build/windows-debug
 
+      - name: Import Project
+        run: ../Godot.app/Contents/MacOS/Godot --headless --path src --import
+
+      # Export for macOS Release
       - name: Export MacOS Release
-        run: ../Godot.app/Contents/MacOS/Godot src/project.godot -v --export "Mac OSX" ../build/mac/$EXPORT_NAME.zip
-      
+        run: ../Godot.app/Contents/MacOS/Godot --headless --path src --export-release "Mac OSX" ../build/mac/$EXPORT_NAME.zip
+
       - name: Upload MacOS Release
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: mac
           path: build/mac
-  
+
+      # Export for macOS Debug
       - name: Export MacOS Debug
-        run: ../Godot.app/Contents/MacOS/Godot src/project.godot -v --export-debug "Mac OSX" ../build/mac-debug/${EXPORT_NAME}_debug.zip
-      
+        run: ../Godot.app/Contents/MacOS/Godot --headless --path src --export-debug "Mac OSX" ../build/mac-debug/${EXPORT_NAME}_debug.zip
+
       - name: Upload MacOS Debug
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: mac-debug
           path: build/mac-debug
-      
+
+      # Cross-export Windows from macOS (same editor binary, no Wine needed)
       - name: Export Windows Release
-        run: ../Godot.app/Contents/MacOS/Godot src/project.godot -v --export "Windows Desktop" ../build/windows/$EXPORT_NAME.exe
-      
+        run: ../Godot.app/Contents/MacOS/Godot --headless --path src --export-release "Windows Desktop" ../build/windows/$EXPORT_NAME.exe
+
       - name: Upload Windows Release
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: windows
           path: build/windows
-  
+
+      # Export for Windows Debug
       - name: Export Windows Debug
-        run: ../Godot.app/Contents/MacOS/Godot src/project.godot -v --export-debug "Windows Desktop" ../build/windows-debug/${EXPORT_NAME}_debug.exe
-      
+        run: ../Godot.app/Contents/MacOS/Godot --headless --path src --export-debug "Windows Desktop" ../build/windows-debug/${EXPORT_NAME}_debug.exe
+
       - name: Upload Windows Debug
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: windows-debug
           path: build/windows-debug
-
-      - name: Store Import Folder
-        uses: actions/cache/save@v3
-        with:
-          path: src/.import
-          enableCrossOsArchive: true
-          key: Import-Mac-${{hashFiles('src/.import')}}
-
-# Add Android (https://github.com/abarichello/godot-ci/blob/master/.gitlab-ci.yml#L63-L99)
