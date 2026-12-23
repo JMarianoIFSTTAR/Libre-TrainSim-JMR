@@ -98,13 +98,13 @@ func apply_user_settings() -> void:
 	if Root.mobile_version:
 		$DirectionalLight.shadow_enabled = false
 		player.get_node("Camera").far = 400
-		get_viewport().set_msaa(0)
+		get_viewport().msaa_3d = Viewport.MSAA_DISABLED
 		$WorldEnvironment.environment.fog_enabled = false
 		return
 	if get_node("DirectionalLight") != null:
 		$DirectionalLight.shadow_enabled = ProjectSettings["game/graphics/shadows"]
 	player.get_node("Camera").far = ProjectSettings["game/gameplay/view_distance"]
-	get_viewport().set_msaa(ProjectSettings["rendering/quality/filters/msaa"])
+	get_viewport().msaa_3d = int(ProjectSettings["rendering/quality/filters/msaa"])
 	$WorldEnvironment.environment.fog_enabled = ProjectSettings["game/graphics/fog"]
 
 

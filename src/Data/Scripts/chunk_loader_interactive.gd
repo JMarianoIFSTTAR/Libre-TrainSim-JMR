@@ -110,7 +110,7 @@ func _spawn_empty_chunk():
 
 func _add_chunk_to_scene_tree(chunk):
 	# This should never happen! If it does, we're hiding a bug.
-	if chunk_manager.world.get_node("Chunks").has_node(chunk.name):
+	if chunk_manager.world.get_node("Chunks").has_node(NodePath(chunk.name)):
 		Log.warn("Chunk already loaded: %s" % chunk.name, self)
 		_loaded_chunks.push_back(chunk.name)
 		chunk.free()

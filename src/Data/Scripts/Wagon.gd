@@ -41,7 +41,9 @@ func initalize() -> void:
 	register_passenger_path_nodes()
 	register_seats()
 
-	$MeshInstance3D.show()
+	var mesh_instance: Node = get_node_or_null("MeshInstance3D")
+	if mesh_instance != null:
+		mesh_instance.show()
 
 	var personsNode := Node3D.new()
 	personsNode.name = "Persons"

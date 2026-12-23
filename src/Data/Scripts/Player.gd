@@ -1795,7 +1795,7 @@ func _bake_signals() -> void:
 	var current_step_length: float = 0.0
 	for entry in route_information:
 		var rail_signals = entry.rail.attached_signals
-		rail_signals.sort_custom(self, "sort_signals_by_distance")
+		rail_signals.sort_custom(sort_signals_by_distance)
 		if not entry.forward:
 			rail_signals.reverse()
 

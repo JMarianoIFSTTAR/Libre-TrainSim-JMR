@@ -10,7 +10,7 @@ enum InputType {
 var _cached_icons := {}
 var _custom_input_actions := {}
 
-var _last_input_type
+var _last_input_type = InputType.KEYBOARD_MOUSE
 var _last_controller := -1
 var _settings
 

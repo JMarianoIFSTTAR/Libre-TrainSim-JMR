@@ -165,8 +165,11 @@ func _update_action_animation() -> void:
 
 
 func _update_visual_animation(animation: String) -> void:
-	if $VisualInstance3D/AnimationPlayer.current_animation != animation:
-		$VisualInstance3D/AnimationPlayer.play(animation)
+	var animation_player: AnimationPlayer = get_node_or_null("VisualInstance/AnimationPlayer")
+	if animation_player == null:
+		return
+	if animation_player.current_animation != animation:
+		animation_player.play(animation)
 
 
 func is_assigned_door_open() -> bool:

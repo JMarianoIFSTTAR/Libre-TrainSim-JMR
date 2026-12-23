@@ -166,9 +166,12 @@ func _update() -> void:
 	multimesh_instance.multimesh.instance_count = visible_segments
 
 	if multimesh_instance.multimesh.mesh == null:
-		multimesh_instance.multimesh.mesh = rail_type_node.get_child(0).mesh
-		for i in range(rail_type_node.get_child(0).get_surface_material_count()):
-			multimesh_instance.multimesh.mesh.surface_set_material(i, rail_type_node.get_child(0).get_surface_material(i))
+		var rail_mesh: Mesh = rail_type_node.get_child(0).mesh
+		multimesh_instance.multimesh.mesh = rail_mesh
+		for i in range(rail_mesh.get_surface_count()):
+			var surface_material: Material = rail_mesh.surface_get_material(i)
+			if surface_material != null:
+				multimesh_instance.multimesh.mesh.surface_set_material(i, surface_material)
 
 	for i in range(visible_segments):
 		multimesh_instance.multimesh.set_instance_transform(i, get_local_transform_at_distance(i*build_distance))

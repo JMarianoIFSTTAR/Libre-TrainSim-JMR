@@ -21,9 +21,9 @@ func _ready() -> void:
 	$Acceleration2.stream = acceleration_2
 	$AccelerationTransition.stream = acceleration_transition
 
-	$Idle.unit_db = -50
-	$Acceleration1.unit_db = -50
-	$Acceleration2.unit_db = -50
+	$Idle.volume_db = -50
+	$Acceleration1.volume_db = -50
+	$Acceleration2.volume_db = -50
 
 	$AccelerationTransition.stream.loop = false
 
@@ -39,13 +39,13 @@ func _process(delta) -> void:
 
 	## Idle Engine:
 	if player.engine:
-		$Idle.unit_db = lerp(0, $Idle.unit_db, delta*2)
+		$Idle.volume_db = lerp(0.0, $Idle.volume_db, delta*2)
 	else:
-		$Idle.unit_db = lerp(-50, $Idle.unit_db, delta*2)
+		$Idle.volume_db = lerp(-50.0, $Idle.volume_db, delta*2)
 
 	## Accleration
 	### Main Volume of accleration
-	var sollAcceleration = -50
+	var sollAcceleration: float = -50.0
 	if player.engine and player.speed != 0:
 		if  Math.speed_to_kmh(player.speed) < 60:
 			sollAcceleration = -30 + abs(player.command*30)
@@ -64,26 +64,26 @@ func _process(delta) -> void:
 
 	### Acceleration Mixing:
 	if acceleration_sound_index == 1:
-		$Acceleration1.unit_db = lerp(0, $Acceleration1.unit_db, delta*2)
-		$Acceleration2.unit_db = lerp(-50, $Acceleration2.unit_db, delta*2)
+		$Acceleration1.volume_db = lerp(0.0, $Acceleration1.volume_db, delta*2)
+		$Acceleration2.volume_db = lerp(-50.0, $Acceleration2.volume_db, delta*2)
 	if acceleration_sound_index == 2:
-		$Acceleration1.unit_db = lerp(-50, $Acceleration1.unit_db, delta*2)
-		$Acceleration2.unit_db = lerp(0, $Acceleration2.unit_db, delta*2)
+		$Acceleration1.volume_db = lerp(-50.0, $Acceleration1.volume_db, delta*2)
+		$Acceleration2.volume_db = lerp(0.0, $Acceleration2.volume_db, delta*2)
 	if acceleration_sound_index == 0: # Transistion from 1 to 2:
 		if acceleration_timer == 0.0:
 			$AccelerationTransition.play(0)
 		if acceleration_timer > acceleration_transition_1_delta_length_in_ms/1000.0: # Set acceleration 1 down
-			$Acceleration1.unit_db = lerp(-50, $Acceleration1.unit_db, delta*4)
-			$Acceleration2.unit_db = lerp(-50, $Acceleration2.unit_db, delta*4) # just to be safe, that this is off. (normally that should be the case)
+			$Acceleration1.volume_db = lerp(-50.0, $Acceleration1.volume_db, delta*4)
+			$Acceleration2.volume_db = lerp(-50.0, $Acceleration2.volume_db, delta*4) # just to be safe, that this is off. (normally that should be the case)
 		if acceleration_timer > acceleration_transition_length_in_ms/1000.0 - acceleration_transition_2_delta_length_in_ms/1000.0: # Set acceleration 2 uo
-			$Acceleration2.unit_db = lerp(0, $Acceleration2.unit_db, delta*4)
+			$Acceleration2.volume_db = lerp(0.0, $Acceleration2.volume_db, delta*4)
 		if acceleration_timer > acceleration_transition_length_in_ms/1000.0 + acceleration_transition_2_delta_length_in_ms/1000.0:
 			acceleration_sound_index = 2
 		acceleration_timer += delta
 
-	$Acceleration1.unit_db = min(lerp(sollAcceleration, $Acceleration1.unit_db, delta*4), $Acceleration1.unit_db)
-	$Acceleration2.unit_db = min(sollAcceleration, $Acceleration2.unit_db)
-	$AccelerationTransition.unit_db = sollAcceleration
+	$Acceleration1.volume_db = min(lerp(sollAcceleration, $Acceleration1.volume_db, delta*4), $Acceleration1.volume_db)
+	$Acceleration2.volume_db = min(sollAcceleration, $Acceleration2.volume_db)
+	$AccelerationTransition.volume_db = sollAcceleration
 
 	### Pitching:
 	$Acceleration2.pitch_scale = 1.0 + (Math.speed_to_kmh(player.speed)-10.0)/300.0
@@ -102,8 +102,8 @@ func _process(delta) -> void:
 #		sollCurveSound = -25.0 + (Math.speed_to_kmh(player.speed)/80.0 * abs(300.0/wagon.currentRail.radius))*5
 #
 ##	print(sollCurveSound)
-#	$CurveSound.unit_db = lerp(sollCurveSound, $CurveSound.unit_db, delta)
-##	$CurveSound.unit_db = 10
+#	$CurveSound.volume_db = lerp(sollCurveSound, $CurveSound.volume_db, delta)
+##	$CurveSound.volume_db = 10
 #
 #	## Drive Sound:
 #	$DriveSound.pitch_scale = 0.5 + Math.speed_to_kmh(player.speed)/200.0
@@ -112,11 +112,11 @@ func _process(delta) -> void:
 #		driveSoundDb = 10
 #	if player.speed == 0:
 #		driveSoundDb = -50.0
-#	$DriveSound.unit_db = lerp(driveSoundDb, $DriveSound.unit_db, delta)
+#	$DriveSound.volume_db = lerp(driveSoundDb, $DriveSound.volume_db, delta)
 #
 #	var sollBreakSound = -50.0
 #	if not (player.speed >= 5 or player.command >= 0 or player.speed == 0):
 #		sollBreakSound = -20.0 -player.command * 5.0/player.speed
 #		if sollBreakSound > 10:
 #			sollBreakSound = 10
-#	$BrakeSound.unit_db = lerp(sollBreakSound, $BrakeSound.unit_db, delta)
+#	$BrakeSound.volume_db = lerp(sollBreakSound, $BrakeSound.volume_db, delta)

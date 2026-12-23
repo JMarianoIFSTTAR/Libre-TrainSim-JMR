@@ -38,9 +38,10 @@ func update_visual_instance() -> void:
 
 	visible = rail.visible
 	if not rail.visible:
-		if get_node_or_null("VisualInstance") != null:
-			self.disconnect("signal_changed", Callable($VisualInstance3D, "update_visual_instance"))
-			$VisualInstance3D.queue_free()
+		var visual_instance: Node = get_node_or_null("VisualInstance")
+		if visual_instance != null:
+			self.disconnect("signal_changed", Callable(visual_instance, "update_visual_instance"))
+			visual_instance.queue_free()
 			if get_node_or_null("SelectCollider") != null:
 				$SelectCollider.queue_free()
 

@@ -44,7 +44,7 @@ func init_map() -> void:
 			create_station(signal_i)
 
 	close_map()
-	camera.current = true
+	camera.make_current()
 
 
 func open_full_map() -> void:
