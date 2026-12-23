@@ -26,3 +26,4 @@ Actions correctives priorisées pour l'état actuel du fork JMR (migration Godot
 - T14. Supprimer le code mort et les exemples Godot 3 restants (exemples d'addons, `Test.wav`/`Test.ogg`, utilitaires inutilisés).
 - T15. Uniformiser le style GDScript (indentation 4 espaces, typage des signatures, `@onready`) sur les fichiers migrés.
 - T16. Purger `src/.godot/` et tout artefact de cache avant engagement, et documenter la procédure de build/run Godot 4.7.
+- T17. (Option) Publier la skill `godot-3x-to-4x` (`.opencode/skills/skills/godot-3x-to-4x/`, créée localement le 2026-12-23) en PR upstream vers `github.com/vl4dt/godot-skills` : vérifier d'abord la conformité aux conventions du repo (`lint-skills.sh`, `validate-skills.sh`, `verify.sh`), et décider de commiter `.opencode/` localement seulement si un équivalent n'est pas déjà proposé en amont.
