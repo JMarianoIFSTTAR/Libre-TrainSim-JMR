@@ -18,7 +18,7 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="ViewportContainer" type="ViewportContainer" parent="."]
+[node name="ViewportContainer" type="SubViewportContainer" parent="."]
 visible = false
 anchor_right = 1.0
 anchor_bottom = 1.0
