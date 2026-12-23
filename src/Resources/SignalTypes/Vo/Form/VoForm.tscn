@@ -102,58 +102,55 @@ script = ExtResource( 6 )
 [node name="formsignal_vo" parent="." instance=ExtResource( 1 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.667 )
 
-[node name="Skeleton" parent="formsignal_vo/Armature" index="0"]
-bones/0/bound_children = [ NodePath("lowerLight") ]
-bones/1/bound_children = [ NodePath("upperLight") ]
 
-[node name="lowerLight" type="BoneAttachment" parent="formsignal_vo/Armature/Skeleton" index="1"]
+[node name="lowerLight" type="BoneAttachment" parent="formsignal_vo/Armature/Skeleton3D" index="1"]
 transform = Transform( 1, 8.24355e-16, 0, 0, 0, 1, 8.24355e-16, -1, 0, -4.00696e-16, 1.79601, 0.278533 )
 bone_name = "lowerLight"
 
-[node name="Orange" type="MeshInstance3D" parent="formsignal_vo/Armature/Skeleton/lowerLight"]
+[node name="Orange" type="MeshInstance3D" parent="formsignal_vo/Armature/Skeleton3D/lowerLight"]
 transform = Transform( 1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.0503279, 0.126566, -0.0945429 )
 material_override = SubResource( 1 )
 cast_shadow = 0
 mesh = SubResource( 2 )
 
-[node name="MeshInstance2" type="MeshInstance3D" parent="formsignal_vo/Armature/Skeleton/lowerLight/Orange"]
+[node name="MeshInstance2" type="MeshInstance3D" parent="formsignal_vo/Armature/Skeleton3D/lowerLight/Orange"]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0 )
 material_override = SubResource( 3 )
 mesh = SubResource( 4 )
 
-[node name="Green" type="MeshInstance3D" parent="formsignal_vo/Armature/Skeleton/lowerLight"]
+[node name="Green" type="MeshInstance3D" parent="formsignal_vo/Armature/Skeleton3D/lowerLight"]
 transform = Transform( 1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.0503279, 0.126597, 0.097876 )
 material_override = SubResource( 5 )
 cast_shadow = 0
 mesh = SubResource( 2 )
 
-[node name="MeshInstance3" type="MeshInstance3D" parent="formsignal_vo/Armature/Skeleton/lowerLight/Green"]
+[node name="MeshInstance3" type="MeshInstance3D" parent="formsignal_vo/Armature/Skeleton3D/lowerLight/Green"]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0 )
 material_override = SubResource( 6 )
 mesh = SubResource( 4 )
 
-[node name="upperLight" type="BoneAttachment" parent="formsignal_vo/Armature/Skeleton" index="2"]
+[node name="upperLight" type="BoneAttachment" parent="formsignal_vo/Armature/Skeleton3D" index="2"]
 transform = Transform( 1, 0, 2.05834e-06, 2.05834e-06, 0, -1, 0, 1, 0, -4.99553e-16, 2.26869, 0.356953 )
 bone_name = "upperLight"
 
-[node name="Orange" type="MeshInstance3D" parent="formsignal_vo/Armature/Skeleton/upperLight"]
+[node name="Orange" type="MeshInstance3D" parent="formsignal_vo/Armature/Skeleton3D/upperLight"]
 transform = Transform( 1.5, -4.33681e-19, -3.12978e-20, 0, 1.5, -7.10543e-15, -1.65171e-20, 7.10543e-15, 1.5, -0.0503267, 0.119757, -0.103139 )
 material_override = SubResource( 1 )
 cast_shadow = 0
 mesh = SubResource( 2 )
 
-[node name="MeshInstance2" type="MeshInstance3D" parent="formsignal_vo/Armature/Skeleton/upperLight/Orange"]
+[node name="MeshInstance2" type="MeshInstance3D" parent="formsignal_vo/Armature/Skeleton3D/upperLight/Orange"]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0 )
 material_override = SubResource( 3 )
 mesh = SubResource( 4 )
 
-[node name="Green" type="MeshInstance3D" parent="formsignal_vo/Armature/Skeleton/upperLight"]
+[node name="Green" type="MeshInstance3D" parent="formsignal_vo/Armature/Skeleton3D/upperLight"]
 transform = Transform( 1.5, -2.1684e-19, -3.12978e-20, 0, 1.5, -7.10543e-15, -1.65171e-20, 7.10543e-15, 1.5, -0.0503272, 0.121912, 0.0897388 )
 material_override = SubResource( 5 )
 cast_shadow = 0
 mesh = SubResource( 2 )
 
-[node name="MeshInstance3" type="MeshInstance3D" parent="formsignal_vo/Armature/Skeleton/upperLight/Green"]
+[node name="MeshInstance3" type="MeshInstance3D" parent="formsignal_vo/Armature/Skeleton3D/upperLight/Green"]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0 )
 material_override = SubResource( 6 )
 mesh = SubResource( 4 )

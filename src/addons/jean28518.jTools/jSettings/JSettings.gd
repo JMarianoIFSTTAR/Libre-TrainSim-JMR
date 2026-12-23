@@ -102,7 +102,7 @@ func save_settings():
 
 
 func update_settings_window():
-	$"%Fullscreen".button_pressed = ProjectSettings["display/window/size/fullscreen"]
+	$"%Fullscreen".button_pressed = DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
 	$"%Vsync".button_pressed = ProjectSettings["display/window/vsync/use_vsync"]
 	$"%FpsLimitToggle".button_pressed = (ProjectSettings["debug/settings/fps/force_fps"] != 0)
 	show_fps_limit(not ProjectSettings["display/window/vsync/use_vsync"])
@@ -129,7 +129,7 @@ func hide():
 
 ## Setter/Getter ###############################################################
 func set_fullscreen(val: bool):
-	ProjectSettings["display/window/size/fullscreen"] = val
+	ProjectSettings["display/window/size/mode"] = DisplayServer.WINDOW_MODE_FULLSCREEN if val else DisplayServer.WINDOW_MODE_WINDOWED
 	save_settings()
 	if val:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
@@ -166,7 +166,7 @@ func set_language(language_code: String):
 	TranslationServer.set_locale(language_code)
 
 func get_language() -> String:
-	var language_code = ProjectSettings["locale/overwritten_language"]
+	var language_code: String = ProjectSettings.get_setting("locale/overwritten_language", "")
 	if language_code == "":
 		return TranslationServer.get_locale().rsplit("_")[0]
 	else:

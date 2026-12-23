@@ -18,7 +18,9 @@ enum Hz {
 var attached_signal_node: Node3D
 func set_attached_signal(val: NodePath) -> void:
 	attached_signal = val
-	attached_signal_node = get_node(val)
+	# get_node_or_null: during scene deserialization the target is not yet
+	# in the tree, the real resolution happens in _ready()
+	attached_signal_node = get_node_or_null(val)
 
 
 var is_active: bool = false
@@ -26,7 +28,7 @@ var is_active: bool = false
 
 func _ready() -> void:
 	if attached_signal_node == null:
-		attached_signal_node = get_node(attached_signal)
+		attached_signal_node = get_node_or_null(attached_signal)
 		#print(name, ": Attached to: ", attached_signal_node.name)
 		if attached_signal_node == null:
 			print(name, ": CAN'T FIND ATTACHED SIGNAL NODE! (", attached_signal,")")
