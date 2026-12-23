@@ -36,14 +36,13 @@ func _ready():
 
 	Validate.ok($Feedback.connect("popup_hide", Callable($Buttons/Play, "grab_focus")))
 
-	Validate.ok($Play.connect("hide", Callable($Buttons/Play, "grab_focus")))
-	Validate.ok($Content.connect("hide", Callable($Buttons/Content, "grab_focus")))
-	Validate.ok(create_menu.connect("hide", Callable($Buttons/Create, "grab_focus")))
-	Validate.ok(jSettings.get_node("JSettings").connect("hide", Callable($Buttons/Settings, "grab_focus")))
-	Validate.ok($About.connect("hide", Callable($Buttons/About, "grab_focus")))
+	Validate.ok($Play.connect("visibility_changed", Callable(self, "_on_panel_visibility_changed").bind($Play, $Buttons/Play)))
+	Validate.ok($Content.connect("visibility_changed", Callable(self, "_on_panel_visibility_changed").bind($Content, $Buttons/Content)))
+	Validate.ok(jSettings.get_node("JSettings").connect("visibility_changed", Callable(self, "_on_panel_visibility_changed").bind(jSettings.get_node("JSettings"), $Buttons/Settings)))
+	Validate.ok($About.connect("visibility_changed", Callable(self, "_on_panel_visibility_changed").bind($About, $Buttons/About)))
 
-	Validate.ok($TrackEditorSelection.connect("hide", Callable($CreateMenu/TrackEditor, "grab_focus")))
-	Validate.ok($ScenarioEditorSelection.connect("hide", Callable($CreateMenu/ScenarioEditor, "grab_focus")))
+	Validate.ok($TrackEditorSelection.connect("visibility_changed", Callable(self, "_on_panel_visibility_changed").bind($TrackEditorSelection, $CreateMenu/TrackEditor)))
+	Validate.ok($ScenarioEditorSelection.connect("visibility_changed", Callable(self, "_on_panel_visibility_changed").bind($ScenarioEditorSelection, $CreateMenu/ScenarioEditor)))
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -108,6 +107,13 @@ func _on_CreateMenu_Back_pressed():
 func _on_CreateMenu_visibility_changed() -> void:
 	if create_menu.visible:
 		$CreateMenu/Back.grab_focus()
+	else:
+		$Buttons/Create.grab_focus()
+
+
+func _on_panel_visibility_changed(panel: CanvasItem, focus_target: Control) -> void:
+	if not panel.visible:
+		focus_target.grab_focus()
 
 
 func _on_ScenarioEditor_pressed():

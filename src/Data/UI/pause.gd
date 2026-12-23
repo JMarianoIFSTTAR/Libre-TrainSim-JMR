@@ -13,8 +13,8 @@ var player: LTSPlayer
 
 
 func _ready() -> void:
-	Validate.ok($StationJumper.connect("hide", Callable($CenterContainer/HBox/JumpToStation, "grab_focus")))
-	Validate.ok(settings.connect("hide", Callable($CenterContainer/HBox/Settings, "grab_focus")))
+	Validate.ok($StationJumper.connect("visibility_changed", Callable(self, "_on_panel_visibility_changed").bind($StationJumper, $CenterContainer/HBox/JumpToStation)))
+	Validate.ok(settings.connect("visibility_changed", Callable(self, "_on_panel_visibility_changed").bind(settings, $CenterContainer/HBox/Settings)))
 
 
 @warning_ignore("native_method_override")
@@ -64,6 +64,11 @@ func _on_Back_pressed() -> void:
 	unpause()
 	# The pause menu is already closed, so the "ui_accept" event would not be caught when it reaches _unhandled_input
 	accept_event()
+
+
+func _on_panel_visibility_changed(panel: CanvasItem, focus_target: Control) -> void:
+	if not panel.visible:
+		focus_target.grab_focus()
 
 
 func _on_Quit_pressed() -> void:

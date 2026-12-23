@@ -14,7 +14,7 @@ var _last_input_type
 var _last_controller := -1
 var _settings
 
-var Mapper = preload("res://addons/controller_icons/Mapper.gd").new()
+var Mapper
 
 func _set_last_input_type(__last_input_type):
 	_last_input_type = __last_input_type
@@ -23,6 +23,11 @@ func _set_last_input_type(__last_input_type):
 func _enter_tree():
 	if Engine.is_editor_hint():
 		_parse_input_actions()
+
+func _exit_tree():
+	if Mapper != null:
+		Mapper.free()
+		Mapper = null
 
 func _parse_input_actions():
 	# A script running at editor ("tool") level only has
@@ -45,6 +50,8 @@ func _ready():
 		_settings = ControllerSettings.new()
 	if _settings.custom_mapper:
 		Mapper = _settings.custom_mapper.new()
+	else:
+		Mapper = preload("res://addons/controller_icons/Mapper.gd").new()
 
 	# Wait a frame to give a chance for the app to initialize
 	await get_tree().process_frame
