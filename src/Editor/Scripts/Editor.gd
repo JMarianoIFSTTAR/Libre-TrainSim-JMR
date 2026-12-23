@@ -41,7 +41,7 @@ func _ready() -> void:
 
 func _port_to_new_trackinfo():
 	var info_file = current_track_path.path_join(current_track_name) + ".trackinfo"
-	if not DirAccess.file_exists(info_file):
+	if not FileAccess.file_exists(info_file):
 		return
 
 	var jsavemodule = jSaveModule.new()
@@ -62,12 +62,12 @@ func _port_to_new_trackinfo():
 	if ResourceSaver.save(world_config, new_file) != OK:
 		Log.err("Failed to save world config %s" % new_file, self)
 
-	dir.remove(info_file)
+	DirAccess.remove_absolute(info_file)
 
 
 func _port_very_old_trackinfo():
 	var old_cfg = current_track_path.path_join(current_track_name) + "-scenarios.cfg"
-	if not DirAccess.file_exists(old_cfg):
+	if not FileAccess.file_exists(old_cfg):
 		return
 
 	var jsavemodule = jSaveModule.new()
@@ -93,7 +93,7 @@ func _port_very_old_trackinfo():
 
 func _port_v1_to_v2_chunks() -> void:
 	var save_file := current_track_path.path_join(current_track_name) + ".save"
-	if DirAccess.file_exists(save_file):
+	if FileAccess.file_exists(save_file):
 		return
 	if world.get_meta("chunk_version", 1) >= 2:
 		return
@@ -114,7 +114,9 @@ func _port_v1_to_v2_chunks() -> void:
 	var buildings := []
 	var track_objects := []
 
-	var err := dir.open(current_track_path.path_join("chunks"))
+	var dir := DirAccess.open(current_track_path.path_join("chunks"))
+	if dir == null:
+		return
 	dir.list_dir_begin()
 	var file_name := dir.get_next()
 	while file_name != "":
@@ -233,7 +235,7 @@ func _port_v1_to_v2_chunks() -> void:
 
 func _port_to_new_chunk_system() -> void:
 	var save_file = current_track_path.path_join(current_track_name) + ".save"
-	if not DirAccess.file_exists(save_file):
+	if not FileAccess.file_exists(save_file):
 		return
 
 	# convert degrees to radians and fix track object positions
@@ -246,7 +248,7 @@ func _port_to_new_chunk_system() -> void:
 	for logic in $World/Signals.get_children():
 		logic.set_to_rail()
 
-	dir.make_dir_recursive(current_track_path.path_join("chunks"))
+	DirAccess.make_dir_recursive_absolute(current_track_path.path_join("chunks"))
 
 	var jsavemodule = jSaveModule.new()
 	jsavemodule.set_save_path(save_file)
@@ -314,7 +316,7 @@ func _port_to_new_chunk_system() -> void:
 			var path: String = current_track_path.path_join("chunks").path_join(ChunkManager.chunk_to_string(old_chunk.position)) + ".tscn"
 			ResourceSaver.save(packed_chunk, path)
 
-		dir.remove(save_file)
+		DirAccess.remove_absolute(save_file)
 		new_chunk.queue_free()
 
 	# remove track object references, they have been freed
@@ -458,11 +460,11 @@ func _convert_route_point(old_point: Dictionary) -> RoutePoint:
 
 func _port_very_old_scenarios():
 	var old_file = current_track_path.path_join(current_track_name) + "-scenarios.cfg"
-	if not DirAccess.file_exists(old_file):
+	if not FileAccess.file_exists(old_file):
 		return
 
-	if not DirAccess.dir_exists(current_track_path.path_join("scenarios")):
-		DirAccess.make_dir_recursive(current_track_path.path_join("scenarios"))
+	if not DirAccess.dir_exists_absolute(current_track_path.path_join("scenarios")):
+		DirAccess.make_dir_recursive_absolute(current_track_path.path_join("scenarios"))
 
 	var jsavemodule = jSaveModule.new()
 	jsavemodule.set_save_path(old_file)
@@ -559,7 +561,7 @@ func _port_very_old_scenarios():
 		if err != OK:
 			Log.err("Failed to save new scenario at %s. Reason %s" % [new_file, err], self)
 
-	dir.remove(old_file)
+	DirAccess.remove_absolute(old_file)
 
 
 
@@ -611,7 +613,7 @@ var _last_connected_signal: String = ""
 func handle_drag_mode() -> void:
 	var mouse_pos: Vector2 = get_viewport().get_mouse_position()
 	var plane := Plane(Vector3(0,1,0), selected_object.start_pos.y)
-	var mouse_pos_3d := plane.intersects_ray(camera.project_ray_origin(mouse_pos), camera.project_ray_normal(mouse_pos))
+	var mouse_pos_3d = plane.intersects_ray(camera.project_ray_origin(mouse_pos), camera.project_ray_normal(mouse_pos))
 	if mouse_pos_3d != null:
 		selected_object.calculate_from_start_end(mouse_pos_3d)  # update rail
 		$EditorHUD.provide_settings_for_selected_object()  # update ui, but why?
@@ -675,7 +677,7 @@ func handle_drag_mode() -> void:
 				Validate.ok($EditorHUD/SnapDialog.connect("confirmed", Callable(self, "_snap_complex_connector").bind(snap_pos, snap_rot), CONNECT_ONE_SHOT))
 	else:
 		if _last_connected_signal != "" and $EditorHUD/SnapDialog.is_connected("confirmed", Callable(self, _last_connected_signal)):
-			Validate.ok($EditorHUD/SnapDialog.disconnect("confirmed", Callable(self, _last_connected_signal)))
+			$EditorHUD/SnapDialog.disconnect("confirmed", Callable(self, _last_connected_signal))
 		$EditorHUD/SnapDialog.hide()
 
 
@@ -1198,13 +1200,13 @@ func get_children_of_type_recursive(node: Node, type) -> Array:
 	var children = []
 	var stack = [node]
 
-	if node is type:
+	if is_instance_of(node, type):
 		children.append(node)
 
 	while not stack.is_empty():
 		var parent = stack.pop_front()
 		for child in parent.get_children():
-			if child is type:
+			if is_instance_of(child, type):
 				children.append(child)
 			stack.append(child)
 

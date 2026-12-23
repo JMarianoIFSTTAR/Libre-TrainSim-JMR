@@ -56,8 +56,8 @@ func set_objects(value: ObjectGroup, toggle_target: Object, toggle_target_name: 
 			# Register thumbnail update ???
 			pass
 		objects.add_child(object)
-		Validate.ok(object.connect("toggled", toggle_target, toggle_target_name, [scene]))
-		Validate.ok(object.connect("favourite_toggled", toggle_target, favourite_toggle_name, [scene]))
+		Validate.ok(object.connect("toggled", Callable(toggle_target, toggle_target_name).bind(scene)))
+		Validate.ok(object.connect("favourite_toggled", Callable(toggle_target, favourite_toggle_name).bind(scene)))
 		Validate.ok(object.connect("toggled", Callable(self, "_on_object_toggled")))
 
 

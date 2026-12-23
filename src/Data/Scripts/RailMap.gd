@@ -51,7 +51,7 @@ func open_full_map() -> void:
 	set_process(true)
 	set_process_unhandled_input(true)
 
-	self.size = OS.window_size
+	self.size = DisplayServer.window_get_size()
 	overlay = false
 
 	$RouteLines.show()
@@ -70,8 +70,8 @@ func open_overlay_map() -> void:
 	set_process(true)
 	set_process_unhandled_input(false)
 
-	var os_size = OS.window_size
-	self.size = Vector2(os_size.x*0.33,os_size.y)
+	var os_size = DisplayServer.window_get_size()
+	self.size = Vector2i(int(os_size.x * 0.33), os_size.y)
 
 	overlay = true
 	follow_player = false
@@ -159,7 +159,7 @@ func update_labels() -> void:
 		if overlay:
 			node.scale = camera.zoom * 0.25
 		else:
-			node.scale = camera.zoom.clamped(1)*0.25
+			node.scale = camera.zoom.limit_length(1)*0.25
 
 
 func update_active_lines_width(width: float) -> void:
@@ -205,7 +205,7 @@ func create_signal(signal_instance: Node3D) -> void:
 
 
 func _on_signal_changed(signal_instance: Node3D) -> void:
-	var sprite: Sprite2D = $Signals.get_node(signal_instance.name)
+	var sprite: Sprite2D = $Signals.get_node(str(signal_instance.name))
 	match signal_instance.status:
 		SignalStatus.RED: sprite.texture = signal_red
 		SignalStatus.ORANGE: sprite.texture = signal_orange

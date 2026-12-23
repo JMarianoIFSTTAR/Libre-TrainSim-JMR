@@ -212,7 +212,7 @@ func spawn_train(train_spawn_information: TrainSpawnInformation) -> void:
 	new_train.spawn_point = route.get_spawn_point(new_train.length, self)
 	new_train.despawn_point = train_spawn_information.despawn_point
 	new_train.station_table = train_spawn_information.station_table
-	new_train.ready()
+	new_train.call("ready")
 
 
 var _check_train_spawn_timer: float = 0

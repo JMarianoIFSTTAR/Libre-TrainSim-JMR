@@ -570,7 +570,7 @@ func create_3D_line_up(start: Vector3, end: Vector3, thickness: float) -> void:
 
 ###############################################################################
 func update_positions_and_rotations() -> void:
-	start_pos = self.get_translation()
+	start_pos = self.get_position()
 	start_rot = self.rotation.y
 	end_rot = get_rad_at_distance(length)
 	end_pos = get_pos_at_distance(length)
