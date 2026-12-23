@@ -76,9 +76,9 @@ func sort_signals(signal_table: Dictionary, forward: bool = true) -> Array:
 
 
 func time_to_string(time: Array) -> String:
-	var hour = String(time[0])
-	var minute = String(time[1])
-	var second = String(time[2])
+	var hour = str(time[0])
+	var minute = str(time[1])
+	var second = str(time[2])
 	if hour.length() == 1:
 		hour = "0" + hour
 	if minute.length() == 1:
