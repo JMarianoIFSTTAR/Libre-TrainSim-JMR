@@ -45,7 +45,7 @@ zoom = Vector2( 0.1, 0.1 )
 
 [node name="LabelPrototype" type="Label" parent="."]
 visible = false
-margin_bottom = 149.0
+offset_bottom = 149.0
 theme_override_fonts/font = SubResource( 1 )
 text = "Keep me hidden!
 Setup how you want Station Labels to look here :)"

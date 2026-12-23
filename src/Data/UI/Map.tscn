@@ -53,10 +53,10 @@ __meta__ = {
 [node name="RenderTexture" type="TextureRect" parent="FullMap"]
 anchor_right = 1.0
 anchor_bottom = 1.0
-rect_clip_content = true
+clip_contents = true
 mouse_filter = 2
 texture = SubResource( 1 )
-expand = true
+expand_mode = 1
 stretch_mode = 6
 __meta__ = {
 "_edit_use_anchors_": false
@@ -69,7 +69,7 @@ mouse_filter = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 texture = SubResource( 2 )
-expand = true
+expand_mode = 1
 stretch_mode = 6
 __meta__ = {
 "_edit_use_anchors_": false

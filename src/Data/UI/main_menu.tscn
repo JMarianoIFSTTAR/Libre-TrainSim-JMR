@@ -27,7 +27,7 @@ script = ExtResource( 1 )
 anchor_right = 1.0
 anchor_bottom = 1.0
 texture = ExtResource( 12 )
-expand = true
+expand_mode = 1
 stretch_mode = 7
 __meta__ = {
 "_edit_use_anchors_": false
@@ -36,7 +36,7 @@ __meta__ = {
 [node name="ColorRect" type="ColorRect" parent="."]
 material = ExtResource( 17 )
 anchor_bottom = 1.0
-margin_right = 363.0
+offset_right = 363.0
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -46,10 +46,10 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-margin_left = -76.0
-margin_top = -26.0
-margin_right = -8.0
-margin_bottom = -8.0
+offset_left = -76.0
+offset_top = -26.0
+offset_right = -8.0
+offset_bottom = -8.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_fonts/font = ExtResource( 10 )
@@ -60,10 +60,10 @@ valign = 2
 [node name="LabelMusic" type="Label" parent="."]
 anchor_top = 1.0
 anchor_bottom = 1.0
-margin_left = 8.0
-margin_top = -26.0
-margin_right = 86.0
-margin_bottom = -8.0
+offset_left = 8.0
+offset_top = -26.0
+offset_right = 86.0
+offset_bottom = -8.0
 grow_vertical = 0
 theme_override_fonts/font = ExtResource( 10 )
 text = "MENU_MUSIC:"
@@ -74,61 +74,61 @@ __meta__ = {
 
 [node name="Buttons" type="VBoxContainer" parent="."]
 anchor_bottom = 1.0
-margin_left = 21.0
-margin_top = -1.05945
-margin_right = 323.0
-margin_bottom = -1.05945
+offset_left = 21.0
+offset_top = -1.05945
+offset_right = 323.0
+offset_bottom = -1.05945
 theme = ExtResource( 5 )
 alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="Buttons"]
-margin_top = 34.0
-margin_right = 328.0
-margin_bottom = 194.0
-rect_min_size = Vector2( 0, 160 )
+offset_top = 34.0
+offset_right = 328.0
+offset_bottom = 194.0
+custom_minimum_size = Vector2( 0, 160 )
 texture = ExtResource( 16 )
-expand = true
+expand_mode = 1
 stretch_mode = 6
 
 [node name="Play" type="Button" parent="Buttons"]
-margin_top = 198.0
-margin_right = 328.0
-margin_bottom = 247.0
+offset_top = 198.0
+offset_right = 328.0
+offset_bottom = 247.0
 size_flags_horizontal = 3
 text = "MENU_PLAY"
 
 [node name="Content" type="Button" parent="Buttons"]
-margin_top = 251.0
-margin_right = 328.0
-margin_bottom = 300.0
+offset_top = 251.0
+offset_right = 328.0
+offset_bottom = 300.0
 size_flags_horizontal = 3
 text = "MENU_CONTENT"
 
 [node name="Create" type="Button" parent="Buttons"]
-margin_top = 304.0
-margin_right = 328.0
-margin_bottom = 353.0
+offset_top = 304.0
+offset_right = 328.0
+offset_bottom = 353.0
 size_flags_horizontal = 3
 text = "MENU_CREATE"
 
 [node name="Settings" type="Button" parent="Buttons"]
-margin_top = 357.0
-margin_right = 328.0
-margin_bottom = 406.0
+offset_top = 357.0
+offset_right = 328.0
+offset_bottom = 406.0
 size_flags_horizontal = 3
 text = "MENU_SETTINGS"
 
 [node name="About" type="Button" parent="Buttons"]
-margin_top = 410.0
-margin_right = 328.0
-margin_bottom = 459.0
+offset_top = 410.0
+offset_right = 328.0
+offset_bottom = 459.0
 size_flags_horizontal = 3
 text = "MENU_ABOUT"
 
 [node name="Feedback" type="Button" parent="Buttons"]
-margin_top = 463.0
-margin_right = 328.0
-margin_bottom = 512.0
+offset_top = 463.0
+offset_right = 328.0
+offset_bottom = 512.0
 grow_horizontal = 0
 text = "MENU_FEEDBACK_WANTED"
 __meta__ = {
@@ -136,19 +136,19 @@ __meta__ = {
 }
 
 [node name="Quit" type="Button" parent="Buttons"]
-margin_top = 516.0
-margin_right = 328.0
-margin_bottom = 565.0
+offset_top = 516.0
+offset_right = 328.0
+offset_bottom = 565.0
 size_flags_horizontal = 3
 text = "MENU_QUIT"
 
 [node name="CreateMenu" type="VBoxContainer" parent="."]
 visible = false
 anchor_bottom = 1.0
-margin_left = 21.0
-margin_top = -1.0
-margin_right = 349.0
-margin_bottom = -1.0
+offset_left = 21.0
+offset_top = -1.0
+offset_right = 349.0
+offset_bottom = -1.0
 theme = ExtResource( 5 )
 alignment = 1
 __meta__ = {
@@ -156,56 +156,56 @@ __meta__ = {
 }
 
 [node name="Back" type="Button" parent="CreateMenu"]
-margin_top = 222.0
-margin_right = 328.0
-margin_bottom = 271.0
+offset_top = 222.0
+offset_right = 328.0
+offset_bottom = 271.0
 size_flags_horizontal = 3
 text = "MENU_BACK"
 
 [node name="TrackEditor" type="Button" parent="CreateMenu"]
-margin_top = 275.0
-margin_right = 328.0
-margin_bottom = 324.0
+offset_top = 275.0
+offset_right = 328.0
+offset_bottom = 324.0
 size_flags_horizontal = 3
 text = "TRACK_EDITOR"
 
 [node name="ScenarioEditor" type="Button" parent="CreateMenu"]
-margin_top = 328.0
-margin_right = 328.0
-margin_bottom = 377.0
+offset_top = 328.0
+offset_right = 328.0
+offset_bottom = 377.0
 size_flags_horizontal = 3
 text = "SCENARIO_EDITOR"
 
 [node name="Play" parent="." instance=ExtResource( 6 )]
 visible = false
-margin_left = 12.0
-margin_top = 12.0
-margin_right = -12.0
-margin_bottom = -12.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -12.0
 
 [node name="About" parent="." instance=ExtResource( 9 )]
 visible = false
-margin_left = 12.0
-margin_top = 12.0
-margin_right = -12.0
-margin_bottom = -12.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -12.0
 
 [node name="Content" parent="." instance=ExtResource( 7 )]
 visible = false
 
 [node name="TrackEditorSelection" parent="." instance=ExtResource( 8 )]
 visible = false
-margin_left = 12.0
-margin_top = 12.0
-margin_right = -12.0
-margin_bottom = -12.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -12.0
 
 [node name="ScenarioEditorSelection" parent="." instance=ExtResource( 14 )]
 visible = false
-margin_left = 12.0
-margin_top = 12.0
-margin_right = -12.0
-margin_bottom = -12.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -12.0
 
 [node name="Feedback" type="PopupPanel" parent="."]
 title = "Feedback"
@@ -216,17 +216,17 @@ theme_override_styles/panel = ExtResource( 13 )
 [node name="VBoxContainer" type="VBoxContainer" parent="Feedback"]
 anchor_right = 1.0
 anchor_bottom = 1.0
-margin_left = 6.0
-margin_top = 8.0
-margin_right = -6.0
-margin_bottom = -4.0
+offset_left = 6.0
+offset_top = 8.0
+offset_right = -6.0
+offset_bottom = -4.0
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Feedback/VBoxContainer"]
-margin_right = 443.0
-margin_bottom = 111.0
+offset_right = 443.0
+offset_bottom = 111.0
 size_flags_vertical = 3
 theme_override_colors/default_color = Color( 0, 0, 0, 1 )
 theme_override_fonts/normal_font = ExtResource( 2 )
@@ -234,14 +234,14 @@ text = "MENU_FEEDBACK_QUESTION"
 script = ExtResource( 15 )
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Feedback/VBoxContainer"]
-margin_top = 115.0
-margin_right = 443.0
-margin_bottom = 149.0
+offset_top = 115.0
+offset_right = 443.0
+offset_bottom = 149.0
 size_flags_horizontal = 3
 
 [node name="Later" type="Button" parent="Feedback/VBoxContainer/HBoxContainer"]
-margin_right = 208.0
-margin_bottom = 34.0
+offset_right = 208.0
+offset_bottom = 34.0
 size_flags_horizontal = 3
 theme = ExtResource( 4 )
 theme_override_fonts/font = ExtResource( 2 )
@@ -249,9 +249,9 @@ text = "MENU_LATER"
 align = 0
 
 [node name="OpenWebBrowser" type="Button" parent="Feedback/VBoxContainer/HBoxContainer"]
-margin_left = 212.0
-margin_right = 443.0
-margin_bottom = 34.0
+offset_left = 212.0
+offset_right = 443.0
+offset_bottom = 34.0
 size_flags_horizontal = 3
 theme = ExtResource( 5 )
 theme_override_fonts/font = ExtResource( 2 )

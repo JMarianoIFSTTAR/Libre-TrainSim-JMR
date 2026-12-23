@@ -32,19 +32,19 @@ position = Vector2( 650, 450 )
 texture = ExtResource( 2 )
 
 [node name="Speed" type="Label" parent="."]
-margin_left = 272.67
-margin_top = 380.005
-margin_right = 453.67
-margin_bottom = 500.005
+offset_left = 272.67
+offset_top = 380.005
+offset_right = 453.67
+offset_bottom = 500.005
 theme_override_fonts/font = SubResource( 1 )
 text = "100"
 align = 1
 
 [node name="Time" type="Label" parent="."]
-margin_left = 588.367
-margin_top = 19.8775
-margin_right = 738.367
-margin_bottom = 86.8775
+offset_left = 588.367
+offset_top = 19.8775
+offset_right = 738.367
+offset_bottom = 86.8775
 theme_override_fonts/font = SubResource( 2 )
 text = "12:00:00"
 align = 1
@@ -98,14 +98,14 @@ texture = ExtResource( 5 )
 texture = ExtResource( 4 )
 
 [node name="Info" type="Control" parent="."]
-margin_left = 42.0
-margin_top = 614.0
-margin_right = 562.0
-margin_bottom = 744.0
+offset_left = 42.0
+offset_top = 614.0
+offset_right = 562.0
+offset_bottom = 744.0
 
 [node name="EnforcedBraking" type="ColorRect" parent="Info"]
-margin_right = 256.0
-margin_bottom = 61.0
+offset_right = 256.0
+offset_bottom = 61.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 color = Color( 0.866667, 0.054902, 0.054902, 1 )
@@ -128,9 +128,9 @@ __meta__ = {
 }
 
 [node name="Engine" type="ColorRect" parent="Info"]
-margin_left = 264.0
-margin_right = 520.0
-margin_bottom = 61.0
+offset_left = 264.0
+offset_right = 520.0
+offset_bottom = 61.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 color = Color( 0.745098, 0.564706, 0.0745098, 1 )
@@ -153,10 +153,10 @@ __meta__ = {
 }
 
 [node name="Sifa" type="ColorRect" parent="Info"]
-margin_top = 69.0
-margin_right = 256.0
-margin_bottom = 130.0
-rect_min_size = Vector2( 256, 61 )
+offset_top = 69.0
+offset_right = 256.0
+offset_bottom = 130.0
+custom_minimum_size = Vector2( 256, 61 )
 size_flags_horizontal = 3
 size_flags_vertical = 3
 __meta__ = {
@@ -178,10 +178,10 @@ __meta__ = {
 }
 
 [node name="Autopilot" type="ColorRect" parent="Info"]
-margin_left = 264.0
-margin_top = 69.0
-margin_right = 520.0
-margin_bottom = 130.0
+offset_left = 264.0
+offset_top = 69.0
+offset_right = 520.0
+offset_bottom = 130.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 color = Color( 0.290196, 0.909804, 0.92549, 1 )
@@ -206,10 +206,10 @@ __meta__ = {
 [node name="PZB" type="GridContainer" parent="."]
 anchor_left = 1.0
 anchor_right = 1.0
-margin_left = 738.0
-margin_top = 614.0
-margin_right = 1258.0
-margin_bottom = 744.0
+offset_left = 738.0
+offset_top = 614.0
+offset_right = 1258.0
+offset_bottom = 744.0
 theme_override_constants/vseparation = 8
 theme_override_constants/hseparation = 8
 columns = 3
@@ -219,8 +219,8 @@ __meta__ = {
 }
 
 [node name="U" type="ColorRect" parent="PZB"]
-margin_right = 168.0
-margin_bottom = 61.0
+offset_right = 168.0
+offset_bottom = 61.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 color = Color( 0, 0.25098, 1, 1 )
@@ -238,9 +238,9 @@ __meta__ = {
 }
 
 [node name="M" type="ColorRect" parent="PZB"]
-margin_left = 176.0
-margin_right = 344.0
-margin_bottom = 61.0
+offset_left = 176.0
+offset_right = 344.0
+offset_bottom = 61.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 color = Color( 0, 0.25098, 1, 1 )
@@ -258,9 +258,9 @@ __meta__ = {
 }
 
 [node name="O" type="ColorRect" parent="PZB"]
-margin_left = 352.0
-margin_right = 520.0
-margin_bottom = 61.0
+offset_left = 352.0
+offset_right = 520.0
+offset_bottom = 61.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 color = Color( 0, 0.25098, 1, 1 )
@@ -278,9 +278,9 @@ __meta__ = {
 }
 
 [node name="Befehl40" type="ColorRect" parent="PZB"]
-margin_top = 69.0
-margin_right = 168.0
-margin_bottom = 130.0
+offset_top = 69.0
+offset_right = 168.0
+offset_bottom = 130.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
@@ -297,10 +297,10 @@ __meta__ = {
 }
 
 [node name="500Hz" type="ColorRect" parent="PZB"]
-margin_left = 176.0
-margin_top = 69.0
-margin_right = 344.0
-margin_bottom = 130.0
+offset_left = 176.0
+offset_top = 69.0
+offset_right = 344.0
+offset_bottom = 130.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 color = Color( 1, 0, 0, 1 )
@@ -318,10 +318,10 @@ __meta__ = {
 }
 
 [node name="1000Hz" type="ColorRect" parent="PZB"]
-margin_left = 352.0
-margin_top = 69.0
-margin_right = 520.0
-margin_bottom = 130.0
+offset_left = 352.0
+offset_top = 69.0
+offset_right = 520.0
+offset_bottom = 130.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 color = Color( 1, 1, 0, 1 )

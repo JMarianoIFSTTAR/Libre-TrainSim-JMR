@@ -99,10 +99,10 @@ __meta__ = {
 [node name="Next" type="Control" parent="IngameInformation"]
 anchor_left = 1.0
 anchor_right = 1.0
-margin_left = -250.0
-margin_top = 40.0
-margin_right = 1.0
-margin_bottom = 229.0
+offset_left = -250.0
+offset_top = 40.0
+offset_right = 1.0
+offset_bottom = 229.0
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -110,9 +110,9 @@ __meta__ = {
 [node name="TextureRect" type="TextureRect" parent="IngameInformation/Next"]
 anchor_left = 1.0
 anchor_right = 1.0
-margin_left = -261.0
-margin_top = 1.0
-margin_bottom = 190.0
+offset_left = -261.0
+offset_top = 1.0
+offset_bottom = 190.0
 grow_horizontal = 0
 grow_vertical = 0
 texture = ExtResource( 15 )
@@ -123,116 +123,116 @@ __meta__ = {
 [node name="GridContainer" type="GridContainer" parent="IngameInformation/Next"]
 anchor_left = 1.0
 anchor_right = 1.0
-margin_left = -234.0
-margin_top = 11.0
-margin_right = -8.0
-margin_bottom = 147.0
+offset_left = -234.0
+offset_top = 11.0
+offset_right = -8.0
+offset_bottom = 147.0
 columns = 3
 
 [node name="Label" type="Label" parent="IngameInformation/Next/GridContainer"]
-margin_right = 71.0
-margin_bottom = 28.0
+offset_right = 71.0
+offset_bottom = 28.0
 size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource( 13 )
 text = "DISTANCE"
 align = 1
 
 [node name="Label3" type="Label" parent="IngameInformation/Next/GridContainer"]
-margin_left = 75.0
-margin_right = 120.0
-margin_bottom = 28.0
+offset_left = 75.0
+offset_right = 120.0
+offset_bottom = 28.0
 size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource( 13 )
 text = "TYPE"
 align = 1
 
 [node name="Label2" type="Label" parent="IngameInformation/Next/GridContainer"]
-margin_left = 124.0
-margin_right = 226.0
-margin_bottom = 28.0
+offset_left = 124.0
+offset_right = 226.0
+offset_bottom = 28.0
 size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource( 13 )
 text = "INFORMATION"
 align = 1
 
 [node name="DistanceToSignal" type="Label" parent="IngameInformation/Next/GridContainer"]
-margin_top = 32.0
-margin_right = 71.0
-margin_bottom = 64.0
-rect_min_size = Vector2( 0, 32 )
+offset_top = 32.0
+offset_right = 71.0
+offset_bottom = 64.0
+custom_minimum_size = Vector2( 0, 32 )
 theme_override_fonts/font = ExtResource( 9 )
 text = "-"
 align = 1
 valign = 1
 
 [node name="TextureRect" type="TextureRect" parent="IngameInformation/Next/GridContainer"]
-margin_left = 75.0
-margin_top = 32.0
-margin_right = 120.0
-margin_bottom = 64.0
+offset_left = 75.0
+offset_top = 32.0
+offset_right = 120.0
+offset_bottom = 64.0
 texture = ExtResource( 11 )
 stretch_mode = 4
 
 [node name="Signal" type="TextureRect" parent="IngameInformation/Next/GridContainer"]
-margin_left = 124.0
-margin_top = 32.0
-margin_right = 226.0
-margin_bottom = 64.0
+offset_left = 124.0
+offset_top = 32.0
+offset_right = 226.0
+offset_bottom = 64.0
 texture = ExtResource( 10 )
 stretch_mode = 4
 
 [node name="DistanceToSpeedLimit" type="Label" parent="IngameInformation/Next/GridContainer"]
-margin_top = 68.0
-margin_right = 71.0
-margin_bottom = 100.0
-rect_min_size = Vector2( 0, 32 )
+offset_top = 68.0
+offset_right = 71.0
+offset_bottom = 100.0
+custom_minimum_size = Vector2( 0, 32 )
 theme_override_fonts/font = ExtResource( 9 )
 text = "-"
 align = 1
 valign = 1
 
 [node name="TextureRect2" type="TextureRect" parent="IngameInformation/Next/GridContainer"]
-margin_left = 75.0
-margin_top = 68.0
-margin_right = 120.0
-margin_bottom = 100.0
+offset_left = 75.0
+offset_top = 68.0
+offset_right = 120.0
+offset_bottom = 100.0
 texture = ExtResource( 14 )
 stretch_mode = 4
 
 [node name="SpeedLimit" type="Label" parent="IngameInformation/Next/GridContainer"]
-margin_left = 124.0
-margin_top = 68.0
-margin_right = 226.0
-margin_bottom = 100.0
-rect_min_size = Vector2( 0, 32 )
+offset_left = 124.0
+offset_top = 68.0
+offset_right = 226.0
+offset_bottom = 100.0
+custom_minimum_size = Vector2( 0, 32 )
 theme_override_fonts/font = ExtResource( 9 )
 text = "-"
 align = 1
 valign = 1
 
 [node name="DistanceToStation" type="Label" parent="IngameInformation/Next/GridContainer"]
-margin_top = 104.0
-margin_right = 71.0
-margin_bottom = 136.0
-rect_min_size = Vector2( 0, 32 )
+offset_top = 104.0
+offset_right = 71.0
+offset_bottom = 136.0
+custom_minimum_size = Vector2( 0, 32 )
 theme_override_fonts/font = ExtResource( 9 )
 text = "-"
 align = 1
 valign = 1
 
 [node name="TextureRect3" type="TextureRect" parent="IngameInformation/Next/GridContainer"]
-margin_left = 75.0
-margin_top = 104.0
-margin_right = 120.0
-margin_bottom = 136.0
+offset_left = 75.0
+offset_top = 104.0
+offset_right = 120.0
+offset_bottom = 136.0
 texture = ExtResource( 12 )
 stretch_mode = 4
 
 [node name="Arrival" type="Label" parent="IngameInformation/Next/GridContainer"]
-margin_left = 124.0
-margin_top = 107.0
-margin_right = 226.0
-margin_bottom = 133.0
+offset_left = 124.0
+offset_top = 107.0
+offset_right = 226.0
+offset_bottom = 133.0
 theme_override_fonts/font = ExtResource( 9 )
 text = "-"
 align = 1
@@ -243,8 +243,8 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-margin_left = -800.0
-margin_top = -600.0
+offset_left = -800.0
+offset_top = -600.0
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -264,8 +264,8 @@ visible = false
 
 [node name="FPS" type="Label" parent="."]
 visible = false
-margin_right = 40.0
-margin_bottom = 14.0
+offset_right = 40.0
+offset_bottom = 14.0
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -276,13 +276,13 @@ material = ExtResource( 18 )
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-margin_top = -45.0
+offset_top = -45.0
 
 [node name="MessageLabel" type="RichTextLabel" parent="PanelContainer"]
-margin_left = 7.0
-margin_top = 7.0
-margin_right = 1017.0
-margin_bottom = 53.0
+offset_left = 7.0
+offset_top = 7.0
+offset_right = 1017.0
+offset_bottom = 53.0
 size_flags_horizontal = 13
 size_flags_vertical = 4
 theme_override_fonts/normal_font = ExtResource( 16 )
@@ -312,10 +312,10 @@ __meta__ = {
 anims/FadeOut = SubResource( 2 )
 
 [node name="Label" type="Label" parent="Black"]
-margin_left = 39.2001
-margin_top = 34.9623
-margin_right = 308.2
-margin_bottom = 79.9623
+offset_left = 39.2001
+offset_top = 34.9623
+offset_right = 308.2
+offset_bottom = 79.9623
 theme_override_fonts/font = ExtResource( 16 )
 text = "STARTING_SIMULATION"
 __meta__ = {

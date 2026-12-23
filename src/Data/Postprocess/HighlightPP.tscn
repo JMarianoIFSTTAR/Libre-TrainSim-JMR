@@ -5,7 +5,7 @@
 
 [sub_resource type="ShaderMaterial" id=1]
 shader = ExtResource( 1 )
-shader_param/highlight_color = Color( 1, 0.913725, 0, 0.231373 )
+shader_parameter/highlight_color = Color( 1, 0.913725, 0, 0.231373 )
 
 [node name="HighlightPP" type="Node"]
 script = ExtResource( 2 )

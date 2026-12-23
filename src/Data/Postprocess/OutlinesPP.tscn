@@ -6,7 +6,7 @@
 
 [sub_resource type="ShaderMaterial" id=1]
 shader = ExtResource( 2 )
-shader_param/highlight_color = Color( 1, 0, 0, 1 )
+shader_parameter/highlight_color = Color( 1, 0, 0, 1 )
 
 [sub_resource type="ShaderMaterial" id=2]
 shader = ExtResource( 1 )

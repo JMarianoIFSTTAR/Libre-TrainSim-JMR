@@ -29,12 +29,12 @@ position = Vector2( 600, 400 )
 texture = ExtResource( 1 )
 
 [node name="Oberspannung" type="ProgressBar" parent="."]
-margin_left = -132.619
-margin_top = 396.381
-margin_right = 206.381
-margin_bottom = 469.381
-rect_rotation = -90.0
-rect_pivot_offset = Vector2( 249.119, 36.5 )
+offset_left = -132.619
+offset_top = 396.381
+offset_right = 206.381
+offset_bottom = 469.381
+rotation_degrees = -90.0
+pivot_offset = Vector2( 249.119, 36.5 )
 theme = SubResource( 1 )
 theme_override_colors/font_color = Color( 0, 0, 0, 0 )
 theme_override_fonts/font = SubResource( 4 )
@@ -49,12 +49,12 @@ __meta__ = {
 }
 
 [node name="ZK10" type="ProgressBar" parent="."]
-margin_left = 164.116
-margin_top = 432.882
-margin_right = 589.116
-margin_bottom = 458.882
-rect_rotation = -90.0
-rect_pivot_offset = Vector2( 249.119, 36.5 )
+offset_left = 164.116
+offset_top = 432.882
+offset_right = 589.116
+offset_bottom = 458.882
+rotation_degrees = -90.0
+pivot_offset = Vector2( 249.119, 36.5 )
 theme = SubResource( 1 )
 theme_override_colors/font_color = Color( 0, 0, 0, 0 )
 theme_override_fonts/font = SubResource( 4 )
@@ -67,12 +67,12 @@ __meta__ = {
 }
 
 [node name="ZK9" type="ProgressBar" parent="."]
-margin_left = 236.164
-margin_top = 432.715
-margin_right = 661.164
-margin_bottom = 458.715
-rect_rotation = -90.0
-rect_pivot_offset = Vector2( 249.119, 36.5 )
+offset_left = 236.164
+offset_top = 432.715
+offset_right = 661.164
+offset_bottom = 458.715
+rotation_degrees = -90.0
+pivot_offset = Vector2( 249.119, 36.5 )
 theme = SubResource( 1 )
 theme_override_colors/font_color = Color( 0, 0, 0, 0 )
 theme_override_fonts/font = SubResource( 4 )
@@ -86,12 +86,12 @@ __meta__ = {
 }
 
 [node name="ZK8" type="ProgressBar" parent="."]
-margin_left = 201.283
-margin_top = 433.284
-margin_right = 626.283
-margin_bottom = 459.284
-rect_rotation = -90.0
-rect_pivot_offset = Vector2( 249.119, 36.5 )
+offset_left = 201.283
+offset_top = 433.284
+offset_right = 626.283
+offset_bottom = 459.284
+rotation_degrees = -90.0
+pivot_offset = Vector2( 249.119, 36.5 )
 theme = SubResource( 1 )
 theme_override_colors/font_color = Color( 0, 0, 0, 0 )
 theme_override_fonts/font = SubResource( 4 )
@@ -105,12 +105,12 @@ __meta__ = {
 }
 
 [node name="ZK7" type="ProgressBar" parent="."]
-margin_left = 273.031
-margin_top = 432.715
-margin_right = 698.031
-margin_bottom = 458.715
-rect_rotation = -90.0
-rect_pivot_offset = Vector2( 249.119, 36.5 )
+offset_left = 273.031
+offset_top = 432.715
+offset_right = 698.031
+offset_bottom = 458.715
+rotation_degrees = -90.0
+pivot_offset = Vector2( 249.119, 36.5 )
 theme = SubResource( 1 )
 theme_override_colors/font_color = Color( 0, 0, 0, 0 )
 theme_override_fonts/font = SubResource( 4 )
@@ -124,12 +124,12 @@ __meta__ = {
 }
 
 [node name="ZK6" type="ProgressBar" parent="."]
-margin_left = 311.613
-margin_top = 432.715
-margin_right = 736.613
-margin_bottom = 458.715
-rect_rotation = -90.0
-rect_pivot_offset = Vector2( 249.119, 36.5 )
+offset_left = 311.613
+offset_top = 432.715
+offset_right = 736.613
+offset_bottom = 458.715
+rotation_degrees = -90.0
+pivot_offset = Vector2( 249.119, 36.5 )
 theme = SubResource( 1 )
 theme_override_colors/font_color = Color( 0, 0, 0, 0 )
 theme_override_fonts/font = SubResource( 4 )
@@ -143,12 +143,12 @@ __meta__ = {
 }
 
 [node name="ZK1" type="ProgressBar" parent="."]
-margin_left = 163.934
-margin_top = 432.984
-margin_right = 588.934
-margin_bottom = 458.984
-rect_rotation = -90.0
-rect_pivot_offset = Vector2( 249.119, 36.5 )
+offset_left = 163.934
+offset_top = 432.984
+offset_right = 588.934
+offset_bottom = 458.984
+rotation_degrees = -90.0
+pivot_offset = Vector2( 249.119, 36.5 )
 theme = SubResource( 1 )
 theme_override_colors/font_color = Color( 0, 0, 0, 0 )
 theme_override_fonts/font = SubResource( 4 )
@@ -161,12 +161,12 @@ __meta__ = {
 }
 
 [node name="ZK2" type="ProgressBar" parent="."]
-margin_left = 235.982
-margin_top = 432.818
-margin_right = 660.982
-margin_bottom = 458.818
-rect_rotation = -90.0
-rect_pivot_offset = Vector2( 249.119, 36.5 )
+offset_left = 235.982
+offset_top = 432.818
+offset_right = 660.982
+offset_bottom = 458.818
+rotation_degrees = -90.0
+pivot_offset = Vector2( 249.119, 36.5 )
 theme = SubResource( 1 )
 theme_override_colors/font_color = Color( 0, 0, 0, 0 )
 theme_override_fonts/font = SubResource( 4 )
@@ -180,12 +180,12 @@ __meta__ = {
 }
 
 [node name="ZK3" type="ProgressBar" parent="."]
-margin_left = 201.101
-margin_top = 433.386
-margin_right = 626.101
-margin_bottom = 459.386
-rect_rotation = -90.0
-rect_pivot_offset = Vector2( 249.119, 36.5 )
+offset_left = 201.101
+offset_top = 433.386
+offset_right = 626.101
+offset_bottom = 459.386
+rotation_degrees = -90.0
+pivot_offset = Vector2( 249.119, 36.5 )
 theme = SubResource( 1 )
 theme_override_colors/font_color = Color( 0, 0, 0, 0 )
 theme_override_fonts/font = SubResource( 4 )
@@ -199,12 +199,12 @@ __meta__ = {
 }
 
 [node name="ZK4" type="ProgressBar" parent="."]
-margin_left = 272.849
-margin_top = 432.818
-margin_right = 697.849
-margin_bottom = 458.818
-rect_rotation = -90.0
-rect_pivot_offset = Vector2( 249.119, 36.5 )
+offset_left = 272.849
+offset_top = 432.818
+offset_right = 697.849
+offset_bottom = 458.818
+rotation_degrees = -90.0
+pivot_offset = Vector2( 249.119, 36.5 )
 theme = SubResource( 1 )
 theme_override_colors/font_color = Color( 0, 0, 0, 0 )
 theme_override_fonts/font = SubResource( 4 )
@@ -218,12 +218,12 @@ __meta__ = {
 }
 
 [node name="ZK5" type="ProgressBar" parent="."]
-margin_left = 311.431
-margin_top = 432.818
-margin_right = 736.431
-margin_bottom = 458.818
-rect_rotation = -90.0
-rect_pivot_offset = Vector2( 249.119, 36.5 )
+offset_left = 311.431
+offset_top = 432.818
+offset_right = 736.431
+offset_bottom = 458.818
+rotation_degrees = -90.0
+pivot_offset = Vector2( 249.119, 36.5 )
 theme = SubResource( 1 )
 theme_override_colors/font_color = Color( 0, 0, 0, 0 )
 theme_override_fonts/font = SubResource( 4 )
@@ -237,12 +237,12 @@ __meta__ = {
 }
 
 [node name="Oberstrom" type="ProgressBar" parent="."]
-margin_left = 631.975
-margin_top = 432.715
-margin_right = 1056.98
-margin_bottom = 458.715
-rect_rotation = -90.0
-rect_pivot_offset = Vector2( 249.119, 36.5 )
+offset_left = 631.975
+offset_top = 432.715
+offset_right = 1056.98
+offset_bottom = 458.715
+rotation_degrees = -90.0
+pivot_offset = Vector2( 249.119, 36.5 )
 theme = SubResource( 1 )
 theme_override_colors/font_color = Color( 0, 0, 0, 0 )
 theme_override_fonts/font = SubResource( 4 )
@@ -256,10 +256,10 @@ __meta__ = {
 }
 
 [node name="Time" type="Label" parent="."]
-margin_left = 1036.35
-margin_top = 18.5062
-margin_right = 1171.35
-margin_bottom = 78.5062
+offset_left = 1036.35
+offset_top = 18.5062
+offset_right = 1171.35
+offset_bottom = 78.5062
 theme_override_fonts/font = SubResource( 6 )
 text = "12:00:00"
 __meta__ = {
