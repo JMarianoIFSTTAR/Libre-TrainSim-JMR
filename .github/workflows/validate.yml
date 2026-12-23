@@ -1,0 +1,56 @@
+name: Validate
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+
+concurrency:
+  group: validate-${{github.ref}}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: 4.7.2
+  GODOT_BASE_URL: https://github.com/godotengine/godot/releases/download/${{env.GODOT_VERSION}}-stable
+
+jobs:
+  validate-headless:
+    name: Headless GDScript validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download Godot
+        run: curl -sL -o ../Godot.zip ${{env.GODOT_BASE_URL}}/Godot_v${{env.GODOT_VERSION}}-stable_linux.x86_64.zip
+
+      - name: Extract Godot
+        run: |
+          unzip -j -o ../Godot.zip -d ..
+          chmod +x ../Godot_v${{env.GODOT_VERSION}}-stable_linux.x86_64
+
+      # Import regenerates the Godot 4 asset caches. The committed .import
+      # sidecars are 3.x-era (res://.import/*.stex paths that no longer
+      # exist), so without this step every preload fails and the parse scan
+      # reports phantom failures (validated locally: 15/183 failed without
+      # import, 0/183 with it).
+      - name: Import Project
+        run: ../Godot_v${{env.GODOT_VERSION}}-stable_linux.x86_64 --headless --path src --import
+
+      # Compile every .gd with the Godot 4 parser (MIGRATION_CHECK). Fails the
+      # build if any script stops parsing, mirroring the local 3.x -> 4.x
+      # port validation (183/183).
+      - name: Parse-check all GDScript scripts
+        run: ../Godot_v${{env.GODOT_VERSION}}-stable_linux.x86_64 --headless --path src --script ${GITHUB_WORKSPACE}/.github/ci/scan.gd
+
+      # Real boot of the main scene: the game must reach its ready marker with
+      # no runtime SCRIPT ERROR. The process exit code alone is not enough
+      # (headless quits cleanly even after runtime script errors), so the log
+      # is asserted explicitly. Known benign notices: "Cannot erase nonexistent
+      # key _global_script_classes" on first boot and the engine OggVorbis
+      # leak at exit (Godot 4.7.2 headless artifact, see T4).
+      - name: Boot smoke test
+        run: |
+          ../Godot_v${{env.GODOT_VERSION}}-stable_linux.x86_64 --headless --path src --quit-after 240 2>&1 | tee smoke.log
+          grep -q "Main menu loaded" smoke.log
+          ! grep -q "SCRIPT ERROR" smoke.log
