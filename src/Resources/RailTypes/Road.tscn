@@ -6,16 +6,16 @@
 [ext_resource path="res://Resources/Materials/Beton_Tunnel.tres" type="Material" id=4]
 [ext_resource path="res://Resources/Materials/Grass.tres" type="Material" id=5]
 
-[node name="RailType" type="Spatial"]
+[node name="RailType" type="Node3D"]
 script = ExtResource( 1 )
 buildDistance = 1.9
 overheadLineHeight1 = -1.0
 overheadLineHeight2 = -0.5
 
-[node name="Road" type="MeshInstance" parent="."]
+[node name="Road" type="MeshInstance3D" parent="."]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.118449, 0 )
 mesh = ExtResource( 2 )
-material/0 = ExtResource( 3 )
-material/1 = ExtResource( 4 )
-material/2 = ExtResource( 3 )
-material/3 = ExtResource( 5 )
+surface_material_override/0 = ExtResource( 3 )
+surface_material_override/1 = ExtResource( 4 )
+surface_material_override/2 = ExtResource( 3 )
+surface_material_override/3 = ExtResource( 5 )

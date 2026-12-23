@@ -14,7 +14,7 @@
 [ext_resource path="res://Data/Modules/WarnSpeedLimit_Lf6.tscn" type="PackedScene" id=12]
 [ext_resource path="res://Data/Scripts/SpeedLimitSignal.gd" type="Script" id=13]
 
-[node name="World" type="Spatial"]
+[node name="World" type="Node3D"]
 script = ExtResource( 1 )
 __meta__ = {
 "chunk_version": 2
@@ -38,11 +38,11 @@ __meta__ = {
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = ExtResource( 7 )
 
-[node name="Players" type="Spatial" parent="."]
+[node name="Players" type="Node3D" parent="."]
 
-[node name="Signals" type="Spatial" parent="."]
+[node name="Signals" type="Node3D" parent="."]
 
-[node name="KS_Signal_1" type="Spatial" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
+[node name="KS_Signal_1" type="Node3D" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 0, 0 )
 script = ExtResource( 3 )
 attached_rail = "KS_Rail"
@@ -55,7 +55,7 @@ speed = -1.0
 visual_instance_path = "res://Resources/SignalTypes/Ks/Ks.tscn"
 operation_mode = 0
 
-[node name="KS_Signal_2" type="Spatial" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
+[node name="KS_Signal_2" type="Node3D" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 500, 0, 0 )
 script = ExtResource( 3 )
 attached_rail = "KS_Rail"
@@ -68,7 +68,7 @@ speed = -1.0
 visual_instance_path = "res://Resources/SignalTypes/Ks/Ks.tscn"
 operation_mode = 0
 
-[node name="KS_Signal_5" type="Spatial" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
+[node name="KS_Signal_5" type="Node3D" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 900, 0, 0 )
 script = ExtResource( 3 )
 attached_rail = "KS_Rail"
@@ -81,7 +81,7 @@ speed = -1.0
 visual_instance_path = "res://Resources/SignalTypes/Ks/Ks.tscn"
 operation_mode = 0
 
-[node name="KS_Signal_3" type="Spatial" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
+[node name="KS_Signal_3" type="Node3D" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
 transform = Transform( 1, 0, 2.3319e-05, 0, 1, 0, -2.3319e-05, 0, 1, 1150, 0, 0 )
 script = ExtResource( 3 )
 attached_rail = "KS_Rail2"
@@ -94,7 +94,7 @@ speed = -1.0
 visual_instance_path = "res://Resources/SignalTypes/Ks/Ks.tscn"
 operation_mode = 0
 
-[node name="KS_Signal_6" type="Spatial" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
+[node name="KS_Signal_6" type="Node3D" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
 transform = Transform( 1, 0, 7.77299e-05, 0, 1, 0, -7.77299e-05, 0, 1, 1500, 0, 0 )
 script = ExtResource( 3 )
 attached_rail = "KS_Rail2"
@@ -107,7 +107,7 @@ speed = -1.0
 visual_instance_path = "res://Resources/SignalTypes/Ks/Ks.tscn"
 operation_mode = 0
 
-[node name="KS_Signal_4" type="Spatial" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
+[node name="KS_Signal_4" type="Node3D" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
 transform = Transform( 1, 0, 0.000153905, 0, 1, 0, -0.000153905, 0, 1, 1990, 0, 0 )
 script = ExtResource( 3 )
 attached_rail = "KS_Rail2"
@@ -120,7 +120,7 @@ speed = -1.0
 visual_instance_path = "res://Resources/SignalTypes/Ks/Ks.tscn"
 operation_mode = 0
 
-[node name="HPF_Signal_1" type="Spatial" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
+[node name="HPF_Signal_1" type="Node3D" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 0, 50 )
 script = ExtResource( 3 )
 attached_rail = "HV_Form_Rail"
@@ -133,7 +133,7 @@ speed = -1.0
 visual_instance_path = "res://Resources/SignalTypes/Hp/Form/HpForm.tscn"
 operation_mode = 0
 
-[node name="VOF_Signal_1" type="Spatial" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
+[node name="VOF_Signal_1" type="Node3D" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 450, 0, 50 )
 script = ExtResource( 3 )
 attached_rail = "HV_Form_Rail"
@@ -146,7 +146,7 @@ speed = -1.0
 visual_instance_path = "res://Resources/SignalTypes/Vo/Form/VoForm.tscn"
 operation_mode = 0
 
-[node name="HPF_Signal_2" type="Spatial" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
+[node name="HPF_Signal_2" type="Node3D" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 550, 0, 50 )
 script = ExtResource( 3 )
 attached_rail = "HV_Form_Rail"
@@ -159,7 +159,7 @@ speed = -1.0
 visual_instance_path = "res://Resources/SignalTypes/Hp/Form/HpForm.tscn"
 operation_mode = 0
 
-[node name="VOF_Signal_2" type="Spatial" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
+[node name="VOF_Signal_2" type="Node3D" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 700, 0, 50 )
 script = ExtResource( 3 )
 attached_rail = "HV_Form_Rail"
@@ -172,7 +172,7 @@ speed = -1.0
 visual_instance_path = "res://Resources/SignalTypes/Vo/Form/VoForm.tscn"
 operation_mode = 0
 
-[node name="HPF_Signal_3" type="Spatial" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
+[node name="HPF_Signal_3" type="Node3D" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 990, 0, 50 )
 script = ExtResource( 3 )
 attached_rail = "HV_Form_Rail"
@@ -185,7 +185,7 @@ speed = -1.0
 visual_instance_path = "res://Resources/SignalTypes/Hp/Form/HpForm.tscn"
 operation_mode = 0
 
-[node name="WarnSpeed_HPF" type="Spatial" parent="Signals" groups=["Signal"] instance=ExtResource( 12 )]
+[node name="WarnSpeed_HPF" type="Node3D" parent="Signals" groups=["Signal"] instance=ExtResource( 12 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1300, 0, 50 )
 script = ExtResource( 4 )
 attached_rail = "HV_Form_Rail2"
@@ -193,7 +193,7 @@ on_rail_position = 300.0
 forward = true
 warn_speed = 30.0
 
-[node name="Speed_HPF" type="Spatial" parent="Signals" groups=["Signal"] instance=ExtResource( 8 )]
+[node name="Speed_HPF" type="Node3D" parent="Signals" groups=["Signal"] instance=ExtResource( 8 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1500, 0, 50 )
 script = ExtResource( 13 )
 attached_rail = "HV_Form_Rail2"
@@ -201,7 +201,7 @@ on_rail_position = 500.0
 forward = true
 speed = 30.0
 
-[node name="VOF_Signal_3" type="Spatial" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
+[node name="VOF_Signal_3" type="Node3D" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1700, 0, 50 )
 script = ExtResource( 3 )
 attached_rail = "HV_Form_Rail2"
@@ -214,7 +214,7 @@ speed = -1.0
 visual_instance_path = "res://Resources/SignalTypes/Vo/Form/VoForm.tscn"
 operation_mode = 0
 
-[node name="HPF_Signal_4" type="Spatial" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
+[node name="HPF_Signal_4" type="Node3D" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1990, 0, 50 )
 script = ExtResource( 3 )
 attached_rail = "HV_Form_Rail2"
@@ -227,7 +227,7 @@ speed = -1.0
 visual_instance_path = "res://Resources/SignalTypes/Hp/Form/HpForm.tscn"
 operation_mode = 0
 
-[node name="HPL_Signal_1" type="Spatial" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
+[node name="HPL_Signal_1" type="Node3D" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 0, 100 )
 script = ExtResource( 3 )
 attached_rail = "HV_Light_Rail"
@@ -240,7 +240,7 @@ speed = -1.0
 visual_instance_path = "res://Resources/SignalTypes/Hp/Light/HpLight.tscn"
 operation_mode = 0
 
-[node name="VOL_Signal_1" type="Spatial" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
+[node name="VOL_Signal_1" type="Node3D" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 450, 0, 100 )
 script = ExtResource( 3 )
 attached_rail = "HV_Light_Rail"
@@ -253,7 +253,7 @@ speed = -1.0
 visual_instance_path = "res://Resources/SignalTypes/Vo/Light/VoLight.tscn"
 operation_mode = 0
 
-[node name="HPL_Signal_2" type="Spatial" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
+[node name="HPL_Signal_2" type="Node3D" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 550, 0, 100 )
 script = ExtResource( 3 )
 attached_rail = "HV_Light_Rail"
@@ -266,7 +266,7 @@ speed = -1.0
 visual_instance_path = "res://Resources/SignalTypes/Hp/Light/HpLight.tscn"
 operation_mode = 0
 
-[node name="VOL_Signal_2" type="Spatial" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
+[node name="VOL_Signal_2" type="Node3D" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 700, 0, 100 )
 script = ExtResource( 3 )
 attached_rail = "HV_Light_Rail"
@@ -279,7 +279,7 @@ speed = -1.0
 visual_instance_path = "res://Resources/SignalTypes/Vo/Light/VoLight.tscn"
 operation_mode = 0
 
-[node name="HPL_Signal_3" type="Spatial" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
+[node name="HPL_Signal_3" type="Node3D" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 990, 0, 100 )
 script = ExtResource( 3 )
 attached_rail = "HV_Light_Rail"
@@ -292,7 +292,7 @@ speed = -1.0
 visual_instance_path = "res://Resources/SignalTypes/Hp/Light/HpLight.tscn"
 operation_mode = 0
 
-[node name="WarnSpeed_HPL" type="Spatial" parent="Signals" groups=["Signal"] instance=ExtResource( 12 )]
+[node name="WarnSpeed_HPL" type="Node3D" parent="Signals" groups=["Signal"] instance=ExtResource( 12 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1300, 0, 100 )
 script = ExtResource( 4 )
 attached_rail = "HV_Light_Rail2"
@@ -300,7 +300,7 @@ on_rail_position = 300.0
 forward = true
 warn_speed = 30.0
 
-[node name="Speed_HPL" type="Spatial" parent="Signals" groups=["Signal"] instance=ExtResource( 8 )]
+[node name="Speed_HPL" type="Node3D" parent="Signals" groups=["Signal"] instance=ExtResource( 8 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1500, 0, 100 )
 script = ExtResource( 13 )
 attached_rail = "HV_Light_Rail2"
@@ -308,7 +308,7 @@ on_rail_position = 500.0
 forward = true
 speed = 30.0
 
-[node name="VOL_Signal_3" type="Spatial" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
+[node name="VOL_Signal_3" type="Node3D" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1700, 0, 100 )
 script = ExtResource( 3 )
 attached_rail = "HV_Light_Rail2"
@@ -321,7 +321,7 @@ speed = -1.0
 visual_instance_path = "res://Resources/SignalTypes/Vo/Light/VoLight.tscn"
 operation_mode = 0
 
-[node name="HPL_Signal_4" type="Spatial" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
+[node name="HPL_Signal_4" type="Node3D" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1990, 0, 100 )
 script = ExtResource( 3 )
 attached_rail = "HV_Light_Rail2"
@@ -334,7 +334,7 @@ speed = -1.0
 visual_instance_path = "res://Resources/SignalTypes/Hp/Light/HpLight.tscn"
 operation_mode = 0
 
-[node name="HL_Signal_1" type="Spatial" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
+[node name="HL_Signal_1" type="Node3D" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 0, 150 )
 script = ExtResource( 3 )
 attached_rail = "HL_Rail"
@@ -347,7 +347,7 @@ speed = 160.0
 visual_instance_path = "res://Resources/SignalTypes/Hl/Hl.tscn"
 operation_mode = 0
 
-[node name="HL_Signal_2" type="Spatial" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
+[node name="HL_Signal_2" type="Node3D" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 400, 0, 150 )
 script = ExtResource( 3 )
 attached_rail = "HL_Rail"
@@ -360,7 +360,7 @@ speed = 160.0
 visual_instance_path = "res://Resources/SignalTypes/Hl/Hl.tscn"
 operation_mode = 0
 
-[node name="HL_Signal_3" type="Spatial" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
+[node name="HL_Signal_3" type="Node3D" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 700, 0, 150 )
 script = ExtResource( 3 )
 attached_rail = "HL_Rail"
@@ -373,7 +373,7 @@ speed = 100.0
 visual_instance_path = "res://Resources/SignalTypes/Hl/Hl.tscn"
 operation_mode = 0
 
-[node name="HL_Signal_4" type="Spatial" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
+[node name="HL_Signal_4" type="Node3D" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 990, 0, 150 )
 script = ExtResource( 3 )
 attached_rail = "HL_Rail"
@@ -386,7 +386,7 @@ speed = 100.0
 visual_instance_path = "res://Resources/SignalTypes/Hl/Hl.tscn"
 operation_mode = 0
 
-[node name="HL_Signal_5" type="Spatial" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
+[node name="HL_Signal_5" type="Node3D" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1200, 0, 150 )
 script = ExtResource( 3 )
 attached_rail = "HL_Rail2"
@@ -399,7 +399,7 @@ speed = 60.0
 visual_instance_path = "res://Resources/SignalTypes/Hl/Hl.tscn"
 operation_mode = 0
 
-[node name="HL_Signal_6" type="Spatial" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
+[node name="HL_Signal_6" type="Node3D" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1400, 0, 150 )
 script = ExtResource( 3 )
 attached_rail = "HL_Rail2"
@@ -412,7 +412,7 @@ speed = 40.0
 visual_instance_path = "res://Resources/SignalTypes/Hl/Hl.tscn"
 operation_mode = 0
 
-[node name="HL_Signal_7" type="Spatial" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
+[node name="HL_Signal_7" type="Node3D" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1700, 0, 150 )
 script = ExtResource( 3 )
 attached_rail = "HL_Rail2"
@@ -425,7 +425,7 @@ speed = 160.0
 visual_instance_path = "res://Resources/SignalTypes/Hl/Hl.tscn"
 operation_mode = 0
 
-[node name="HL_Signal_8" type="Spatial" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
+[node name="HL_Signal_8" type="Node3D" parent="Signals" groups=["Signal"] instance=ExtResource( 11 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1990, 0, 150 )
 script = ExtResource( 3 )
 attached_rail = "HL_Rail2"
@@ -438,9 +438,9 @@ speed = 160.0
 visual_instance_path = "res://Resources/SignalTypes/Hl/Hl.tscn"
 operation_mode = 0
 
-[node name="Rails" type="Spatial" parent="."]
+[node name="Rails" type="Node3D" parent="."]
 
-[node name="HV_Form_Rail" type="Spatial" parent="Rails" groups=["Rail"] instance=ExtResource( 6 )]
+[node name="HV_Form_Rail" type="Node3D" parent="Rails" groups=["Rail"] instance=ExtResource( 6 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 50 )
 script = ExtResource( 10 )
 __meta__ = {
@@ -470,7 +470,7 @@ distance_to_parallel_rail = 0.0
 has_overhead_line = true
 switch_part = [ "", "" ]
 
-[node name="KS_Rail" type="Spatial" parent="Rails" groups=["Rail"] instance=ExtResource( 6 )]
+[node name="KS_Rail" type="Node3D" parent="Rails" groups=["Rail"] instance=ExtResource( 6 )]
 script = ExtResource( 10 )
 __meta__ = {
 "chunk_pos": Vector3( 0, 0, 0 )
@@ -499,7 +499,7 @@ distance_to_parallel_rail = 0.0
 has_overhead_line = true
 switch_part = [ "", "" ]
 
-[node name="HV_Light_Rail" type="Spatial" parent="Rails" groups=["Rail"] instance=ExtResource( 6 )]
+[node name="HV_Light_Rail" type="Node3D" parent="Rails" groups=["Rail"] instance=ExtResource( 6 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 100 )
 script = ExtResource( 10 )
 __meta__ = {
@@ -529,7 +529,7 @@ distance_to_parallel_rail = 0.0
 has_overhead_line = true
 switch_part = [ "", "" ]
 
-[node name="HL_Rail" type="Spatial" parent="Rails" groups=["Rail"] instance=ExtResource( 6 )]
+[node name="HL_Rail" type="Node3D" parent="Rails" groups=["Rail"] instance=ExtResource( 6 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 150 )
 script = ExtResource( 10 )
 __meta__ = {
@@ -559,7 +559,7 @@ distance_to_parallel_rail = 0.0
 has_overhead_line = true
 switch_part = [ "", "" ]
 
-[node name="KS_Rail2" type="Spatial" parent="Rails" groups=["Rail"] instance=ExtResource( 6 )]
+[node name="KS_Rail2" type="Node3D" parent="Rails" groups=["Rail"] instance=ExtResource( 6 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1000, 0, 0 )
 script = ExtResource( 10 )
 __meta__ = {
@@ -589,7 +589,7 @@ distance_to_parallel_rail = 0.0
 has_overhead_line = true
 switch_part = [ "", "" ]
 
-[node name="HV_Form_Rail2" type="Spatial" parent="Rails" groups=["Rail"] instance=ExtResource( 6 )]
+[node name="HV_Form_Rail2" type="Node3D" parent="Rails" groups=["Rail"] instance=ExtResource( 6 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1000, 0, 50 )
 script = ExtResource( 10 )
 __meta__ = {
@@ -619,7 +619,7 @@ distance_to_parallel_rail = 0.0
 has_overhead_line = true
 switch_part = [ "", "" ]
 
-[node name="HV_Light_Rail2" type="Spatial" parent="Rails" groups=["Rail"] instance=ExtResource( 6 )]
+[node name="HV_Light_Rail2" type="Node3D" parent="Rails" groups=["Rail"] instance=ExtResource( 6 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1000, 0, 100 )
 script = ExtResource( 10 )
 __meta__ = {
@@ -649,7 +649,7 @@ distance_to_parallel_rail = 0.0
 has_overhead_line = true
 switch_part = [ "", "" ]
 
-[node name="HL_Rail2" type="Spatial" parent="Rails" groups=["Rail"] instance=ExtResource( 6 )]
+[node name="HL_Rail2" type="Node3D" parent="Rails" groups=["Rail"] instance=ExtResource( 6 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1000, 0, 150 )
 script = ExtResource( 10 )
 __meta__ = {
@@ -679,16 +679,16 @@ distance_to_parallel_rail = 0.0
 has_overhead_line = true
 switch_part = [ "", "" ]
 
-[node name="Buildings" type="Spatial" parent="."]
+[node name="Buildings" type="Node3D" parent="."]
 script = ExtResource( 9 )
 
-[node name="Flora" type="Spatial" parent="."]
+[node name="Flora" type="Node3D" parent="."]
 
-[node name="TrackObjects" type="Spatial" parent="."]
+[node name="TrackObjects" type="Node3D" parent="."]
 
 [node name="Scripting" type="Node" parent="."]
 script = ExtResource( 5 )
 
-[node name="Landscape" type="Spatial" parent="."]
+[node name="Landscape" type="Node3D" parent="."]
 
-[node name="Chunks" type="Spatial" parent="."]
+[node name="Chunks" type="Node3D" parent="."]

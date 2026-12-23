@@ -6,7 +6,7 @@
 [ext_resource path="res://Resources/Sounds/DriveOverSwitch.ogg" type="AudioStream" id=4]
 [ext_resource path="res://Resources/Sounds/Brakes.ogg" type="AudioStream" id=5]
 
-[node name="WagonSound" type="Spatial"]
+[node name="WagonSound" type="Node3D"]
 process_mode = 3
 script = ExtResource( 2 )
 

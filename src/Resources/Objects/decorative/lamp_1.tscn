@@ -5,13 +5,13 @@
 [ext_resource path="res://Resources/Materials/White_Plastic.tres" type="Material" id=3]
 [ext_resource path="res://Resources/Materials/LEDLamp.tres" type="Material" id=4]
 
-[node name="Lamp1" type="MeshInstance"]
+[node name="Lamp1" type="MeshInstance3D"]
 mesh = ExtResource( 2 )
-material/0 = ExtResource( 1 )
-material/1 = ExtResource( 3 )
-material/2 = ExtResource( 4 )
+surface_material_override/0 = ExtResource( 1 )
+surface_material_override/1 = ExtResource( 3 )
+surface_material_override/2 = ExtResource( 4 )
 
-[node name="SpotLight" type="SpotLight" parent="."]
+[node name="SpotLight" type="SpotLight3D" parent="."]
 transform = Transform( 1, 0, 0, 0, 0.526244, 0.850334, 0, -0.850334, 0.526244, 0, 9.51571, -0.407207 )
 light_color = Color( 1, 0.807122, 0.651299, 1 )
 spot_range = 29.3067

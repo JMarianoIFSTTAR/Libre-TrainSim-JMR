@@ -58,7 +58,7 @@ content_margin_top = 7.0
 content_margin_bottom = 7.0
 bg_color = Color( 0.145098, 0.145098, 0.164706, 1 )
 
-[node name="Editor" type="Spatial"]
+[node name="Editor" type="Node3D"]
 script = ExtResource( 2 )
 
 [node name="EditorHUD" type="CanvasLayer" parent="."]
@@ -675,9 +675,9 @@ offset_right = -12.0
 offset_bottom = -12.0
 context = 1
 
-[node name="Landscape" type="Spatial" parent="."]
+[node name="Landscape" type="Node3D" parent="."]
 
-[node name="Camera" type="Camera" parent="."]
+[node name="Camera" type="Camera3D" parent="."]
 current = true
 far = 1000.0
 script = ExtResource( 1 )
@@ -686,7 +686,7 @@ control_path = NodePath("../EditorHUD/Settings")
 [node name="OutlinesPP" parent="." instance=ExtResource( 4 )]
 highlight_color = Color( 1, 1, 0, 1 )
 
-[node name="WorldCusor" type="Spatial" parent="."]
+[node name="WorldCusor" type="Node3D" parent="."]
 script = ExtResource( 21 )
 
 [connection signal="selected_object_changed" from="." to="EditorHUD" method="_on_selected_object_changed"]

@@ -6,9 +6,9 @@
 [ext_resource path="res://Resources/Materials/Wood_Dark.tres" type="Material" id=4]
 [ext_resource path="res://Resources/Objects/factory1.obj" type="ArrayMesh" id=5]
 
-[node name="Factory" type="MeshInstance"]
+[node name="Factory" type="MeshInstance3D"]
 mesh = ExtResource( 5 )
-material/0 = ExtResource( 3 )
-material/1 = ExtResource( 2 )
-material/2 = ExtResource( 1 )
-material/3 = ExtResource( 4 )
+surface_material_override/0 = ExtResource( 3 )
+surface_material_override/1 = ExtResource( 2 )
+surface_material_override/2 = ExtResource( 1 )
+surface_material_override/3 = ExtResource( 4 )

@@ -17,14 +17,14 @@ font_data = SubResource( 3 )
 [sub_resource type="BoxShape" id=5]
 extents = Vector3( 0.0652475, 1.05279, 0.380659 )
 
-[node name="SpeedLimit_Zs3_small" type="Spatial" groups=["Signal"]]
+[node name="SpeedLimit_Zs3_small" type="Node3D" groups=["Signal"]]
 script = ExtResource( 3 )
 
-[node name="Mesh" type="MeshInstance" parent="."]
+[node name="Mesh" type="MeshInstance3D" parent="."]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.667 )
 mesh = ExtResource( 5 )
-material/0 = ExtResource( 1 )
-material/1 = ExtResource( 4 )
+surface_material_override/0 = ExtResource( 1 )
+surface_material_override/1 = ExtResource( 4 )
 
 [node name="Label3D" type="Label3D" parent="."]
 transform = Transform( 1.19249e-08, 0, -1, 0, 1, 0, 1, 0, 1.19249e-08, -0.0812835, 0.799968, 1.96745 )

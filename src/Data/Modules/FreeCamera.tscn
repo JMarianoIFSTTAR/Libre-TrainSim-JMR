@@ -2,7 +2,7 @@
 
 [ext_resource path="res://Data/Scripts/Camera.gd" type="Script" id=1]
 
-[node name="FreeCamera" type="Camera"]
+[node name="FreeCamera" type="Camera3D"]
 process_mode = 3
 far = 1000.0
 script = ExtResource( 1 )
