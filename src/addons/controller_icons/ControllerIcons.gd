@@ -79,7 +79,7 @@ func _input(event: InputEvent):
 		"InputEventKey", "InputEventMouseButton":
 			input_type = InputType.KEYBOARD_MOUSE
 		"InputEventMouseMotion":
-			if _settings.allow_mouse_remap and event.speed.length() > _settings.mouse_min_movement:
+			if _settings.allow_mouse_remap and event.velocity.length() > _settings.mouse_min_movement:
 				input_type = InputType.KEYBOARD_MOUSE
 		"InputEventJoypadButton":
 			input_type = InputType.CONTROLLER
@@ -530,4 +530,3 @@ func _load_icon(path: String) -> int:
 		tex.create_from_image(img)
 	_cached_icons[path] = tex
 	return OK
-
