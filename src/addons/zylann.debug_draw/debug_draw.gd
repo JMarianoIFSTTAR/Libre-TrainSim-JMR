@@ -176,24 +176,24 @@ func _process(delta: float):
 		_canvas_item.offset_top = 8
 		_canvas_item.connect("draw", Callable(self, "_on_CanvasItem_draw"))
 		_canvas_layer.add_child(_canvas_item)
-	_canvas_item.update()
+	_canvas_item.queue_redraw()
 
 
 func _on_CanvasItem_draw():
 	var ci := _canvas_item
 
-	var ascent := Vector2(0, _font.get_ascent())
+	var ascent := Vector2(0, _font.get_ascent(16))
 	var pos := Vector2()
 	var xpad := 2
 	var ypad := 1
 	var font_offset := ascent + Vector2(xpad, ypad)
-	var line_height := _font.get_height() + 2 * ypad
+	var line_height := _font.get_height(16) + 2 * ypad
 	var max_width := 0
 
 	for key in _texts.keys():
 		var t = _texts[key]
 		var text := str(key, ": ", t.text, "\n")
-		var ss := _font.get_string_size(text)
+		var ss := _font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 16)
 		var width := ss.x + xpad * 2
 		max_width = max(max_width, width)
 		ci.draw_rect(Rect2(pos, Vector2(width, line_height)), TEXT_BG_COLOR)

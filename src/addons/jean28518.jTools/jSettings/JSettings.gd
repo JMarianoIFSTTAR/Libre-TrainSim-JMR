@@ -54,9 +54,9 @@ func reset_settings_to_default():
 
 
 func apply_saved_settings():
-	jAudioManager.set_main_volume_db(ProjectSettings["game/audio/main_volume"])
-	jAudioManager.set_game_volume_db(ProjectSettings["game/audio/game_volume"])
-	jAudioManager.set_music_volume_db(ProjectSettings["game/audio/music_volume"])
+	jAudioManager.set_main_volume_db(ProjectSettings.get_setting("game/audio/main_volume", 1.0))
+	jAudioManager.set_game_volume_db(ProjectSettings.get_setting("game/audio/game_volume", 1.0))
+	jAudioManager.set_music_volume_db(ProjectSettings.get_setting("game/audio/music_volume", 1.0))
 
 
 func save_settings():
@@ -113,9 +113,9 @@ func update_settings_window():
 	$"%ViewDistance".value = ProjectSettings["game/gameplay/view_distance"]
 	$"%Language".select(_language_table[get_language()])
 	$"%AntiAliasing".selected = ProjectSettings["rendering/quality/filters/msaa"]
-	$"%MainVolume".value = ProjectSettings["game/audio/main_volume"]
-	$"%MusicVolume".value = ProjectSettings["game/audio/music_volume"]
-	$"%GameVolume".value = ProjectSettings["game/audio/game_volume"]
+	$"%MainVolume".value = ProjectSettings.get_setting("game/audio/main_volume", 1.0)
+	$"%MusicVolume".value = ProjectSettings.get_setting("game/audio/music_volume", 1.0)
+	$"%GameVolume".value = ProjectSettings.get_setting("game/audio/game_volume", 1.0)
 	$"%SIFA".button_pressed = ProjectSettings["game/gameplay/sifa_enabled"]
 	$"%PZB".button_pressed = ProjectSettings["game/gameplay/pzb_enabled"]
 	$"%ChunkUnloadDistance".value = ProjectSettings["game/gameplay/chunk_unload_distance"]

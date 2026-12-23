@@ -28,10 +28,10 @@ var debug_camera: DebugCamera
 
 func _ready() -> void:
 	debug_container.hide()
-	draw_passenger_label.button_pressed = ProjectSettings.get_setting("game/debug/draw_labels/passenger")
-	draw_station_label.button_pressed = ProjectSettings.get_setting("game/debug/draw_labels/station")
-	draw_wagon_label.button_pressed = ProjectSettings.get_setting("game/debug/draw_labels/wagon")
-	show_stats.button_pressed = ProjectSettings.get_setting("game/debug/show_stats")
+	draw_passenger_label.button_pressed = ProjectSettings.get_setting("game/debug/draw_labels/passenger", false)
+	draw_station_label.button_pressed = ProjectSettings.get_setting("game/debug/draw_labels/station", false)
+	draw_wagon_label.button_pressed = ProjectSettings.get_setting("game/debug/draw_labels/wagon", false)
+	show_stats.button_pressed = ProjectSettings.get_setting("game/debug/show_stats", true)
 	stats.visible = show_stats.button_pressed
 
 
