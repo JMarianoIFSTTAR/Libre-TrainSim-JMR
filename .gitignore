@@ -6,8 +6,8 @@ src/Worlds/*
 src/Trains/*
 !src/Trains/JFR1/
 
-src/.import/
 src/.godot/
+# Import sidecars (kept for the CSV translation importer, still active in 4.x)
 *.csv.import
 *.translation
 
