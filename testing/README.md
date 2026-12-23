@@ -9,7 +9,9 @@ Execution portal for the Libre-TrainSim-JMR validation suite
 |-----------------------------|-------------------------------------------------------------------|
 | `run_tests.sh`              | Run the gdUnit4 test suite (29 tests) headless                    |
 | `run_probe.sh`              | Run the headless world-loading probe (deep probe, 900 physics frames) |
+| `run_game.sh`               | Launch the game interactively (Vulkan, MESA driver setup) for the fiche runs |
 | `probes/deep_world_probe.gd`| The probe script, versioned here so the portal is reproducible    |
+| `fiches/`                   | Interactive (human) test sheets, one per shipped scenario         |
 | `results/`                  | Generated reports and logs (**git-ignored**)                      |
 
 > **Note:** the gdUnit4 test files themselves live in `src/tests/`, not here.
@@ -17,6 +19,18 @@ Execution portal for the Libre-TrainSim-JMR validation suite
 > (`res://tests`), so `src/tests/` **is** the test suite directory; this
 > `testing/` portal only wraps its execution (jmr-audit-dev was designed for
 > pytest-style layouts, where `testing/` holds the tests directly).
+
+## Interactive test fiches (`fiches/`)
+
+The 9 shipped scenarios are covered by manual, GUI test sheets in `testing/fiches/`
+(see `fiches/README.md` for the inventory and the shared prerequisites, in
+particular the **LTS input layout** workaround for the InputMap migration bug).
+Run them with:
+
+```bash
+./testing/run_game.sh            # boot the game (Vulkan window)
+./testing/run_game.sh res://Worlds/Signal-Tutorial/Signal-Tutorial.tscn   # open a world directly
+```
 
 ## Compatibility with jmr-audit-dev
 
@@ -42,6 +56,9 @@ Execution portal for the Libre-TrainSim-JMR validation suite
 
 # Run the deep world-loading probe (Tutorials / Free Driving)
 ./testing/run_probe.sh
+
+# Launch the game interactively for a fiche run (Vulkan, MESA driver)
+./testing/run_game.sh
 ```
 
 Exit codes (gdUnit4): `0` = OK, `101` = orphan nodes, `100/103/104/105` =
