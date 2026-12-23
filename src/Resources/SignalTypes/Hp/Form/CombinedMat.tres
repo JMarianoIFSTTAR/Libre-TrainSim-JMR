@@ -6,7 +6,7 @@
 [resource]
 resource_name = "CombinedMat"
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
+cull_mode = 0
 albedo_color = Color( 0.906332, 0.906332, 0.906332, 1 )
 albedo_texture = ExtResource( 1 )
 metallic = 1.0

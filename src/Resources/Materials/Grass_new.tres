@@ -6,9 +6,15 @@
 [ext_resource path="res://Resources/Textures/ForestGround/forrest_ground_01_nor_dx_2k.jpg" type="Texture" id=4]
 [ext_resource path="res://Resources/Textures/ForestGround/forrest_ground_01_diff_2k.jpg" type="Texture" id=5]
 
-[sub_resource type="OpenSimplexNoise" id=1]
+[sub_resource type="FastNoiseLite" id=1]
+noise_type = 0
+frequency = 0.25
+fractal_octaves = 4
+fractal_gain = 0.5
+fractal_lacunarity = 2.0
+seed = 0
 
-[sub_resource type="NoiseTexture" id=2]
+[sub_resource type="NoiseTexture2D" id=2]
 seamless = true
 noise = SubResource( 1 )
 
