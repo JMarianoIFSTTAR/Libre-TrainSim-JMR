@@ -7,8 +7,12 @@ src/Trains/*
 !src/Trains/JFR1/
 
 src/.import/
+src/.godot/
 *.csv.import
 *.translation
+
+# Godot 4.x script UID files (not tracked by this project)
+*.uid
 
 src/Mods/
 
