@@ -5,6 +5,14 @@ var last_control_type: int = ControlType.Keyboard
 signal control_type_changed()
 
 
+# SDL reports Microsoft's USB vendor id "1118" (0x045E) for every Xbox
+# controller, whatever its SDL GUID. Used as a fallback for GUIDs that are
+# not listed in the match below (Linux GUIDs vary across SDL versions).
+func _is_microsoft_vendor(device: int) -> bool:
+	var info: Dictionary = Input.get_joy_info(device)
+	return info.get("vendor_id", "") == "1118"
+
+
 func _unhandled_input(event) -> void:
 	if event is InputEventKey or event is InputEventMouse \
 			and last_control_type != ControlType.Keyboard:
@@ -14,13 +22,21 @@ func _unhandled_input(event) -> void:
 	if event is InputEventJoypadButton or event is InputEventJoypadMotion \
 			and !(last_control_type & ControlType.Joypad):
 		match Input.get_joy_guid(event.device):
-			"__XINPUT_DEVICE__":
+			# XInput (Windows) and SDL GUIDs of Xbox controllers:
+			# Xbox One/Series over SDL (Linux), and the variation reported by
+			# newer SDL builds for the Series controller.
+			"__XINPUT_DEVICE__", \
+					"0300f5a35e040000120b000009050000", \
+					"030000005e040000120b000009050000":
 				last_control_type = ControlType.XBox
 			"030000004c050000cc09000000000000":
 				last_control_type = ControlType.Playstation
 			_:
-				print("Unknown input device (Please report): ", Input.get_joy_guid(event.device))
-				last_control_type = ControlType.Joypad
+				if _is_microsoft_vendor(event.device):
+					last_control_type = ControlType.XBox
+				else:
+					print("Unknown input device (Please report): ", Input.get_joy_guid(event.device))
+					last_control_type = ControlType.Joypad
 		emit_signal("control_type_changed")
 
 
