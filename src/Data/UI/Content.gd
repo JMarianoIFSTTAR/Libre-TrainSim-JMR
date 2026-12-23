@@ -2,16 +2,16 @@ extends PanelContainer
 
 
 func _ready() -> void:
-	var dir = Directory.new()
-	dir.open("user://")
-	if not dir.dir_exists("user://addons/"):
-		dir.make_dir("user://addons/")
+	var dir := DirAccess.open("user://")
+	if dir != null and not dir.dir_exists("user://addons/"):
+		dir.make_dir_recursive("user://addons/")
 
 
+@warning_ignore("native_method_override")
 func show() -> void:
 	update_content_list()
 	$VBoxContainer/Buttons/Back.grab_focus()
-	.show()
+	super.show()
 
 
 func _unhandled_input(event: InputEvent) -> void:

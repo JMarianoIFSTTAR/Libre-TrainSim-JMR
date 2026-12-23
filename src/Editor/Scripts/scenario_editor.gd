@@ -8,7 +8,7 @@ var content: ModContentDefinition
 
 var scenario_info: TrackScenario = null
 
-onready var pause_menu: Control = $CanvasLayer/Pause
+@onready var pause_menu: Control = $CanvasLayer/Pause
 
 func _ready():
 	# For now we retrieve the variables from Root. Later these should be filled by the LoadingScreenManager.
@@ -16,15 +16,15 @@ func _ready():
 	current_track_name = Root.current_editor_track
 	current_track_path = Root.current_editor_track_path
 	var editor_directory = jSaveManager.get_setting("editor_directory_path", "user://editor/")
-	content = load(editor_directory.plus_file(current_track_name).plus_file("content.tres")) as ModContentDefinition
-	world = load(current_track_path.plus_file(current_track_name+".tscn")).instance()
+	content = load(editor_directory.path_join(current_track_name).path_join("content.tres")) as ModContentDefinition
+	world = load(current_track_path.path_join(current_track_name+".tscn")).instantiate()
 	world.passive = true
 	add_child(world)
 	$ScenarioMap.init(world)
 	$CanvasLayer/ScenarioConfiguration.init()
 	Log.info("Successfully loaded track data.")
 
-	Validate.ok(pause_menu.connect("visibility_changed", self, "_on_Pause_visibility_changed"))
+	Validate.ok(pause_menu.connect("visibility_changed", Callable(self, "_on_Pause_visibility_changed")))
 
 
 func _enter_tree() -> void:
@@ -125,7 +125,7 @@ func save_scenario():
 
 func test_track() -> void:
 	$CanvasLayer/PlayMenu.show_route_selector( \
-		current_track_path.plus_file(current_track_name + ".tscn"), \
+		current_track_path.path_join(current_track_name + ".tscn"), \
 		scenario_info.resource_path \
 	)
 

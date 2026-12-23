@@ -12,10 +12,10 @@ var _chunks_to_load := []  # Array[String] ; Queue
 
 var chunk_manager = null
 
-var _loader: ResourceInteractiveLoader
+var _loader: String
 var _currently_loading_chunk: String
 
-var _dir: Directory
+var _dir: DirAccess
 
 
 func load_chunks(new_chunks: Array):
@@ -26,7 +26,7 @@ func load_chunks(new_chunks: Array):
 			and chunk != _currently_loading_chunk:
 			_chunks_to_load.push_back(chunk)
 
-	if not _chunks_to_load.empty():
+	if not _chunks_to_load.is_empty():
 		set_process(true)
 
 
@@ -49,42 +49,39 @@ func unload_chunks(old_chunks: Array):
 
 
 func _ready() -> void:
-	_dir = Directory.new()
-	if _dir.open("res://") != OK:
+	_dir = DirAccess.open("res://")
+	if _dir == null:
 		Log.err("Cannot open resource directory.", self)
 		return
 
 
 func _process(delta: float) -> void:
-	if _chunks_to_load.empty():
+	if _chunks_to_load.is_empty():
 		set_process(false)
 		return
 
-	if _loader == null:
+	if _loader == "" and not _chunks_to_load.is_empty():
 		_currently_loading_chunk = _chunks_to_load.pop_front()
 		var file = _get_chunk_file_path(_currently_loading_chunk)
 		if _dir.file_exists(file):
-			_loader = ResourceLoader.load_interactive(file)
+			_loader = file
+			ResourceLoader.load_threaded_request(_loader)
 		else:
 			_spawn_empty_chunk()
 			_currently_loading_chunk = ""
 			return
 
-	assert(_loader != null)
+	assert(_loader != "")
 
-	var t = OS.get_ticks_msec()
-	while OS.get_ticks_msec() < t + MAX_LOAD_TIME_STEP:
-		var err = _loader.poll()
-		if err == ERR_FILE_EOF:
-			_spawn_chunk_from_res(_loader.get_resource())
-			_loader = null
-			_currently_loading_chunk = ""
-			break
-		elif err != OK:
-			Log.err("Cannot load chunk %s (Reason %s)" % [_currently_loading_chunk, err], self)
-			_loader = null
-			chunk_manager._send_message("Chunk could not be loaded, please check your logs!")
-			break
+	var status = ResourceLoader.load_threaded_get_status(_loader)
+	if status == ResourceLoader.THREAD_LOAD_LOADED:
+		_spawn_chunk_from_res(ResourceLoader.load_threaded_get(_loader))
+		_loader = ""
+		_currently_loading_chunk = ""
+	elif status == ResourceLoader.THREAD_LOAD_FAILED or status == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+		Log.err("Cannot load chunk %s" % _currently_loading_chunk, self)
+		_loader = ""
+		chunk_manager._send_message("Chunk could not be loaded, please check your logs!")
 
 
 func _spawn_chunk_from_res(resource):
@@ -92,7 +89,7 @@ func _spawn_chunk_from_res(resource):
 		Log.warn("What? Your chunk is not a packed scene! %s" % _currently_loading_chunk, self)
 		return
 
-	var chunk = resource.instance()
+	var chunk = resource.instantiate()
 	chunk.generate_grass = chunk_manager.world.current_world_config.generate_grass
 
 	_add_chunk_to_scene_tree(chunk)
@@ -101,7 +98,7 @@ func _spawn_chunk_from_res(resource):
 
 
 func _spawn_empty_chunk():
-	var chunk = chunk_prefab.instance()
+	var chunk = chunk_prefab.instantiate()
 	chunk.name = _currently_loading_chunk
 	chunk.chunk_position = chunk_manager.string_to_chunk(_currently_loading_chunk)
 	chunk.generate_grass = chunk_manager.world.current_world_config.generate_grass
@@ -134,13 +131,13 @@ func _add_chunk_to_scene_tree(chunk):
 func _get_chunk_file_path(chunk: String):
 	var chunk_path := ""
 	if Root.Editor:
-		chunk_path = chunk_manager.editor.current_track_path.plus_file("chunks")
+		chunk_path = chunk_manager.editor.current_track_path.path_join("chunks")
 	else:
-		chunk_path = Root.current_track.get_base_dir().plus_file("chunks")
-	var chunk_file = chunk_path.plus_file(chunk) + ".tscn"
+		chunk_path = Root.current_track.get_base_dir().path_join("chunks")
+	var chunk_file = chunk_path.path_join(chunk) + ".tscn"
 
 	if Root.Editor:
-		var temp_file = chunk_path.plus_file(chunk) + "_temp.tscn"
+		var temp_file = chunk_path.path_join(chunk) + "_temp.tscn"
 		if _dir.file_exists(temp_file):
 			chunk_file = temp_file
 

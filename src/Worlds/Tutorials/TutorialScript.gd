@@ -1,6 +1,6 @@
 extends Node
 
-onready var world: LTSWorld = get_parent()
+@onready var world: LTSWorld = get_parent()
 var step: int = 0
 var player: LTSPlayer
 var message_sent: bool = false
@@ -13,7 +13,7 @@ func _ready() -> void:
 		queue_free()
 		return
 
-	yield(get_tree(), "idle_frame")
+	await get_tree().process_frame
 	player = world.get_node("Players/Player")
 	assert(player)
 	if world.current_scenario == THE_BASICS:

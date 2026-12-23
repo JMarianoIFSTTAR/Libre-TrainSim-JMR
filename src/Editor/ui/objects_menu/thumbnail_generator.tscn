@@ -12,7 +12,7 @@ tonemap_mode = 4
 [sub_resource type="World" id=3]
 environment = SubResource( 2 )
 
-[node name="ThumbnailGenerator" type="Viewport"]
+[node name="ThumbnailGenerator" type="SubViewport"]
 size = Vector2( 64, 64 )
 own_world = true
 world = SubResource( 3 )

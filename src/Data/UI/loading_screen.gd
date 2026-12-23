@@ -4,10 +4,10 @@ extends Control
 const MAX_LOAD_TIME_STEP = 1.0
 
 
-export(Array, String) var descriptions = []
+@export var descriptions = []
 
 
-var loader: ResourceInteractiveLoader
+var loader: String
 var resources := []
 var scenes := []
 var instance_thread := Thread.new()
@@ -24,13 +24,14 @@ func _ready() -> void:
 
 
 func load_main_menu():
-	loader = ResourceLoader.load_interactive("res://Data/UI/main_menu.tscn")
+	loader = "res://Data/UI/main_menu.tscn"
+	ResourceLoader.load_threaded_request(loader)
 	get_tree().current_scene.queue_free()
 	get_tree().current_scene = self
 	set_process(true)
 	jAudioManager.clear_all_sounds()
 	jEssentials.remove_all_pending_delayed_calls()
-	$ProgressBar/Bar.max_value = loader.get_stage_count()
+	$ProgressBar/Bar.max_value = 100
 	$ProgressBar/Bar.value = 0
 	$ProgressBar/Description.lines_skipped = 0
 	$Screenshot.texture = load("res://screenshot.png") as Texture
@@ -38,11 +39,12 @@ func load_main_menu():
 
 
 func load_world(world: String, bg_img: Texture, start_context: int) -> void:
-	loader = ResourceLoader.load_interactive(world)
+	loader = world
+	ResourceLoader.load_threaded_request(loader)
 	get_tree().current_scene.queue_free()
 	get_tree().current_scene = self
 	set_process(true)
-	$ProgressBar/Bar.max_value = loader.get_stage_count() - 1
+	$ProgressBar/Bar.max_value = 100
 	$ProgressBar/Bar.value = 0
 	$ProgressBar/Description.text = descriptions[0]
 	$Screenshot.texture = bg_img
@@ -51,11 +53,12 @@ func load_world(world: String, bg_img: Texture, start_context: int) -> void:
 
 
 func load_editor(world_path: String, bg_img: Texture) -> void:
-	loader = ResourceLoader.load_interactive("res://Editor/Editor.tscn")
+	loader = "res://Editor/Editor.tscn"
+	ResourceLoader.load_threaded_request(loader)
 	get_tree().current_scene.queue_free()
 	get_tree().current_scene = self
 	set_process(true)
-	$ProgressBar/Bar.max_value = loader.get_stage_count() - 1
+	$ProgressBar/Bar.max_value = 100
 	$ProgressBar/Bar.value = 0
 	$ProgressBar/Description.text = descriptions[0]
 	$Screenshot.texture = bg_img
@@ -72,29 +75,26 @@ func _process(_delta: float) -> void:
 		thread_done_mutex.unlock()
 		return
 
-	var t = OS.get_ticks_msec()
-	# use "time_max" to control for how long we block this thread
-	while OS.get_ticks_msec() < t + MAX_LOAD_TIME_STEP:
-		var err = loader.poll()
-		if err == ERR_FILE_EOF: # Finished loading.
-			update_progress_bar()
-			resources.push_back(loader.get_resource())
-			loader = null
-			if instance_thread.start(self, "_instanciate_scenes") != OK:
-				Log.warn("Can't create instanciation thread. Loading in main thread", self)
-				_instanciate_scenes()
-				_clean_up_and_switch()
-				return
-			is_instancing = true
+	var progress := []
+	var status = ResourceLoader.load_threaded_get_status(loader, progress)
+	if status == ResourceLoader.THREAD_LOAD_LOADED:
+		update_progress_bar()
+		resources.push_back(ResourceLoader.load_threaded_get(loader))
+		loader = ""
+		if instance_thread.start(Callable(self, "_instanciate_scenes")) != OK:
+			Log.warn("Can't create instanciation thread. Loading in main thread", self)
+			_instanciate_scenes()
+			_clean_up_and_switch()
 			return
-		elif err == OK:
-			update_progress_bar()
-		else: # error during loading
-			Log.err("An error occured during loading! (%s)" % err, self);
-			loader = null
-			var _unused = OS.shell_open(ProjectSettings.globalize_path("user://logs/"))
-			_unused = get_tree().change_scene("res://Data/UI/main_menu.tscn")
-			break
+		is_instancing = true
+		return
+	elif status == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		update_progress_bar()
+	elif status == ResourceLoader.THREAD_LOAD_FAILED or status == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+		Log.err("An error occured during loading! (%s)" % loader, self);
+		loader = ""
+		var _unused = OS.shell_open(ProjectSettings.globalize_path("user://logs/"))
+		_unused = get_tree().change_scene_to_file("res://Data/UI/main_menu.tscn")
 
 
 func _clean_up_and_switch() -> void:
@@ -109,7 +109,7 @@ func _clean_up_and_switch() -> void:
 func _instanciate_scenes(_args = null) -> void:
 	for resource in resources:
 		if resource is PackedScene:
-			scenes.push_back(resource.instance())
+			scenes.push_back(resource.instantiate())
 	thread_done_mutex.lock()
 	thread_done = true
 	thread_done_mutex.unlock()
@@ -126,7 +126,7 @@ func _add_to_tree() -> void:
 		var world = scenes[0]
 		var gsc := game_start_context
 		# Skip one frame so that world.player is initialized
-		yield(get_tree(), "idle_frame")
+		await get_tree().process_frame
 		world.player.game_start_context = gsc
 
 
@@ -141,8 +141,9 @@ func _clear() -> void:
 
 
 func update_progress_bar() -> void:
-	var stage := min(loader.get_stage(), loader.get_stage_count() - 1)
-	$ProgressBar/Bar.value = stage
+	var progress := []
+	var status = ResourceLoader.load_threaded_get_status(loader, progress)
+	var stage = progress[0] if not progress.is_empty() else 0.0
+	$ProgressBar/Bar.value = stage * $ProgressBar/Bar.max_value
 	$ProgressBar/Description.text = descriptions[\
-			int(round(stage * (descriptions.size() - 1) \
-					/ float(loader.get_stage_count() - 1)))]
+			int(round(stage * (descriptions.size() - 1)))]

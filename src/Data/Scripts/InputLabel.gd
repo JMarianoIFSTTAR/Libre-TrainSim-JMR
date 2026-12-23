@@ -1,14 +1,14 @@
 class_name InputLabel
 extends Label
 
-export(Array, String) var actions: Array = []
+@export var actions: Array = []
 
 var backing_text: String = ""
 
 
 func _ready() -> void:
 	backing_text = text
-	Validate.ok(InputHelper.connect("control_type_changed", self, "make_string"))
+	Validate.ok(InputHelper.connect("control_type_changed", Callable(self, "make_string")))
 	make_string()
 
 

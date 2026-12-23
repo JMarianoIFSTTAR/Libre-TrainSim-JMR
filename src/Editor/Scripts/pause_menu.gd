@@ -3,9 +3,10 @@ extends Control
 signal save_requested
 
 
+@warning_ignore("native_method_override")
 func show() -> void:
 	$VBoxContainer/Back.grab_focus()
-	.show()
+	super.show()
 
 
 func _unhandled_input(event: InputEvent) -> void:

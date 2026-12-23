@@ -1,15 +1,15 @@
-extends Spatial
+extends Node3D
 
 var player: LTSPlayer
-onready var wagon: Node = get_parent()
+@onready var wagon: Node = get_parent()
 
 var sollCurveSound: float = -50
 var sollDriveSound: float = -50
 
-export (AudioStream) var drive_sound: AudioStream = preload("res://Resources/Sounds/Drive.ogg")
-export (AudioStream) var curve_sound: AudioStream = preload("res://Resources/Sounds/Curve.ogg")
-export (AudioStream) var switch_sound: AudioStream = preload("res://Resources/Sounds/DriveOverSwitch.ogg")
-export (AudioStream) var brake_sound: AudioStream = preload("res://Resources/Sounds/Brakes.ogg")
+@export var drive_sound: AudioStream = preload("res://Resources/Sounds/Drive.ogg")
+@export var curve_sound: AudioStream = preload("res://Resources/Sounds/Curve.ogg")
+@export var switch_sound: AudioStream = preload("res://Resources/Sounds/DriveOverSwitch.ogg")
+@export var brake_sound: AudioStream = preload("res://Resources/Sounds/Brakes.ogg")
 
 
 func _process(delta: float) -> void:
@@ -66,7 +66,7 @@ func _ready() -> void:
 	$BrakeSound.unit_db = -50
 
 
-var lastSwitchSoundRail: Spatial = null
+var lastSwitchSoundRail: Node3D = null
 var secondSwitchSoundDistance: float = -1 # If this distance is set, and its bigger than the complete distance of the wagon, the second switch sound will be played
 func checkAndPlaySwitchSound():
 	if secondSwitchSoundDistance != -1 and secondSwitchSoundDistance < wagon.distance_on_route:

@@ -2,7 +2,7 @@ class_name TranslatedRichTextLabel
 extends RichTextLabel
 
 
-onready var translation_id := text
+@onready var translation_id := text
 
 
 func _ready() -> void:
@@ -14,6 +14,7 @@ func _notification(what: int) -> void:
 		update_text()
 
 
+@warning_ignore("native_method_override")
 func set_text(text: String) -> void:
 	translation_id = text
 	update_text()
@@ -21,6 +22,6 @@ func set_text(text: String) -> void:
 
 func update_text() -> void:
 	if bbcode_enabled:
-		bbcode_text = tr(translation_id)
+		text = tr(translation_id)
 	else:
 		text = tr(translation_id)

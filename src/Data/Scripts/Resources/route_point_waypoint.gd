@@ -1,15 +1,14 @@
 class_name RoutePointWayPoint
 extends RoutePoint
 
-export (String) var rail_name := "" setget _set_rail_name
-
-
+@export var rail_name := "" : set = _set_rail_name
 func get_description() -> String:
 	return "Waypoint: " + rail_name
 
 
+@warning_ignore("native_method_override")
 func duplicate(deep: bool = true):	
-	var copy = .duplicate() if deep else get_script().new()
+	var copy = super.duplicate() if deep else get_script().new()
 
 	copy.rail_name = rail_name
 

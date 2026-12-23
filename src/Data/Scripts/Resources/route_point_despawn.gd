@@ -1,16 +1,17 @@
 class_name RoutePointDespawnPoint
 extends RoutePoint
 
-export (String) var rail_name := "" setget _set_rail_name
-export (float) var distance_on_rail := 0.0
+@export var rail_name := "" : set = _set_rail_name
+@export var distance_on_rail := 0.0
 
 
 func get_description() -> String:
 	return "Despawn Point"
 
 
+@warning_ignore("native_method_override")
 func duplicate(deep: bool = true):
-	var copy = .duplicate(deep) if deep else get_script().new()
+	var copy = super.duplicate(deep) if deep else get_script().new()
 
 	copy.rail_name = rail_name
 	copy.distance_on_rail = distance_on_rail

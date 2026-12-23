@@ -94,7 +94,7 @@ func sifa(delta: float) -> void:
 				next_step()
 		5:
 			message = tr("SIFA_TUTORIAL_6")
-			yield( get_tree().create_timer(1, false), "timeout" )  # required, else 5 is skipped
+			await get_tree().create_timer(1, false).timeout  # required, else 5 is skipped
 			if Input.is_action_just_released("SiFa"):
 				next_step()
 		6:

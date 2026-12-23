@@ -19,8 +19,8 @@ func _on_Cancel_pressed():
 
 
 func _on_Export_pressed():
-	var dir = Directory.new()
-	if not dir.dir_exists($LineEdit.text):
+	var dir := DirAccess.open($LineEdit.text)
+	if dir == null:
 		find_parent("Editor").send_message("Path does not exist!")
 		return
 	$Question.hide()

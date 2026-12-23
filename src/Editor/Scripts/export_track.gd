@@ -2,19 +2,20 @@ class_name ExportTrack
 
 static func export_editor_track(track_name: String, export_path: String) -> String:
 	var editor_directory = jSaveManager.get_setting("editor_directory_path", "user://editor/")
-	var mod_path = editor_directory.plus_file(track_name)
-	export_path = export_path.plus_file(track_name)
+	var mod_path = editor_directory.path_join(track_name)
+	export_path = export_path.path_join(track_name)
 
-	var directory := Directory.new()
-	directory.open("user://")
+	var directory := DirAccess.open("user://")
+	if directory == null:
+		return "Could not open user:// directory!"
 	directory.make_dir_recursive(export_path)
 	directory.change_dir(export_path)
 
 	var packer = PCKPacker.new()
-	var ok = packer.pck_start(export_path.plus_file(track_name) + ".pck")
+	var ok = packer.pck_start(export_path.path_join(track_name) + ".pck")
 	if ok != OK:
-		Log.err("Error creating %s!" % export_path.plus_file(track_name) + ".pck", null)
-		return "Error creating %s!" % export_path.plus_file(track_name) + ".pck"
+		Log.err("Error creating %s!" % export_path.path_join(track_name) + ".pck", null)
+		return "Error creating %s!" % export_path.path_join(track_name) + ".pck"
 
 	var files = get_files_in_directory(mod_path)
 	var errors = ""
@@ -28,7 +29,7 @@ static func export_editor_track(track_name: String, export_path: String) -> Stri
 	if ok != OK:
 		Log.err("Could not flush pck!", null)
 		return "Could not flush pck!"
-	ok = directory.copy(mod_path.plus_file("content.tres"), export_path.plus_file("content.tres"))
+	ok = directory.copy(mod_path.path_join("content.tres"), export_path.path_join("content.tres"))
 	if ok != OK:
 		Log.err("Unable to copy content.tres to mod folder!", "ExportTrack")
 	return "Track exported to the addons folder." + errors
@@ -36,16 +37,13 @@ static func export_editor_track(track_name: String, export_path: String) -> Stri
 
 static func get_files_in_directory(path: String) -> Array:
 	var files = []
-	var dir = Directory.new()
-	if dir.open(path) != OK:
+	var dir = DirAccess.open(path)
+	if dir == null:
 		return []
 
-	dir.list_dir_begin(true, true)
-	var file_name = dir.get_next()
-	while file_name != "":
-		if dir.current_is_dir():
-			files.append_array(get_files_in_directory(path.plus_file(file_name)))
-		else:
-			files.append(path.plus_file(file_name))
-		file_name = dir.get_next()
+	for file_name in dir.get_files():
+		files.append(path.path_join(file_name))
+	for dir_name in dir.get_directories():
+		files.append_array(get_files_in_directory(path.path_join(dir_name)))
+	return files
 	return files

@@ -9,14 +9,15 @@ var _saved_ingame_pause: bool = false
 var _saved_mouse_mode: int = 0
 var player: LTSPlayer
 
-onready var settings: Node = jSettings.get_node("JSettings")
+@onready var settings: Node = jSettings.get_node("JSettings")
 
 
 func _ready() -> void:
-	Validate.ok($StationJumper.connect("hide", $CenterContainer/HBox/JumpToStation, "grab_focus"))
-	Validate.ok(settings.connect("hide", $CenterContainer/HBox/Settings, "grab_focus"))
+	Validate.ok($StationJumper.connect("hide", Callable($CenterContainer/HBox/JumpToStation, "grab_focus")))
+	Validate.ok(settings.connect("hide", Callable($CenterContainer/HBox/Settings, "grab_focus")))
 
 
+@warning_ignore("native_method_override")
 func show() -> void:
 	if player.game_start_context == LTSPlayer.GameStartContext.ScenarioEditor:
 		$CenterContainer/HBox/BackToScenarioEditor.show()
@@ -24,7 +25,7 @@ func show() -> void:
 		$CenterContainer/HBox/BackToTrackEditor.show()
 
 	$CenterContainer/HBox/Back.grab_focus()
-	.show()
+	super.show()
 
 
 func _unhandled_input(_event) -> void:
@@ -96,7 +97,7 @@ func _on_Settings_pressed() -> void:
 
 
 func _on_BackToTrackEditor_pressed() -> void:
-	var screenshot = Image.new().load(Root.current_track.get_base_dir().plus_file("screenshot.png"))
+	var screenshot = Image.new().load(Root.current_track.get_base_dir().path_join("screenshot.png"))
 	LoadingScreen.load_editor(Root.current_track.get_basename(), screenshot)
 
 

@@ -34,7 +34,7 @@ func set_rail_logic(rail_logic):
 
 func update_general_settings_ui():
 	$GeneralSettings/Distance.value = current_rail_logic.on_rail_position
-	$GeneralSettings/Forwad.pressed = current_rail_logic.forward
+	$GeneralSettings/Forwad.button_pressed = current_rail_logic.forward
 
 
 func _on_Distance_value_changed(value):
@@ -45,7 +45,7 @@ func _on_Distance_value_changed(value):
 
 
 func _on_Forwad_pressed():
-	current_rail_logic.forward = $GeneralSettings/Forwad.pressed
+	current_rail_logic.forward = $GeneralSettings/Forwad.button_pressed
 	current_rail_logic.set_to_rail()
 
 
@@ -57,7 +57,7 @@ func _on_PickVisibleInstance_pressed():
 
 
 func _on_Block_Signal_pressed():
-	current_rail_logic.is_block_signal = $SignalSettings/BlockSignal.pressed
+	current_rail_logic.is_block_signal = $SignalSettings/BlockSignal.button_pressed
 	update_signal_settings_ui()
 
 
@@ -86,7 +86,7 @@ func update_station_settings_ui():
 	$StationSettings/Length.value = current_rail_logic.length
 	$StationSettings/AssignedSignal.text = current_rail_logic.assigned_signal
 	$StationSettings/PlatformSide.selected = current_rail_logic.platform_side
-	$StationSettings/EnablePersonSystem.pressed = current_rail_logic.personSystem
+	$StationSettings/EnablePersonSystem.button_pressed = current_rail_logic.personSystem
 	$StationSettings/PlatformHeight.visible = current_rail_logic.personSystem
 	$StationSettings/Label4.visible = current_rail_logic.personSystem
 	$StationSettings/PlatformHeight.value = current_rail_logic.platformHeight
@@ -112,7 +112,7 @@ func _on_PlatformSide_item_selected(index):
 
 
 func _on_EnablePersonSystem_pressed():
-	current_rail_logic.personSystem = $StationSettings/EnablePersonSystem.pressed
+	current_rail_logic.personSystem = $StationSettings/EnablePersonSystem.button_pressed
 
 
 func _on_PlatformHeight_value_changed(value):

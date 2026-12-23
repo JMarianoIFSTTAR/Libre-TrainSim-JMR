@@ -1,4 +1,4 @@
-class_name Signal
+class_name RailSignal
 extends RailLogic
 
 
@@ -7,22 +7,20 @@ enum SignalType {
 	PRESIGNAL = 2,
 	COMBINED = 3
 }
-export(SignalType) var signal_type: int = SignalType.COMBINED
-
-export(SignalStatus.TypeHint) var status: int = SignalStatus.RED setget set_status
+@export var signal_type: int = SignalType.COMBINED
+@export var status: int = SignalStatus.RED : set = set_status
 signal signal_changed(signal_instance)
 
-var signal_after: String = "" setget set_signal_after # SignalName of the following signal. Set by the route manager from the players train. Just works for the players route. Should only be used for visuals!!
+var signal_after: String = "" : set = set_signal_after # SignalName of the following signal. Set by the route manager from the players train. Just works for the players route. Should only be used for visuals!!
 var signal_after_node: Node # Reference to the signal after it. Set by the route manager from the players train. Just works for the players route. Should only be used for visuals!!
 
-export var signal_free_time: int = -1 # the signal will be turned to status = 1 at this specified time. Set to -1 to deactivate. Only available in manual mode.
+@export var signal_free_time: int = -1 # the signal will be turned to status = 1 at this specified time. Set to -1 to deactivate. Only available in manual mode.
 var did_set_pass: bool = false
 
-export var speed: float = -1 setget set_speed # SpeedLimit, which will be applied to the train. If -1: Speed Limit won't be changed by overdriving.
-var warn_speed: float = -1 setget set_warn_speed # Displays the speed of the following speedlimit. Just used for the player train. It doesn't affect any train..
-
-export (String, FILE, "*.tscn,*.scn") var visual_instance_path: String = "res://Resources/SignalTypes/Ks/Ks.tscn"
-export (SignalOperationMode.TypeHint) var operation_mode: int = SignalOperationMode.BLOCK
+@export var speed: float = -1 : set = set_speed # SpeedLimit, which will be applied to the train. If -1: Speed Limit won't be changed by overdriving.
+var warn_speed: float = -1 : set = set_warn_speed # Displays the speed of the following speedlimit. Just used for the player train. It doesn't affect any train..
+@export var visual_instance_path: String = "res://Resources/SignalTypes/Ks/Ks.tscn"
+@export var operation_mode: int = SignalOperationMode.BLOCK
 
 
 func _get_type() -> String:
@@ -41,8 +39,8 @@ func update_visual_instance() -> void:
 	visible = rail.visible
 	if not rail.visible:
 		if get_node_or_null("VisualInstance") != null:
-			Validate.ok(self.disconnect("signal_changed", $VisualInstance, "update_visual_instance"))
-			$VisualInstance.queue_free()
+			self.disconnect("signal_changed", Callable($VisualInstance3D, "update_visual_instance"))
+			$VisualInstance3D.queue_free()
 			if get_node_or_null("SelectCollider") != null:
 				$SelectCollider.queue_free()
 
@@ -56,7 +54,7 @@ func update_visual_instance() -> void:
 func create_visual_instance() -> void:
 	if visual_instance_path == "":
 		visual_instance_path = "res://Resources/SignalTypes/Ks/Ks.tscn"
-	var visual_instance = load(visual_instance_path).instance()
+	var visual_instance = load(visual_instance_path).instantiate()
 	add_child(visual_instance)
 	visual_instance.name = "VisualInstance"
 	visual_instance.owner = self
@@ -65,7 +63,7 @@ func create_visual_instance() -> void:
 
 func connect_visual_instance() -> void:
 	var visual_instance = get_node_or_null("VisualInstance")
-	Validate.ok(.connect("signal_changed", visual_instance, "update_visual_instance"))
+	Validate.ok(connect("signal_changed", Callable(visual_instance, "update_visual_instance")))
 
 
 func update() -> void:
@@ -93,7 +91,7 @@ func update() -> void:
 func _ready() -> void:
 	# This is f****** hack and the whole deferred init is causing a lot of issues.
 	timer = Timer.new()
-	timer.connect("timeout", self, "update_visual_instance")
+	timer.connect("timeout", Callable(self, "update_visual_instance"))
 	self.add_child(timer)
 	timer.start()
 

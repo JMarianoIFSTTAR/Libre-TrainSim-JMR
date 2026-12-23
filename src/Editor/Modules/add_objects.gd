@@ -1,8 +1,8 @@
 extends Control
 
 
-onready var editor = find_parent("Editor")
-onready var objects_menu := $"../Objects"
+@onready var editor = find_parent("Editor")
+@onready var objects_menu := $"../Objects"
 
 
 func _on_RailLogicMenu_item_selected(index):

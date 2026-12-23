@@ -25,8 +25,8 @@ func load_content_packs() -> void:
 		var content: ModContentDefinition = found_mods["content.tres"][i]
 		if content == null:
 			Log.warn("Found pack %s, but could not load its content.tres file!" % found_mods["content.pck"][i], self)
-			found_mods["content.tres"].remove(i)
-			found_mods["content.pck"].remove(i)
+			found_mods["content.tres"].remove_at(i)
+			found_mods["content.pck"].remove_at(i)
 			continue
 		found_mods["unique_name"].append(content.unique_name)
 		i += 1
@@ -85,9 +85,9 @@ func build_dependency_tree() -> Array:
 		var unique_name = found_mods["unique_name"][i]
 		if dependency_tree_root.find_node(unique_name, true, false):
 			Log.err("Multiple mods with the same unique name '%s' found! Removing duplicate!" % unique_name, self)
-			found_mods["unique_name"].remove(i)
-			found_mods["content.tres"].remove(i)
-			found_mods["content.pck"].remove(i)
+			found_mods["unique_name"].remove_at(i)
+			found_mods["content.tres"].remove_at(i)
+			found_mods["content.pck"].remove_at(i)
 			continue
 		var node = Node.new()
 		node.name = unique_name
