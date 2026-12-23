@@ -10,7 +10,7 @@ Perspectives d'évolution du fork JMR de Libre Train Sim (Godot 4.7).
 ## 2. Qualité du code et traçabilité
 
 - R3 — Étendre la traçabilité amont/aval (spécification ↔ code ↔ test) aux modules critiques de conduite, vérifiable par exécution du moteur de test. Justification : les modules `Player`/`Rail`/`PZB`/`SiFa` relèvent de la sécurité ferroviaire ; un comportement sans test ne doit pas être considéré comme validé.
-- R4 — Fiabiliser la simulation face à la fréquence d'affichage pour garantir un comportement identique entre le rendu fenêtré et le headless. Justification : la physique sensible au frame rate produit des états de conduite non reproductibles entre environnements de validation et de production.
+- R4 — Garantir la parité de comportement entre le rendu fenêtré et le headless par une validation dédiée (capture d'états de conduite identiques, absence d'erreurs propres au rendu). Justification : des erreurs invisibles en headless ont été révélées par le lancement fenêtré ; la parité doit devenir un critère de validation systématique.
 
 ## 3. Hygiène du dépôt et pérennité
 
