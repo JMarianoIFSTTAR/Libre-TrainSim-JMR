@@ -28,6 +28,12 @@ func set_text(text: String, p_actions := []) -> void:
 
 
 func update_text(_x = null) -> void:
+	# NOTIFICATION_TRANSLATION_CHANGED can fire while the node is still being
+	# added to the tree, before the @onready members are initialized. At that
+	# point translation_id is still "" and tr("") returns an empty string, which
+	# would overwrite the raw text (the translation key) before it is captured.
+	if translation_id.is_empty():
+		return
 	var font := get_theme_font("normal_font")
 	var icon_size := font.get_height() + font.get_descent()
 	var replaces := []
@@ -36,10 +42,18 @@ func update_text(_x = null) -> void:
 		for action in ControllerIcons.get_action_paths(possible_action):
 			combinations += "[font=res://Data/Fonts/image_offset_pseudo_%s.tres][img=%d]%s[/img][/font]" % [get_font_specifier(), icon_size, action]
 		replaces.push_back(combinations)
+	# Godot 4's String `%` is strict and raises a runtime error on any
+	# placeholder/argument mismatch, whereas Godot 3 silently ignored it.
+	# Only substitute the action icons when the text has exactly one
+	# placeholder per action; otherwise keep the raw (possibly untranslated)
+	# text. This tolerates missing translations without breaking the HUD.
+	var base_text: String = tr(translation_id)
+	if not replaces.is_empty() and base_text.count("%s") == replaces.size():
+		base_text = base_text % replaces
 	if centered:
-		text = "[center]%s[/center]" % (tr(translation_id) % replaces)
+		text = "[center]%s[/center]" % base_text
 		return
-	text = tr(translation_id) % replaces
+	text = base_text
 
 func get_font_specifier() -> String:
 	var font = get_theme_font("normal_font").resource_path.get_file()

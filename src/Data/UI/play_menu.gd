@@ -204,11 +204,13 @@ func _make_image(path: String) -> Texture:
 		screenshot_texture = load(path)
 	else:
 		Log.warn("Cannot find image path", path)
-		var img := Image.new()
-		img.create(1, 1, false, Image.FORMAT_RGB8)
+		# Both Image.create() and ImageTexture.create_from_image() are static
+		# factories in Godot 4: calling them on instances silently discards the
+		# result (leaving an empty image/texture, which create_from_image()
+		# rejects with "image is empty" / yields a 0-sized texture).
+		var img := Image.create(1, 1, false, Image.FORMAT_RGB8)
 		img.fill(Color.BLACK)
-		screenshot_texture = ImageTexture.new()
-		screenshot_texture.create_from_image(img)
+		screenshot_texture = ImageTexture.create_from_image(img)
 	return screenshot_texture
 
 
