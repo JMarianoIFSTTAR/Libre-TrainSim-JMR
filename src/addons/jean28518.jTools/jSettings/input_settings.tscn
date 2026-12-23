@@ -163,28 +163,18 @@ columns = 2
 
 [node name="LayoutConfirmationLTS" type="ConfirmationDialog" parent="."]
 unique_name_in_owner = true
-offset_left = 7.0
-offset_top = 7.0
-offset_right = 207.0
-offset_bottom = 82.0
 title = "MENU_LAYOUT_LTS_CONFIRM_TITLE"
 dialog_text = "MENU_LAYOUT_LTS_CONFIRM_TEXT"
 dialog_autowrap = true
 
 [node name="LayoutConfirmationOpenBVE" type="ConfirmationDialog" parent="."]
 unique_name_in_owner = true
-offset_left = 7.0
-offset_top = 7.0
-offset_right = 207.0
-offset_bottom = 82.0
 title = "MENU_LAYOUT_OPENBVE_CONFIRM_TITLE"
 dialog_text = "MENU_LAYOUT_OPENBVE_CONFIRM_TEXT"
 dialog_autowrap = true
 
 [node name="LayoutExportDialog" type="FileDialog" parent="."]
 unique_name_in_owner = true
-offset_right = 1024.0
-offset_bottom = 600.0
 exclusive = true
 dialog_hide_on_ok = true
 dialog_autowrap = true
@@ -193,8 +183,6 @@ filters = PoolStringArray( "*.tres" )
 
 [node name="LayoutImportDialog" type="FileDialog" parent="."]
 unique_name_in_owner = true
-offset_right = 1024.0
-offset_bottom = 600.0
 exclusive = true
 title = "Open a File"
 dialog_hide_on_ok = true

@@ -486,9 +486,6 @@ size_flags_horizontal = 4
 text = "Randomize"
 
 [node name="FileDialogObjects" type="FileDialog" parent="."]
-offset_top = 28.0
-offset_right = 1024.0
-offset_bottom = 158.0
 min_size = Vector2i( 600, 400 )
 exclusive = true
 title = "Open a File"
@@ -497,9 +494,6 @@ filters = PoolStringArray( "*.obj" )
 show_hidden_files = true
 
 [node name="FileDialogMaterials" type="FileDialog" parent="."]
-offset_top = 28.0
-offset_right = 1024.0
-offset_bottom = 158.0
 min_size = Vector2i( 600, 400 )
 exclusive = true
 title = "Open a File"

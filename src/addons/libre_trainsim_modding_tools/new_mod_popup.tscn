@@ -4,10 +4,6 @@
 
 [node name="Popup" type="AcceptDialog"]
 visible = true
-offset_left = 200.0
-offset_top = 220.0
-offset_right = 600.0
-offset_bottom = 380.0
 min_size = Vector2i( 400, 160 )
 input_pass_on_modal_close_click = false
 exclusive = true
