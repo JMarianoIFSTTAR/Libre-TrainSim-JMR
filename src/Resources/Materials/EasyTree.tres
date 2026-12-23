@@ -8,5 +8,3 @@ cull_mode = 0
 alpha_scissor_threshold = 0.02
 albedo_color = Color( 0.839216, 0.839216, 0.839216, 1 )
 albedo_texture = ExtResource( 1 )
-transmission_enabled = true
-transmission = Color( 0, 0.435294, 0.0980392, 1 )

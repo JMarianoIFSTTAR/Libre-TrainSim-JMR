@@ -28,7 +28,7 @@ stages including the emergency brake, then resets and returns to the menu.
 ## Prerequisites
 
 - [ ] Import pass done.
-- [ ] **LTS input layout applied** (arrows + **Space**).
+- [ ] Keyboard bindings work out of the box (LTS layout, arrows + **Space**).
 - [ ] Console visible.
 - [ ] Do **not** launch the world directly as main scene (see README → Known
       shared issues).

@@ -69,9 +69,9 @@ func set_thumbnails() -> void:
 # See object button for more info why we use _input
 func _input(event: InputEvent) -> void:
 	var m := event as InputEventMouse
-	if !m or Input.mouse_mode == Input.MOUSE_MODE_CAPTURED or m.button_mask != MOUSE_BUTTON_LEFT || using_multiselect == m.shift:
+	if !m or Input.mouse_mode == Input.MOUSE_MODE_CAPTURED or m.button_mask != MOUSE_BUTTON_LEFT || using_multiselect == m.shift_pressed:
 		return
-	using_multiselect = m.shift
+	using_multiselect = m.shift_pressed
 	for child in get_objects():
 		child.multiselectable = using_multiselect
 

@@ -26,7 +26,7 @@ state is reached, so a clean progression is a strong end-to-end check.
 ## Prerequisites
 
 - [ ] Import pass done.
-- [ ] **LTS input layout applied** (keys: B, E, O, I, arrows).
+- [ ] Keyboard bindings work out of the box (LTS layout, keys: B, E, O, I, arrows).
 - [ ] Console visible.
 
 ## Launch

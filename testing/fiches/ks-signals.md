@@ -25,7 +25,7 @@ stop-and-return flow.
 ## Prerequisites
 
 - [ ] Import pass done.
-- [ ] **LTS input layout applied** (driving arrows).
+- [ ] Keyboard bindings work out of the box (LTS layout, driving arrows).
 - [ ] Console visible.
 
 ## Launch

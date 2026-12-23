@@ -23,9 +23,9 @@
 ## Prerequisites
 
 - [ ] Import pass done: `nix shell nixpkgs#godot_4 -c godot --headless --path src --import`
-- [ ] **LTS input layout applied** (workaround for the InputMap migration bug,
-      see [README](README.md) → Known shared issues) — needed because this
-      scenario uses `<keys>`.
+- [ ] Keyboard bindings work out of the box (the `[input]` section of
+      `project.godot` now ships the **LTS** layout, InputMap migration bug
+      fixed — no Settings → Controls workaround needed). Keys exercised: `<keys>`.
 - [ ] Console visible next to the game window.
 
 ## Launch

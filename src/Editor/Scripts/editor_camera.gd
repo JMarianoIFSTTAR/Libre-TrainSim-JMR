@@ -40,13 +40,13 @@ func _unhandled_input(event: InputEvent) -> void:
 			significantly_moved = true
 			emit_signal("first_person_was_moved")
 	elif mm != null and is_panning:
-		if get_parent() == orbit_rotation_helper and (mm.shift || mm.alt || mm.control):
+		if get_parent() == orbit_rotation_helper and (mm.shift_pressed || mm.alt_pressed || mm.ctrl_pressed):
 			_remove_orbit()
-		if mm.alt:
+		if mm.alt_pressed:
 			_pan_local(mm.relative * pan_move_sensitivity)
-		elif mm.shift:
+		elif mm.shift_pressed:
 			_pan_global(mm.relative * pan_move_sensitivity)
-		elif mm.control:
+		elif mm.ctrl_pressed:
 			_zoom(-mm.relative.y * pan_move_sensitivity)
 		else:
 			_rotate_orbit(mm.relative * mouse_sensitivity)
@@ -65,7 +65,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif mb != null and mb.button_index == MOUSE_BUTTON_MIDDLE:
 		if mb.pressed and !is_panning:
 			_capture_mouse()
-			if mb.shift:
+			if mb.shift_pressed:
 				_prepare_orbit()
 		elif !mb.pressed and is_panning:
 			_free_mouse()
@@ -112,4 +112,4 @@ func _free_mouse() -> void:
 
 
 func _no_modifier(ev: InputEventWithModifiers) -> bool:
-	return !ev.shift and !ev.alt and !ev.control and !ev.command and !ev.meta
+	return !ev.shift_pressed and !ev.alt_pressed and !ev.ctrl_pressed and !ev.is_command_or_control_pressed() and !ev.meta_pressed

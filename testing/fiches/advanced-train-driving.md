@@ -27,7 +27,7 @@ off, `SifaModule` is forced enabled.
 ## Prerequisites
 
 - [ ] Import pass done.
-- [ ] **LTS input layout applied** (keys: E, O, ↑ ↓ ← →, **Space**).
+- [ ] Keyboard bindings work out of the box (LTS layout, keys: E, O, ↑ ↓ ← →, **Space**).
 - [ ] Console visible.
 
 ## Launch

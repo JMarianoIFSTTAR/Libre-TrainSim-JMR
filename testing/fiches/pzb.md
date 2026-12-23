@@ -28,7 +28,7 @@ The scenario starts the train already moving at **120 km/h**
 ## Prerequisites
 
 - [ ] Import pass done.
-- [ ] **LTS input layout applied** (arrows + **PgDn** + **End**).
+- [ ] Keyboard bindings work out of the box (LTS layout, arrows + **PgDn** + **End**).
 - [ ] Console visible.
 - [ ] Do **not** launch the world directly as main scene (see README → Known
       shared issues: PZB boot error spam when the player node is absent).

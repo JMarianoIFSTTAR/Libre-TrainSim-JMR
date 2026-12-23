@@ -138,13 +138,13 @@ func get_action_paths(path: String, input_type: int = _last_input_type) -> Array
 		var mk := event as InputEventWithModifiers
 		if mk == null:
 			return combination
-		if mk.control:
+		if mk.ctrl_pressed:
 			combination.push_front(fake_event(KEY_CTRL))
-		if mk.alt:
+		if mk.alt_pressed:
 			combination.push_front(fake_event(KEY_ALT))
-		if mk.shift:
+		if mk.shift_pressed:
 			combination.push_front(fake_event(KEY_SHIFT))
-		if mk.meta:
+		if mk.meta_pressed:
 			combination.push_front(fake_event(KEY_META))
 		return combination
 

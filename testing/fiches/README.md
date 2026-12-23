@@ -46,14 +46,12 @@ nix shell nixpkgs#godot_4 -c godot --headless --path src --import
 
 ## Known shared issues / blockers
 
-1. **Keyboard bindings are currently broken (migration bug).**
-   The `[input]` section of `src/project.godot` was emptied by the Godot 3→4
-   import (all actions have `keycode = 0`), so no keyboard key works out of the
-   box. Workaround until the fix lands:
-   *Settings → Controls → load the **LTS** layout preset and confirm*.
-   The correct bindings live in
-   `res://addons/jean28518.jTools/jSettings/input_presets/layout_lts.tres`.
-   Mouse navigation works in menus even without it; driving and PZB/SiFa need it.
+1. ~~Keyboard bindings broken~~ **FIXED.** The `[input]` section of
+   `src/project.godot` was emptied by the Godot 3→4 import (all actions had
+   `keycode = 0`). It now ships the bindings from `layout_lts.tres`
+   (`res://addons/jean28518.jTools/jSettings/input_presets/layout_lts.tres`),
+   so the keyboard works out of the box and *no* Settings → Controls workaround
+   is needed anymore. Verified by the `input_probe.gd` headless probe.
 2. **PZB boot error spam (≈600 "SCRIPT ERROR").**
    Booting `German-Safety-Tutorials.tscn` directly (as main scene) makes
    `SafetyTutorialScript.gd` call `find_child()` on a null player. Not reproduced
@@ -61,6 +59,19 @@ nix shell nixpkgs#godot_4 -c godot --headless --path src --import
    menu flow.
 3. Keep the console visible: a fiche only passes if the terminal shows **0**
    `SCRIPT ERROR` lines during the run.
+4. **Known headless-only noise (ignore, cannot be fixed from the project):**
+   - `ERROR: Not supported by this display server.` (≈40×) — emitted by the dummy
+     display server when `ControllerIcons.gd` calls
+     `keyboard_get_keycode_from_physical()`; the API is valid, the dummy server
+     just does not implement it.
+   - `ERROR: Parameter "material" is null.` (4×, once per imported rail mesh)
+     — Godot engine bug
+     [godotengine/godot#124183](https://github.com/godotengine/godot/issues/124183):
+     the headless *dummy* renderer's material RID owner is not thread-safe, so
+     materials built on loader threads are not registered and
+     `material_get_instance_shader_parameters()` fails. Real renderers
+     (Vulkan/OpenGL) declare thread-safe owners and are unaffected.
+   Neither counts towards the "0 SCRIPT ERROR" criterion above.
 
 ## Key reference (from `layout_lts.tres`)
 

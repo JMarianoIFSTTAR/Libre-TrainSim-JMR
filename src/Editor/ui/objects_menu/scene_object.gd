@@ -22,7 +22,7 @@ func _input(event: InputEvent) -> void:
 	if block_hover_select || Input.mouse_mode == Input.MOUSE_MODE_CAPTURED || !visible:
 		return
 	var mm := event as InputEventMouseMotion
-	if mm != null and mm.button_mask == MOUSE_BUTTON_LEFT and _mouse_in_bounds() and event.shift:
+	if mm != null and mm.button_mask == MOUSE_BUTTON_LEFT and _mouse_in_bounds() and mm.shift_pressed:
 		button_pressed = !button_pressed
 		block_hover_select = true
 		_free_mouse_on_exit()

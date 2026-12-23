@@ -68,11 +68,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		for entry in entries:
 			entries[entry].deselect_all()
 		select_object_scene(null)
-	elif mb.button_index == MOUSE_BUTTON_WHEEL_UP and mb.shift:
+	elif mb.button_index == MOUSE_BUTTON_WHEEL_UP and mb.shift_pressed:
 		if moving_camera:
 			return
 		select_object(1)
-	elif mb.button_index == MOUSE_BUTTON_WHEEL_DOWN and mb.shift:
+	elif mb.button_index == MOUSE_BUTTON_WHEEL_DOWN and mb.shift_pressed:
 		if moving_camera:
 			return
 		select_object(-1)

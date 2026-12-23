@@ -26,9 +26,8 @@ doors. This is the baseline migration scenario.
 ## Prerequisites
 
 - [ ] Import pass done (`nix shell nixpkgs#godot_4 -c godot --headless --path src --import`).
-- [ ] **LTS input layout applied** in Settings → Controls (InputMap migration
-      bug workaround, see [README](README.md)); otherwise ↑ ↓ → ← and Ctrl+A
-      do nothing.
+- [ ] Keyboard bindings work out of the box (LTS layout now default in
+      `project.godot`); ↑ ↓ → ← and Ctrl+A must do their thing.
 - [ ] Console visible next to the game window.
 
 ## Launch
@@ -68,4 +67,4 @@ doors. This is the baseline migration scenario.
 
 | Date | Tester | Commit | Status | Deviations / notes | Evidence |
 |------|--------|--------|--------|--------------------|----------|
-| 2026-12-23 | (autopilot live run in progress) | HEAD | IN PROGRESS | Keyboard partially dependence on InputMap workaround | `testing/results/fiches/F-TUT-01.md` |
+| 2026-12-23 | (autopilot live run in progress) | HEAD | IN PROGRESS | Keyboard works (InputMap fixed in `project.godot`) | `testing/results/fiches/F-TUT-01.md` |
