@@ -23,6 +23,9 @@ src/android/*
 # Ignore build folder used by CI
 build
 
+# Testing portal: generated reports and logs
+testing/results/
+
 # ignore Dolphin file manager files
 *.directory
 
