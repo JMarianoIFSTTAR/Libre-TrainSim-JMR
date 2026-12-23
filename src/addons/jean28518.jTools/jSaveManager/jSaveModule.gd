@@ -1,8 +1,8 @@
 class_name jSaveModule
-extends Reference
+extends RefCounted
 
 # Example: "res://Levels/Level1/Level1.save"
-export (String) var save_path = ""
+@export var save_path: String = ""
 
 
 func set_save_path(save_path : String):
@@ -71,10 +71,7 @@ func _load_current_config():
 		return
 	_config = ConfigFile.new()
 
-	var dir = Directory.new()
-	dir.open(save_path.get_base_dir())
-
-	if not dir.file_exists(save_path):
-		dir.make_dir_recursive(save_path.get_base_dir())
+	if not FileAccess.file_exists(save_path):
+		DirAccess.make_dir_recursive_absolute(save_path.get_base_dir())
 
 	_config.load(save_path)

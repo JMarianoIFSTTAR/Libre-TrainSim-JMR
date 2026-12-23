@@ -1,4 +1,4 @@
-tool
+@tool
 extends EditorPlugin
 
 
@@ -11,7 +11,7 @@ func _enter_tree() -> void:
 	var interface := get_editor_interface()
 	var was_playing := false
 	while running:
-		yield(interface.get_tree(), "idle_frame")
+		await interface.get_tree().process_frame
 		if was_playing and !interface.is_playing_scene():
 			version_exporter.reset()
 		was_playing = interface.is_playing_scene()

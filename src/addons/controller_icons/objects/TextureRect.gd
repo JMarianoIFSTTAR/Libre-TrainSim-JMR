@@ -1,13 +1,17 @@
 extends TextureRect
 class_name ControllerTextureRect
 
-export(String) var path : String = "" setget set_path
-export(int, "Both", "Keyboard/Mouse", "Controller") var show_only : int = 0 setget set_show_only
-export(int, "None", "Keyboard/Mouse", "Controller") var force_type : int = 0 setget set_force_type
-export(int) var max_width : int = 40 setget set_max_width
+@export var path: String = "":
+	set = set_path
+@export_enum("Both", "Keyboard/Mouse", "Controller") var show_only: int = 0:
+	set = set_show_only
+@export_enum("None", "Keyboard/Mouse", "Controller") var force_type: int = 0:
+	set = set_force_type
+@export var max_width: int = 40:
+	set = set_max_width
 
 func _ready():
-	ControllerIcons.connect("input_type_changed", self, "_on_input_type_changed")
+	ControllerIcons.connect("input_type_changed", Callable(self, "_on_input_type_changed"))
 	set_path(path)
 	set_max_width(max_width)
 
@@ -40,11 +44,11 @@ func set_max_width(_max_width: int):
 	max_width = _max_width
 	if is_inside_tree():
 		if max_width < 0:
-			expand = false
+			expand_mode = TextureRect.EXPAND_KEEP_SIZE
 		else:
-			expand = true
-			rect_min_size.x = max_width
+			expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			custom_minimum_size.x = max_width
 			if texture:
-				rect_min_size.y = texture.get_height() * max_width / texture.get_width()
+				custom_minimum_size.y = texture.get_height() * max_width / texture.get_width()
 			else:
-				rect_min_size.y = rect_min_size.x
+				custom_minimum_size.y = custom_minimum_size.x

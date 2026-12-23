@@ -40,7 +40,7 @@ func _ready():
 	# Meh
 	var c := Control.new()
 	add_child(c)
-	_font = c.get_font("font")
+	_font = c.get_theme_font("font")
 	c.queue_free()
 	_canvas_layer.layer = 100
 	add_child(_canvas_layer)
@@ -55,7 +55,7 @@ func draw_box(position: Vector3, size: Vector3, color: Color = Color(1,1,1)):
 	var mat := _get_line_material()
 	mat.albedo_color = color
 	mi.material_override = mat
-	mi.translation = position
+	mi.position = position
 	mi.scale = size
 	_boxes.append({
 		"node": mi,
@@ -68,13 +68,15 @@ func draw_box(position: Vector3, size: Vector3, color: Color = Color(1,1,1)):
 ## @param b: end position in world units
 ## @param color
 func draw_line_3d(a: Vector3, b: Vector3, color: Color):
-	var g = ImmediateGeometry.new()
+	var mesh := ImmediateMesh.new()
+	mesh.surface_begin(Mesh.PRIMITIVE_LINES)
+	mesh.surface_set_color(color)
+	mesh.surface_add_vertex(a)
+	mesh.surface_add_vertex(b)
+	mesh.surface_end()
+	var g := MeshInstance3D.new()
+	g.mesh = mesh
 	g.material_override = _get_line_material()
-	g.begin(Mesh.PRIMITIVE_LINES)
-	g.set_color(color)
-	g.add_vertex(a)
-	g.add_vertex(b)
-	g.end()
 	add_child(g)
 	_lines.append({
 		"node": g,
@@ -103,10 +105,10 @@ func set_text(key: String, value):
 	}
 
 
-func _get_box() -> MeshInstance:
-	var mi : MeshInstance
+func _get_box() -> MeshInstance3D:
+	var mi : MeshInstance3D
 	if len(_box_pool) == 0:
-		mi = MeshInstance.new()
+		mi = MeshInstance3D.new()
 		if _box_mesh == null:
 			_box_mesh = _create_wirecube_mesh(Color(1, 1, 1))
 		mi.mesh = _box_mesh
@@ -117,16 +119,16 @@ func _get_box() -> MeshInstance:
 	return mi
 
 
-func _recycle_box(mi: MeshInstance):
+func _recycle_box(mi: MeshInstance3D):
 	mi.hide()
 	_box_pool.append(mi)
 
 
-func _get_line_material() -> SpatialMaterial:
-	var mat : SpatialMaterial
+func _get_line_material() -> StandardMaterial3D:
+	var mat : StandardMaterial3D
 	if len(_line_material_pool) == 0:
-		mat = SpatialMaterial.new()
-		mat.flags_unshaded = true
+		mat = StandardMaterial3D.new()
+		mat.shading_mode = StandardMaterial3D.SHADING_MODE_UNSHADED
 		mat.vertex_color_use_as_albedo = true
 	else:
 		mat = _line_material_pool[-1]
@@ -134,7 +136,7 @@ func _get_line_material() -> SpatialMaterial:
 	return mat
 
 
-func _recycle_line_material(mat: SpatialMaterial):
+func _recycle_line_material(mat: StandardMaterial3D):
 	_line_material_pool.append(mat)
 
 
@@ -170,9 +172,9 @@ func _process(delta: float):
 	# Update canvas
 	if _canvas_item == null:
 		_canvas_item = Control.new()
-		_canvas_item.set_anchors_and_margins_preset(Control.PRESET_TOP_RIGHT)
-		_canvas_item.margin_top = 8
-		_canvas_item.connect("draw", self, "_on_CanvasItem_draw")
+		_canvas_item.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+		_canvas_item.offset_top = 8
+		_canvas_item.connect("draw", Callable(self, "_on_CanvasItem_draw"))
 		_canvas_layer.add_child(_canvas_item)
 	_canvas_item.update()
 
@@ -195,14 +197,14 @@ func _on_CanvasItem_draw():
 		var width := ss.x + xpad * 2
 		max_width = max(max_width, width)
 		ci.draw_rect(Rect2(pos, Vector2(width, line_height)), TEXT_BG_COLOR)
-		ci.draw_string(_font, pos + font_offset, text, TEXT_COLOR)
+		ci.draw_string(_font, pos + font_offset, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, TEXT_COLOR)
 		pos.y += line_height
 
-	_canvas_item.margin_left = -max_width - 8
+	_canvas_item.offset_left = -max_width - 8
 
 
 static func _create_wirecube_mesh(color := Color(1,1,1)) -> ArrayMesh:
-	var positions := PoolVector3Array([
+	var positions := PackedVector3Array([
 		Vector3(0, 0, 0),
 		Vector3(1, 0, 0),
 		Vector3(1, 0, 1),
@@ -212,11 +214,11 @@ static func _create_wirecube_mesh(color := Color(1,1,1)) -> ArrayMesh:
 		Vector3(1, 1, 1),
 		Vector3(0, 1, 1)
 	])
-	var colors := PoolColorArray([
+	var colors := PackedColorArray([
 		color, color, color, color,
 		color, color, color, color,
 	])
-	var indices := PoolIntArray([
+	var indices := PackedInt32Array([
 		0, 1,
 		1, 2,
 		2, 3,

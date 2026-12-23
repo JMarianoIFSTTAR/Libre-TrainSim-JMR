@@ -1,13 +1,13 @@
-tool
+@tool
 extends VBoxContainer
 
 var base: Control
 var dir_select_dialog: FileDialog
 
-var IMPORTED_RESOURCE_TYPES := ["StreamTexture", "Mesh"]
+var IMPORTED_RESOURCE_TYPES := ["Texture2D", "Mesh"]
 
 func _on_new_mod_pressed() -> void:
-	var popup = preload("new_mod_popup.tscn").instance()
+	var popup = preload("new_mod_popup.tscn").instantiate()
 	popup.base_control = base
 	base.add_child(popup)
 	popup.popup_centered()
@@ -25,10 +25,10 @@ func _on_export_mod_pressed() -> void:
 	dir_select_dialog = FileDialog.new()
 	dir_select_dialog.resizable = true
 	dir_select_dialog.window_title = "Select Mod to Export"
-	dir_select_dialog.mode = FileDialog.MODE_OPEN_DIR
+	dir_select_dialog.file_mode = FileDialog.FILE_MODE_OPEN_DIR
 	dir_select_dialog.access = FileDialog.ACCESS_RESOURCES
 	dir_select_dialog.current_dir = "res://Mods"
-	Validate.ok(dir_select_dialog.connect("dir_selected", self, "_on_export_dir_selected"))
+	Validate.ok(dir_select_dialog.connect("dir_selected", Callable(self, "_on_export_dir_selected")))
 	base.add_child(dir_select_dialog)
 	dir_select_dialog.popup_centered_ratio()
 
@@ -37,22 +37,19 @@ func _on_export_dir_selected(dir: String) -> void:
 	dir_select_dialog.queue_free()
 
 	var mod_name = dir.get_file()
-	var mod_path = "user://addons/".plus_file(mod_name)
+	var mod_path = "user://addons/".path_join(mod_name)
 
-	var directory = Directory.new()
-	directory.open("user://")
-	directory.make_dir_recursive(mod_path)
-	directory.change_dir(mod_path)
+	DirAccess.make_dir_recursive_absolute(mod_path)
 
 	var packer = PCKPacker.new()
-	var err = packer.pck_start(mod_path.plus_file(mod_name) + ".pck")
+	var err = packer.pck_start(mod_path.path_join(mod_name) + ".pck")
 	if err != OK:
-		Log.err("Error creating %s! (Reason: %s)" % [mod_path.plus_file(mod_name) + ".pck", err], self)
+		Log.err("Error creating %s! (Reason: %s)" % [mod_path.path_join(mod_name) + ".pck", err], self)
 		return
 
 	var import_files_to_pack = []
 
-	var files = get_files_in_directory("res://Mods/".plus_file(mod_name))
+	var files = get_files_in_directory("res://Mods/".path_join(mod_name))
 	for file in files:
 		if file.ends_with(".import"):
 			import_files_to_pack.append_array(_get_imported_paths(file))
@@ -70,7 +67,7 @@ func _on_export_dir_selected(dir: String) -> void:
 	if err != OK:
 		Log.err("Could not flush pck! (Reason: %s)" % err, self)
 
-	err = directory.copy(dir.plus_file("content.tres"), mod_path.plus_file("content.tres"))
+	err = DirAccess.copy_absolute(dir.path_join("content.tres"), mod_path.path_join("content.tres"))
 	if err != OK:
 		Log.err("Unable to copy content.tres to mod folder! (Reason: %s)" % err, self)
 
@@ -94,14 +91,11 @@ func _get_imported_paths(file):
 
 func get_files_in_directory(path: String) -> Array:
 	var files = []
-	var dir = Directory.new()
-	dir.open(path)
-	dir.list_dir_begin(true, true)
-	var file_name = dir.get_next()
-	while file_name != "":
-		if dir.current_is_dir():
-			files.append_array(get_files_in_directory(path.plus_file(file_name)))
-		else:
-			files.append(path.plus_file(file_name))
-		file_name = dir.get_next()
+	var dir = DirAccess.open(path)
+	if dir == null:
+		return files
+	for file_name in dir.get_files():
+		files.append(path.path_join(file_name))
+	for sub_dir in dir.get_directories():
+		files.append_array(get_files_in_directory(path.path_join(sub_dir)))
 	return files
