@@ -21,9 +21,8 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="Popup" type="PopupDialog" parent="."]
-margin_right = 376.0
-margin_bottom = 143.0
+[node name="Popup" type="PopupPanel" parent="."]
+size = Vector2i(376, 143)
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Popup"]
 margin_left = 77.0
