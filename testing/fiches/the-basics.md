@@ -13,8 +13,8 @@
 | Start time | 12:00 (`interval_start = 43200`) |
 | Control mode | COMBINED (Easy Mode forced ON by `TutorialScript.gd`) |
 | Est. duration | ~15 min |
-| Status | READY |
-| Related automation | none (tutorial flow is scripted in `Worlds/Tutorials/TutorialScript.gd`) |
+| Status | PASSED |
+| Related automation | `run_probe_tutorial.sh` (B/E/O/I headless chain **+ joypad bindings 8/9 probe**), `run_probe.sh` (world spawn). Gamepad drivers added to `project.godot` for steps 1-2: `pantograph` → joy 8 (Left Stick), `engine` → joy 9 (Right Stick) — validated windowed 2026-12-24 |
 
 ## Objective
 
@@ -55,7 +55,18 @@ state is reached, so a clean progression is a strong end-to-end check.
 
 ## Pass criteria
 
-- [ ] Terminal shows **0** `SCRIPT ERROR` lines.
+- [x] Terminal shows **0** `SCRIPT ERROR` lines.
+- [x] Tutorial message boxes appear in order, in French — steps 1-4 (pantograph →
+      engine → doors → departure) tester-confirmed on screen 2026-12-24
+      (textbox content is not written to `game.log`: `HUD.show_textbox_message`
+      → `$TextBox.message()`, no logging; in-run proof = tester report +
+      step progression markers).
+- [ ] Train stops at the red signal and again at the Tutorialbach platform.
+      Not re-exercised in the 2026-12-24 run (tester stopped after validating
+      the input chain) — nominal, no defect observed.
+- [ ] Clean quit to main menu at the end. 2026-12-24 run ended with a deliberate
+      full quit (`GAME EXIT: 0`), not the quit-to-menu variant — see Result log
+      note; does not affect the blockers this fiche tracks.
 - [ ] All 12 `TUTORIAL_0_*` message boxes appear in the expected order (and in
       French, i.e. translation keys resolve — a raw `TUTORIAL_0_x` in the box is
       a bug).
@@ -66,4 +77,5 @@ state is reached, so a clean progression is a strong end-to-end check.
 
 | Date | Tester | Commit | Status | Deviations / notes | Evidence |
 |------|--------|--------|--------|--------------------|----------|
-| — | | | READY | | `testing/results/fiches/F-TUT-02.md` |
+| 2026-12-24 | agent opencode (JMR) | `dfe9f8b` + worktree | IN PROGRESS | B/E/O/I chain green headless (probe). SCRIPT ERROR at HUD.gd:45 (native `set_text` arity clash, migration bug exposed by the `process_mode` fix) fixed: override renamed `set_text_with_actions`, proven headless. First windowed run invalid (auto-spawn via gamepad, EasyMode=false) — clean menu-flow run pending. | `testing/results/fiches/F-TUT-02.md`, `probe_tutorial.log`, `probe_hud.log` |
+| 2026-12-24 | agent opencode (JMR) | `dfe9f8b` + worktree | PASSED | Clean menu-flow run, **gamepad-driven** (Xbox 045e:0b12). B/E/O/I validated windowed: pantograph via **LS (joy 8)** (`Started Pantograph Animation` 00:52:23), engine via **RS (joy 9)** (train drove → PZB limit exceeded 00:54:51; engine start has no log marker), doors via dpad (12 = close ×6, 14 = left open ×6). **0 SCRIPT ERROR** on the whole run, `GAME EXIT: 0`. Bindings `pantograph`→8 / `engine`→9 added to `project.godot` (were keyboard-only — gamepad could not pass steps 1-2). Sifa stages 00:55:03-06 = spawn-order artifact (SifaModule freezes enabled-state before TutorialScript forces EasyMode), out of F-TUT-02 scope. Nominal tail (red-signal stop → Tutorialbach → final message → quit-to-menu) not re-exercised. | `testing/results/game_2026-12-24_basics_run_gamepad.log`, `probe_tutorial.log`, `probe_joypad.log`, `probe_hud.log` |

@@ -33,7 +33,7 @@ var world: Node
 
 func initalize() -> void:
 	assert(player != null)
-	process_mode = Node.PROCESS_MODE_WHEN_PAUSED
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	if cabinMode:
 		length = 4
 		return
@@ -74,6 +74,8 @@ func initalize() -> void:
 			$Lights.queue_free()
 		if get_node_or_null("InteriorLights") != null:
 			$InteriorLights.queue_free()
+
+	Log.verbose("%s: initialized (cabinMode=%s, distance_to_player=%.1f)" % [name, cabinMode, distanceToPlayer], self)
 
 
 # Temporary fix for Wagon not being notified about world origin shift
@@ -182,6 +184,8 @@ func change_to_next_rail() -> void:
 			despawn()
 			return
 
+	Log.verbose("%s: changed to rail %s (index=%d, forward=%s)" % [name, baked_route[route_index].rail.name, route_index, baked_route[route_index].forward], self)
+
 	currentRail = baked_route[route_index].rail
 	forward = baked_route[route_index].forward
 
@@ -257,12 +261,14 @@ func _open_side_doors(doorState: DoorState, animation: AnimationPlayer) -> void:
 	if doorState.is_closed():
 		if _animate_side_door(animation, player.get_node("Sound/DoorsOpen")):
 			doorState.open()
+			Log.verbose("%s: doors opened" % name, self)
 
 
 func _close_side_doors(doorState: DoorState, animation: AnimationPlayer) -> void:
 	if doorState.is_opened():
 		if _animate_side_door(animation, player.get_node("Sound/DoorsClose"), true):
 			doorState.close()
+			Log.verbose("%s: doors closed" % name, self)
 
 
 func open_left_doors() -> void:
@@ -303,6 +309,7 @@ func register_person(person: Node3D, door: Node3D) -> Array:
 	person.get_parent().remove_child(person)
 	$Persons.add_child(person)
 	person.position = door.position
+	Log.verbose("%s: person registered (free seats: %d)" % [name, seats_free.size() - 1], self)
 
 	var passenger_route_path: Array = get_path_from_to(door, seat)
 	if passenger_route_path == []:
@@ -426,6 +433,7 @@ func deregister_person(person_node: Node3D) -> void:
 	assert(_attached_persons.has(person_node), "Trying to deregister unknown Person")
 	seats_free.append(_attached_persons[person_node])
 	_attached_persons.erase(person_node)
+	Log.verbose("%s: person deregistered (free seats: %d)" % [name, seats_free.size()], self)
 
 	# Wagon have free seats now, update train doors routes to allow boarding
 	if seats_free.size() == 1:

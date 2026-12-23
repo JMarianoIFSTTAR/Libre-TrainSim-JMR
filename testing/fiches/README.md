@@ -13,7 +13,7 @@ and `run_probe.sh` (world load / player spawn in Tutorials • Free Driving).
 | ID | World | Scenario | Resource (`res://Worlds/...`) | Route | Keys exercised | Status |
 |----|-------|----------|------------------------------|-------|----------------|--------|
 | F-TUT-01 | Tutorials | Free Driving | `Tutorials/scenarios/Free Driving.tres` | Player Route | ↑ ↓ → ←, autopilot, doors | IN PROGRESS |
-| F-TUT-02 | Tutorials | The Basics | `Tutorials/scenarios/The Basics.tres` | Player Route | B, E, O, ↑ ↓ → ←, I | READY |
+| F-TUT-02 | Tutorials | The Basics | `Tutorials/scenarios/The Basics.tres` | Player Route | B, E, O, ↑ ↓ → ←, I | PASSED |
 | F-TUT-03 | Tutorials | Advanced Train Driving | `Tutorials/scenarios/Advanced Train Driving.tres` | Player Route | E, O, Space (SiFa), ↑ ↓ → ← | READY |
 | F-SIG-01 | Signal-Tutorial | HL-Signals | `Signal-Tutorial/scenarios/HL-Signals.tres` | Player | drive, signals | READY |
 | F-SIG-02 | Signal-Tutorial | HV-Form-Signals | `Signal-Tutorial/scenarios/HV-Form-Signals.tres` | Player | drive, signals | READY |

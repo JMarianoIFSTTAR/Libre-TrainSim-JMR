@@ -50,6 +50,12 @@ var route_distance_at_station_begin: float = 0 # distance of the station begin o
 const GOODWILL_DISTANCE: float = 10.0 # distance the player can overdrive a station, or it's train end isn't in the station.
 var leave_current_station_announced: bool = false # to prevent depature re-announcement till train is refactored with a state
 
+## Diagnostics: one-shot latches so stuck states are logged once instead of
+## flooding the console from every physics frame (see check_station()).
+var _startup_state_logged: bool = false
+var _station_node_missing_reported: bool = false
+var _departure_block_reported: bool = false
+
 ## Doors:
 # We assume that all doors behave the same way
 # So there is no need to track individual wagons door states
@@ -194,9 +200,9 @@ signal _textbox_closed
 
 
 func ready() -> void:
-	process_mode = Node.PROCESS_MODE_WHEN_PAUSED
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	# Initiliaze Camera3D:
-	$Camera.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
+	$Camera.process_mode = Node.PROCESS_MODE_ALWAYS
 	if not ai:
 		Validate.ok($HUD.connect("textbox_closed", Callable(self, "_on_textbox_closed")))
 		cameraZeroTransform = cameraNode.transform
@@ -233,7 +239,9 @@ func ready() -> void:
 	distance_on_rail = spawn_point.distance_on_rail
 	forward = spawn_point.forward
 	currentRail = world.get_rail(spawn_point.rail_name)
-	assert(currentRail != null)
+	if currentRail == null:
+		Log.err("Player %s: spawn rail '%s' not found in world, aborting train setup." % [name, spawn_point.rail_name], self)
+		return
 
 	if forward:
 		distance_on_route = spawn_point.distance_on_rail
@@ -282,6 +290,20 @@ func ready() -> void:
 		frontLight = true
 
 	Log.info("Train " + name + " spawned sucessfully at " + currentRail.name)
+
+	if not _startup_state_logged:
+		_startup_state_logged = true
+		var entry_summary: String = "none"
+		if current_station_table_entry != null:
+			entry_summary = "%s (idx %d, stop_type=%d, arrival=%d, departure=%d)" % [
+				current_station_table_entry.station_node_name,
+				current_station_table_index,
+				current_station_table_entry.stop_type,
+				current_station_table_entry.arrival_time,
+				current_station_table_entry.departure_time]
+		Log.info("Player %s startup: route steps=%d, station_table=%d, current=%s, baked_signals=%d, world.time=%d" % [
+			name, route_information.size(), station_table.size(), entry_summary,
+			baked_route_signal_names.size(), world.time], self)
 
 
 var initialSwitchCheck: bool = false
@@ -865,9 +887,26 @@ var _door_open_message_timer: float = 0
 var _door_open_message_sent: bool = false
 func check_station(delta: float) -> void:
 	if current_station_node == null:
+		# Report once (not per frame) when the train spawns at a BEGINNING
+		# station whose node never got resolved.
+		if not _station_node_missing_reported and current_station_table_entry != null \
+				and current_station_table_entry.stop_type == StopType.BEGINNING and world != null:
+			_station_node_missing_reported = true
+			Log.err("Player %s: BEGINNING station node '%s' is null/unresolved; train cannot enter station state." % [
+				name, current_station_table_entry.station_node_name], self)
 		return
 
 	var distance_in_station: float = distance_on_route - route_distance_at_station_begin
+
+	# One-shot diagnostic: the train stands at its BEGINNING station but never
+	# entered the station state although the departure time is long past.
+	if not _departure_block_reported and current_station_table_entry != null \
+			and current_station_table_entry.stop_type == StopType.BEGINNING \
+			and not is_in_station and speed == 0 and world != null \
+			and world.time >= current_station_table_entry.departure_time + 120:
+		_departure_block_reported = true
+		Log.err("Player %s: at BEGINNING station '%s', departure time (%d) passed (now %d) but train never entered station state." % [
+			name, current_station_node.name, current_station_table_entry.departure_time, world.time], self)
 
 	# handle code independent of speed
 	# whole train drove further than distance is long (except first station)
@@ -1811,3 +1850,5 @@ func _bake_signals() -> void:
 			baked_route_signal_names.append(signal_dict["name"])
 			baked_route_signal_positions[signal_dict["name"]] = position_on_route
 		current_step_length += entry.rail.length
+
+	Log.info("Player %s: baked %d signals for route (%d rail steps)." % [name, baked_route_signal_names.size(), route_information.size()], self)
