@@ -320,7 +320,7 @@ offset_right = 104.5
 offset_bottom = 16.0
 theme_override_fonts/font = ExtResource( 2 )
 theme_override_font_sizes/font_size = 20
-pressed = true
+button_pressed = true
 text = "MENU_EASY_MODE"
 __meta__ = {
 "_edit_use_anchors_": false
