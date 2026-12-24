@@ -275,6 +275,14 @@ func _on_passed_signal(signal_instance: Node3D) -> void:
 				emergency_brake("2000Hz without command")
 
 
+func _on_AckTimer_timeout() -> void:
+	# 1000 Hz acknowledgement window (4 s) expired while the driver did not
+	# hold the acknowledge key. Routed through this named handler instead of
+	# a direct scene connection so the emergency-brake reason is logged.
+	Log.verbose("%s: PZB 1000Hz acknowledgement timed out." % name, self)
+	emergency_brake("ack timeout")
+
+
 func emergency_brake(reason := "") -> void:
 	var reason_str: String = (" (reason: %s)" % reason) if reason != "" else ""
 	var speed_kmh: float = Math.speed_to_kmh(player.speed) if player != null else -1.0

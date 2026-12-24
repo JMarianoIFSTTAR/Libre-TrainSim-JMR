@@ -200,7 +200,7 @@ offset_top = 198.0
 offset_right = 129.0
 offset_bottom = 212.0
 
-[connection signal="timeout" from="AckTimer" to="." method="emergency_brake"]
+[connection signal="timeout" from="AckTimer" to="." method="_on_AckTimer_timeout"]
 [connection signal="timeout" from="RestrictiveTimer" to="." method="restrictive_mode"]
 [connection signal="reached" from="250mMonitor" to="." method="_on_250m_reached"]
 [connection signal="reached" from="700mMonitor" to="." method="_on_700m_reached"]

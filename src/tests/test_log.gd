@@ -106,3 +106,31 @@ func test_pzb_module_emergency_brake_pushes_warning() -> void:
 	).is_push_warning("(PZB) PZB: PZB emergency brake (reason: overspeed) speed=-1.0 km/h.")
 	assert_int(module.pzb_mode & PZBModuleScript.PZBMode.EMERGENCY).is_not_zero()
 	module.free()
+
+
+func test_pzb_ack_timeout_brakes_with_reason() -> void:
+	# Regression: AckTimer.timeout used to be connected straight to
+	# emergency_brake in PZBModule.tscn, so the timeout fired without a reason.
+	# It must now go through _on_AckTimer_timeout(), which logs the reason.
+	var module := PZBModuleScript.new()
+	module.name = "PZB"
+	await assert_error(func() -> void:
+		module._on_AckTimer_timeout()
+	).is_push_warning("(PZB) PZB: PZB emergency brake (reason: ack timeout) speed=-1.0 km/h.")
+	assert_int(module.pzb_mode & PZBModuleScript.PZBMode.EMERGENCY).is_not_zero()
+	module.free()
+
+
+func test_pzb_acktimeout_scene_connection_targets_named_handler() -> void:
+	# The packed scene must wire AckTimer.timeout to the named handler (and not
+	# call emergency_brake directly), so every emergency brake logs a reason.
+	var scene := load("res://Data/Modules/PZBModule.tscn") as PackedScene
+	var module := scene.instantiate()
+	_created.append(module)
+	add_child(module)
+	var conns = module.get_node("AckTimer").timeout.get_connections()
+	var routed_to_handler := false
+	for c in conns:
+		if c["callable"].get_object() == module:
+			routed_to_handler = c["callable"].get_method() == "_on_AckTimer_timeout"
+	assert_bool(routed_to_handler).is_true()
