@@ -7,7 +7,7 @@ Execution portal for the Libre-TrainSim-JMR validation suite
 
 | Path                        | Role                                                              |
 |-----------------------------|-------------------------------------------------------------------|
-| `run_tests.sh`              | Run the gdUnit4 test suite (29 tests) headless                    |
+| `run_tests.sh`              | Run the gdUnit4 test suite (77 tests) headless                    |
 | `run_probe.sh`              | Run the headless world-loading probe (deep probe, 900 physics frames) |
 | `run_game.sh`               | Launch the game interactively (Vulkan, MESA driver setup) for the fiche runs |
 | `probes/deep_world_probe.gd`| The probe script, versioned here so the portal is reproducible    |

@@ -1,26 +1,26 @@
 # TODO
 
-Actions correctives restantes sur le fork JMR (migration Godot 4.7 et validation).
-Numérotage stable : les identifiants `T#` validés à l'audit précédent sont conservés (T10, T12–T15, T17, T21) ; les nouveaux items commencent à T22.
+Corrective actions remaining on the JMR fork (Godot 4.7 migration and validation).
+Stable numbering: identifiers already referenced elsewhere are kept (T10, T12–T15, T17, T21); new items start at T22.
 
-## P1 — Correctifs bloquants
+## P1 — Blocking fixes
 
-- T12. Renseigner la clé `version/commit` dans `src/project.godot` (`version/label` étant déjà renseignée).
-- T13. Déplacer la logique de simulation dépendante du frame rate vers `_physics_process` dans les modules de conduite (`Player`, `Wagon`, `Rail`).
-- T22. Ajouter à `.github/workflows/validate.yml` un job CI exécutant la suite gdUnit4 via `testing/run_tests.sh` (exit code bloquant).
-- T23. Réécrire les commentaires obsolètes de `.github/workflows/validate.yml` qui décrivent encore les `.import` comme « Godot 3.x » / « 15/183 » : les 740 sidecars sont désormais migrés en Godot 4 et `--import` passe sans échec.
-- T24. Résoudre le conflit de bindings sur Espace entre `SiFa` et la carte `map_center_player`.
-- T25. Réconcilier ou supprimer les 3 sidecars `.import` orphelins dont le fichier source est absent (`LibreTrainSimBanner.png.import`, `LibreTrainSimLogo.png.import`, `Resources/Textures/wood floor 2.png.import`).
-- T26. Ajouter les graphismes de fallback manquants (`screenshot.png`) pour les mondes `German-Safety-Tutorials` et `Signal-Tutorial`, ou documenter explicitement leur absence comme données en amont.
+- T12. Fill in the `version/commit` key in `src/project.godot` (`version/label` is already set).
+- T13. Move frame-rate-dependent simulation logic into `_physics_process` in the driving modules (`Player`, `Wagon`, `Rail`).
+- T22. Add a CI job to `.github/workflows/validate.yml` running the gdUnit4 suite through `testing/run_tests.sh` (blocking exit code).
+- T23. Rewrite the obsolete comments in `.github/workflows/validate.yml` that still describe the `.import` sidecars as "Godot 3.x" / "15/183": the 733 sidecars are migrated to Godot 4 and `--import` passes without failure.
+- T24. Resolve the Space binding conflict between `SiFa` and the `map_center_player` action.
+- T25. Reconcile or remove the 4 orphan `.import` sidecars whose source file is absent (`LibreTrainSimBanner.png.import`, `LibreTrainSimLogo.png.import`, `Resources/Sounds/AccelerationTransition.wav.import`, `Resources/Textures/wood floor 2.png.import`).
+- T26. Add the missing fallback graphics (`screenshot.png`) for the `German-Safety-Tutorials` and `Signal-Tutorial` worlds, or explicitly document their absence as upstream data.
 
-## P2 — Qualité et couverture
+## P2 — Quality and coverage
 
-- T10. Étendre la couverture gdUnit4 aux modules métier non encore testés (`Player`, `Rail`, `PZB`, `SiFa`).
-- T14. Supprimer le code mort et les exemples Godot 3 restants (exemples d'addons, `Test.wav`/`Test.ogg`, utilitaires inutilisés).
-- T15. Uniformiser le style GDScript (indentation 4 espaces, typage des signatures, `@onready`) sur les fichiers migrés.
-- T21. Rétablir l'auto-échelle mobile des fonts en concevant un équivalent à `AutoDynamicFont` (tailles selon la résolution via `Theme.default_font_size`/`theme_override_font_sizes`), cohérent avec `MobileHUD.tscn` et les variables `screen_*`.
-- T27. Mettre à jour `Documentation/` (chemins et terminologie Godot 3 → Godot 4) et la documentation de la procédure de build/run (Nix + Mesa).
+- T10. Extend gdUnit4 coverage to the business modules not yet tested (`Player`, `Rail`, `PZB`, `SiFa`).
+- T14. Remove dead code and remaining Godot 3 examples (addon examples, `Test.wav`/`Test.ogg`, unused utilities).
+- T15. Normalize GDScript style (4-space indentation, typed signatures, `@onready`) on the migrated files.
+- T21. Restore mobile font autoscaling by designing an `AutoDynamicFont` equivalent (resolution-based sizes via `Theme.default_font_size`/`theme_override_font_sizes`), consistent with `MobileHUD.tscn` and the `screen_*` variables.
+- T27. Finish updating `Documentation/` (remaining Godot 3 → Godot 4 paths and terminology) and consolidate the build/run procedure (Nix + Mesa) into a single versioned script.
 
-## P3 — Optionnel
+## P3 — Optional
 
-- T17. (Option) Publier la skill `godot-3x-to-4x` en PR upstream vers `github.com/vl4dt/godot-skills` : vérifier d'abord la conformité aux conventions du repo (`lint-skills.sh`, `validate-skills.sh`, `verify.sh`).
+- T17. (Optional) Publish the `godot-3x-to-4x` skill as an upstream PR to `github.com/vl4dt/godot-skills`: first check compliance with the repository conventions (`lint-skills.sh`, `validate-skills.sh`, `verify.sh`).

@@ -38,37 +38,38 @@ Fork and clone the repository. Install the latest version of [Godot](https://god
 
 ---
 
-## Développement (fork JMR)
+## Development (JMR fork)
 
-### Objet
+### Purpose
 
-Fork de démonstration/expérimentation de Libre Train Sim (simulateur de conduite ferroviaire sous Godot, licence GPLv3). L'objectif du fork est de **porter le jeu de Godot 3.6 vers Godot 4.7** et de mettre en place une chaîne de validation reproductible (tests unitaires gdUnit4, probe headless de chargement du monde, CI).
+Demonstration/experimentation fork of Libre Train Sim (a railway driving simulator built with Godot, GPLv3 licensed). The fork's goal is to **port the game from Godot 3.6 to Godot 4.7** and build a reproducible validation chain (gdUnit4 unit tests, headless world-loading probes, CI).
 
-### Structure
+### Layout
 
-- `src/` — projet Godot (config `project.godot` en `config_version=5`, scènes `.tscn`, scripts `.gd`, ressources).
-  - `src/Data/Scripts/` — logique de jeu (`Player.gd`, `Rail.gd`, `Wagon.gd`, singletons `Math`/`Root`/`ContentLoader`…), migrée Godot 4.
-  - `src/Editor/` — éditeur de voie intégré (8 000+ lignes GDScript).
-  - `src/Trains/JFR1/` — unique train suivi (l'exclusion Git des autres trains/worlds est volontaire, voir `.gitignore`).
-  - `src/addons/` — plugins Godot tiers (jTools, controller_icons, gdUnit4, debug_draw…), y compris la suite de tests gdUnit4.
-  - `src/tests/` — fichiers de test gdUnit4 (3 fichiers, 29 cas) ; **doivent rester dans `res://` pour être exécutés par gdUnit4**.
-- `testing/` — portail d'exécution : `run_tests.sh` (gdUnit4), `run_probe.sh` (probe monde complet), `probes/` (probe versionné), `results/` (rapports générés, ignorés par Git).
-- `.github/workflows/` — `validate.yml` (import headless + scan de tous les `.gd` + boot smoke de la scène principale sur Godot 4.7.2) et `export.yml` (exports Windows/Linux sur Godot 4.7.2).
-- `Documentation/` — documentation de modding (Markdown + PDF), à rafraîchir (terminologie/chemins Godot 3).
+- `src/` — Godot project (`project.godot` at `config_version=5`, `.tscn` scenes, `.gd` scripts, resources).
+  - `src/Data/Scripts/` — game logic (`Player.gd`, `Rail.gd`, `Wagon.gd`, `Math`/`Root`/`ContentLoader` singletons…), migrated to Godot 4.
+  - `src/Editor/` — in-game track editor (~5 400 lines of GDScript over 33 files).
+  - `src/Trains/JFR1/` — the only tracked train (git-excluding the other trains/worlds is intentional, see `.gitignore`).
+  - `src/addons/` — third-party Godot plugins (jTools, controller_icons, gdUnit4, debug_draw…), including the gdUnit4 test suite.
+  - `src/tests/` — gdUnit4 test files (7 files, 77 cases); **must stay under `res://` so gdUnit4 can run them**.
+- `testing/` — execution portal: `run_tests.sh` (gdUnit4), `run_probe.sh` (deep world probe), `run_probe_tutorial.sh`, `run_probe_sifa_drive.sh`, `run_game.sh` (windowed launch), `probes/` (5 versioned probes), `results/` (generated reports, git-ignored).
+- `.github/workflows/` — `validate.yml` (headless import + parse-check of every `.gd` + boot smoke of the main scene on Godot 4.7.2) and `export.yml` (Windows/Linux exports on Godot 4.7.2).
+- `Documentation/` — modding documentation (Markdown + PDF), aligned with the 4.7 fork (AnimationSystem.md and LibreTrainSim_Trains.md audited on 2026-12-23), plus the SiFa reference folder (`Documentation/Sifa/`: consolidated spec, spec↔code traceability, sources).
 
-### État
+### Status
 
-- **Branche `master`, 29 commits locaux non poussés** (dont migration, fixes runtime, portail de tests).
-- **Migration Godot 4.7 achevée et validée** : 186 scripts / ~21 000 lignes, 163 scènes, 740 sidecars `.import` au format Godot 4 (`.ctex`, UID).
-  - Lancement réel fenêtré (menu → monde) : **0 SCRIPT ERROR** ; rendu matériel Vulkan (Intel UHD 630 / Mesa ANV) via l'environnement Nix.
-  - Probe headless (`testing/run_probe.sh`) : monde Tutorials + scénario Free Driving chargés, train spawné, 900 frames de physique sans erreur.
-  - Suite gdUnit4 (`testing/run_tests.sh`) : **29 tests, 0 erreur, 0 échec**.
-- **Rendus restants (hors périmètre migration)** : avertissement unique de fallback d'image (2 mondes Tutorial sans `screenshot.png`), 3 sidecars `.import` orphelins (fichier source absent), conflit de bindings `SiFa`/`map_center_player` sur Espace.
-- **Hygiène Git** : `src/.godot/` et `*.uid` ignorés ; 86 fichiers untracked régénérables (PNG extraits des `.gltf`, `.import` de polices) laissés hors dépôt à dessein.
+- **Branch `master` in sync with `origin/master`** (1040 commits, nothing local left to push).
+- **Godot 4.7 migration complete and validated**: `config/features = "4.7"`, 161 first-party scripts outside `src/addons` (~19 200 lines), 163 scenes, 733 `.import` sidecars in the Godot 4 format (`.ctex`, UID).
+  - Real windowed launch (menu → world): **0 SCRIPT ERROR**; hardware Vulkan rendering (Intel UHD 630 / Mesa ANV) through the Nix environment.
+  - Headless probes: deep world probe (Tutorials + Free Driving scenario, train spawned, 900 physics frames OK), plus tutorial-basics, joypad-binding, HUD-message and SiFa-drive probes.
+  - gdUnit4 suite (`testing/run_tests.sh`): **77 tests, 0 errors, 0 failures** (Math, Signal, enums, Log, ModContent, ScenarioMeta, Safety).
+  - Interactive fiche runs (`testing/fiches/`): 9 scenarios covered; The Basics **PASSED**, SiFa **PASSED**, PZB **FAILED (retest)**, Free Driving IN PROGRESS, the rest READY.
+- **Known residuals (outside migration scope)**: single image-fallback warning (no `screenshot.png` for the `Signal-Tutorial` and `German-Safety-Tutorials` worlds), 4 orphan `.import` sidecars (missing source file: `LibreTrainSimBanner.png`, `LibreTrainSimLogo.png`, `Resources/Sounds/AccelerationTransition.wav`, `Resources/Textures/wood floor 2.png`), `SiFa`/`map_center_player` binding conflict on Space.
+- **Git hygiene**: `src/.godot/` and `*.uid` ignored; only `.opencode/` and `src/reports/` remain untracked (generated locally, kept out of the repository on purpose).
 
-### Lancement (Nix)
+### Launching (Nix)
 
-Le binaire Godot Nix ne voit pas les drivers GPU du système (non-NixOS) ; il faut fournir Mesa du store Nix :
+The Nix Godot binary cannot see the system GPU drivers (non-NixOS); Mesa must be provided from the Nix store:
 
 ```bash
 cd src && nix shell nixpkgs#godot_4 nixpkgs#mesa nixpkgs#vulkan-loader -c bash -c '
@@ -78,4 +79,4 @@ cd src && nix shell nixpkgs#godot_4 nixpkgs#mesa nixpkgs#vulkan-loader -c bash -
   godot --path .'
 ```
 
-Première importation : `nix shell nixpkgs#godot_4 -c godot --headless --path src --import`.
+First import: `nix shell nixpkgs#godot_4 -c godot --headless --path src --import`. For a windowed launch with the Vulkan driver setup handled for you, use `./testing/run_game.sh`.
