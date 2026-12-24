@@ -39,6 +39,7 @@ var mouse_moved: bool = true
 
 
 func _ready() -> void:
+	Log.verbose("Camera ready: fixed=%s accel=%s handleWorldOriginShifts=%s" % [fixed, accel, handleWorldOriginShifts], self)
 	self.set_process_input(true)
 	self.set_process(true)
 	Validate.ok(Root.connect("world_origin_shifted", Callable(self, "_on_world_origin_shifted")))

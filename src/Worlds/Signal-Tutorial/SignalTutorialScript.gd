@@ -234,6 +234,7 @@ func send_message(delta: float) -> void:
 
 
 func next_step() -> void:
+	Log.verbose("Signal tutorial step %d -> %d" % [step, step + 1], self)
 	step += 1
 	message_sent = false
 	send_message_timer = 0

@@ -53,6 +53,7 @@ func _process(delta: float) -> void:
 
 
 func _ready() -> void:
+	Log.verbose("WagonSound initialized for %s" % wagon.name, self)
 	$DriveSound.stream = drive_sound
 	$CurveSound.stream = curve_sound
 	$SwitchSound.stream = switch_sound
@@ -78,11 +79,13 @@ func checkAndPlaySwitchSound():
 
 	if wagon.forward:
 		if wagon.currentRail.length - (wagon.distance_on_rail + wagon.length/2.0) < 1 and not wagon.currentRail == lastSwitchSoundRail:
+			Log.verbose("Switch sound played on %s" % wagon.currentRail.name, self)
 			$SwitchSound.play()
 			lastSwitchSoundRail = wagon.currentRail
 			secondSwitchSoundDistance = wagon.distance_on_route + wagon.length -1
 	else:
 		if wagon.distance_on_rail - wagon.length/2.0 < 1 and not wagon.currentRail == lastSwitchSoundRail:
+			Log.verbose("Switch sound played on %s" % wagon.currentRail.name, self)
 			$SwitchSound.play()
 			lastSwitchSoundRail = wagon.currentRail
 			secondSwitchSoundDistance = wagon.distance_on_route + wagon.length -1

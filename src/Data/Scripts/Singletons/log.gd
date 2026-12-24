@@ -2,29 +2,64 @@ class_name Log
 extends Object
 
 
-const ENABLE_VERBOSE_LOGGING: bool = true # constant for dead code elimination
+## Central logging facade.
+##
+## Severities:
+## - info()    : normal, timestamped, always printed.
+## - verbose() : detailed trace, printed only while the project setting
+##               "game/debug/log_verbose" is enabled (default: true, in debug
+##               and release builds alike).
+## - err()/warn(): pushed through push_error()/push_warning() only. This is the
+##               single output channel for errors/warnings: the engine prints
+##               them once (ERROR:/WARNING: + backtrace), the editor's
+##               debugger surfaces them, and gdUnit4's assert_error() can
+##               assert that a code path pushed them.
+##
+## Context: an explicit context (usually `self`, or a node name) is printed as
+## the log origin. When it is omitted, the caller script's file name is
+## recovered from the call stack, so no trace line is anonymous ("(null)").
+##
+## History note: err()/warn() used to print a timestamped line AND a custom
+## stack trace on top of push_error()/push_warning(), so a single error became
+## 8-10 console lines with the message twice. The timestamped format is kept
+## for info()/verbose(); the engine console stamps error/warning output.
 
 
 static func info(message, context = null) -> void:
-	print("[%s][INFO](%s) %s" % [get_time_string(), context, message])
+	print("[%s][INFO](%s) %s" % [get_time_string(), _resolve_context(context), message])
 
 
 static func verbose(message, context = null) -> void:
-	if !ENABLE_VERBOSE_LOGGING:
+	if not verbose_enabled():
 		return
-	print("[%s][VERBOSE](%s) %s" % [get_time_string(), context, message])
+	print("[%s][VERBOSE](%s) %s" % [get_time_string(), _resolve_context(context), message])
 
 
 static func err(message, context) -> void:
-	printerr("[%s][ERROR](%s) %s" % [get_time_string(), context, message])
-	print_stack_trace()
-	push_error("(%s) %s" % [context, message])
+	push_error("(%s) %s" % [_resolve_context(context), message])
 
 
 static func warn(message, context) -> void:
-	print("[%s][WARNING](%s) %s" % [get_time_string(), context, message])
-	print_stack_trace()
-	push_warning("(%s) %s" % [context, message])
+	push_warning("(%s) %s" % [_resolve_context(context), message])
+
+
+## Resolves the origin label of a log line. An explicit context is used as
+## given: nodes print as their name, other objects via str(). When omitted,
+## the caller script's file name is read from the call stack (frame 0 = this
+## resolver, frame 1 = the Log level function, frame 2 = the actual caller).
+## In release exports the stack may be unavailable: the label then degrades
+## to "unknown" instead of "null", so no line is ever anonymous.
+static func _resolve_context(context) -> String:
+	if context != null:
+		if context is Node:
+			return str(context.name)
+		return str(context)
+	var stack := get_stack()
+	if stack.size() > 2:
+		var source: String = str(stack[2].get("source", ""))
+		if source != "":
+			return source.get_file()
+	return "unknown"
 
 
 static func get_time_string() -> String:
@@ -33,10 +68,5 @@ static func get_time_string() -> String:
 			dt["hour"], dt["minute"], dt["second"]]
 
 
-static func print_stack_trace() -> void:
-	var skips: int = 2 # We don't want to clutter the stacktrace with log steps
-	for entry in get_stack():
-		if skips:
-			skips -= 1
-			continue
-		print("\tAt: %s:%s:%s()" % [entry["source"], entry["line"], entry["function"]])
+static func verbose_enabled() -> bool:
+	return bool(ProjectSettings.get_setting("game/debug/log_verbose", true))

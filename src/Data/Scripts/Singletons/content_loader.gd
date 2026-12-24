@@ -84,7 +84,7 @@ func build_dependency_tree() -> Array:
 		# make sure mods are unique
 		var unique_name = found_mods["unique_name"][i]
 		if dependency_tree_root.find_child(unique_name, true, false):
-			Log.err("Multiple mods with the same unique name '%s' found! Removing duplicate!" % unique_name, self)
+			Log.warn("Multiple mods with the same unique name '%s' found! Removing duplicate!" % unique_name, self)
 			found_mods["unique_name"].remove_at(i)
 			found_mods["content.tres"].remove_at(i)
 			found_mods["content.pck"].remove_at(i)

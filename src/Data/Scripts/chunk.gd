@@ -20,6 +20,7 @@ var default_grass_prefab = preload("res://Data/Modules/chunk_prefab_default_gras
 
 
 func _ready() -> void:
+	Log.verbose("Chunk %s ready (chunk_position=%s, generate_grass=%s)" % [name, chunk_position, generate_grass], self)
 	position = Vector3(0, 0, 0)
 	if not generate_grass:
 		if has_node("DefaultGrass") and is_instance_valid($DefaultGrass):

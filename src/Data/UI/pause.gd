@@ -47,6 +47,7 @@ func _unhandled_input(_event) -> void:
 
 
 func pause():
+	Log.verbose("Pause menu opened", self)
 	Root.set_game_pause("pause_menu", true)
 	show()
 	_saved_mouse_mode = Input.get_mouse_mode()
@@ -54,6 +55,7 @@ func pause():
 	emit_signal("paused")
 
 func unpause():
+	Log.verbose("Pause menu closed", self)
 	Root.set_game_pause("pause_menu", false)
 	hide()
 	Input.set_mouse_mode(_saved_mouse_mode)
@@ -72,10 +74,12 @@ func _on_panel_visibility_changed(panel: CanvasItem, focus_target: Control) -> v
 
 
 func _on_Quit_pressed() -> void:
+	Log.info("Quitting game from pause menu", self)
 	get_tree().quit()
 
 
 func _on_QuitMenu_pressed() -> void:
+	Log.info("Returning to main menu from pause menu", self)
 	jAudioManager.clear_all_sounds()
 	jEssentials.remove_all_pending_delayed_calls()
 	LoadingScreen.load_main_menu()

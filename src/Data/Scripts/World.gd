@@ -79,7 +79,9 @@ func _ready() -> void:
 			signalN.spawn_persons_at_beginning()
 
 	player = $Players/Player
-	assert(player)
+	if player == null:
+		Log.err("World: required node 'Players/Player' not found, world init aborted.", self)
+		return
 	apply_user_settings()
 
 	player.update_waiting_persons_on_next_station()
@@ -132,7 +134,9 @@ func get_signal_scenario_data() -> Dictionary:
 
 func set_scenario_to_world() -> void:
 	current_scenario = TrackScenario.load_scenario()
-	assert(current_scenario != null)
+	if current_scenario == null:
+		Log.err("World: could not load scenario '%s', world init aborted." % Root.current_scenario, self)
+		return
 
 	# Apply General Settins
 	time = Root.selected_time
@@ -288,12 +292,16 @@ func _choose_node(reachable: Dictionary, destination: Rail) -> Rail:
 		if cost < min_cost:
 			min_cost = cost
 			best_rail = rail
+	if best_rail == null:
+		Log.err("No reachable rail found towards destination", self)
 	assert(best_rail)
 	return best_rail
 
 
 func _build_path(rail: Rail, explored: Dictionary) -> Array:
 	var path := []
+	if not explored.has(rail):
+		Log.err("_build_path: rail %s not in explored set" % rail.name, self)
 	assert(rail in explored)
 	while rail:
 		path.append({"rail": rail, "forward": explored[rail][2]})

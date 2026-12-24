@@ -69,8 +69,10 @@ func _on_settings_changed() -> void:
 
 	if is_pzb_enabled:
 		pzb_reset()
+		Log.verbose("%s: PZB enabled." % name, self)
 	else:
 		pzb_mode = PZBMode.DISABLED
+		Log.verbose("%s: PZB disabled (EasyMode=%s, setting=%s, player_found=%s)." % [name, Root.EasyMode, jSettings.get_pzb(), player != null], self)
 	set_process(is_pzb_enabled)
 	set_process_unhandled_input(is_pzb_enabled)
 	emit_signal("pzb_changed", self)
@@ -81,6 +83,7 @@ func _on_settings_changed() -> void:
 func _force_enabled(is_enabled: bool) -> void:
 	set_process(is_enabled)
 	set_process_unhandled_input(is_enabled)
+	Log.verbose("%s: PZB force %s." % [name, "enabled" if is_enabled else "disabled"], self)
 
 	if not is_enabled:
 		pzb_mode = PZBMode.DISABLED
@@ -106,6 +109,7 @@ func set_speed_limit(new_val: float) -> void:
 func pzb_reset() -> void:
 	pzb_mode = PZBMode.IDLE
 	release_emergency_brakes()
+	Log.verbose("%s: PZB reset to IDLE." % name, self)
 	emit_signal("pzb_changed", self)
 
 
@@ -153,7 +157,7 @@ func _process(_delta: float) -> void:
 
 	if player.speed > pzb_speed_limit and not (pzb_mode & PZBMode.EMERGENCY):
 		send_message(tr("PZB_OVER_SPEED_LIMIT"))
-		emergency_brake()
+		emergency_brake("overspeed")
 
 	_check_restrictive_mode()
 
@@ -192,6 +196,7 @@ func mode_1000hz() -> void:
 
 	# 1000 Hz magnet ALWAYS resets to Monitoring 1000Hz!!
 	pzb_mode = PZBMode.MONITORING | PZBMode._1000Hz
+	Log.verbose("%s: PZB 1000Hz mode entered (monitoring)." % name, self)
 	emit_signal("pzb_changed", self)
 
 	$"700mMonitor".start()
@@ -209,16 +214,17 @@ func mode_1000hz() -> void:
 func mode_500hz() -> void:
 	if pzb_mode == PZBMode.IDLE:
 		send_message(tr("PZB_ILLEGAL_FREE"))
-		emergency_brake()
+		emergency_brake("500Hz without prior monitoring")
 	elif not (pzb_mode & PZBMode.EMERGENCY):
 		if player.speed > Math.kmh_to_speed(PZB_SPEED_500_START):
 			send_message(tr("PZB_FAST_500HZ"))
-			emergency_brake()
+			emergency_brake("too fast for 500Hz")
 
 		pzb_mode &= ~PZBMode.MASK_MAGNET  # disable any magnet info
 		pzb_mode |= PZBMode._500Hz  # enable 500Hz
 		$"153mMonitor".start()
 		$"250mMonitor".start()
+		Log.verbose("%s: PZB 500Hz mode entered." % name, self)
 
 		emit_signal("pzb_changed", self)
 
@@ -246,6 +252,7 @@ func restrictive_mode() -> void:
 		$"1250mMonitor".start()
 		$"1250mMonitor"._start_dist = player.distance_on_route - 700
 
+	Log.verbose("%s: PZB restrictive mode entered." % name, self)
 	emit_signal("pzb_changed", self)
 
 
@@ -254,6 +261,7 @@ func _on_passed_signal(signal_instance: Node3D) -> void:
 		return
 
 	if signal_instance.type == "PZBMagnet" and signal_instance.is_active:
+		Log.verbose("%s: passed active PZBMagnet (%s Hz)." % [name, signal_instance.hz], self)
 		match signal_instance.hz:
 			1000:
 				$AckTimer.start()
@@ -264,10 +272,13 @@ func _on_passed_signal(signal_instance: Node3D) -> void:
 					return
 				send_message(tr("PZB_PASSED_2000HZ"))
 				pzb_mode |= PZBMode._2000Hz
-				emergency_brake()
+				emergency_brake("2000Hz without command")
 
 
-func emergency_brake() -> void:
+func emergency_brake(reason := "") -> void:
+	var reason_str: String = (" (reason: %s)" % reason) if reason != "" else ""
+	var speed_kmh: float = Math.speed_to_kmh(player.speed) if player != null else -1.0
+	Log.warn("%s: PZB emergency brake%s speed=%.1f km/h." % [name, reason_str, speed_kmh], self)
 	pzb_mode &= ~PZBMode.MASK_MODE
 	pzb_mode |= PZBMode.EMERGENCY
 	enable_emergency_brakes()
@@ -279,6 +290,7 @@ func _on_700m_reached() -> void:
 		return
 	pzb_mode &= ~PZBMode.MASK_MAGNET  # disable 1000Hz
 	pzb_mode |= PZBMode._HIDDEN   # enable hidden
+	Log.verbose("%s: PZB 700m reached, 1000Hz -> hidden." % name, self)
 	emit_signal("pzb_changed", self)
 
 
@@ -300,6 +312,7 @@ func _on_250m_reached() -> void:
 		pzb_mode = PZBMode.RESTRICTIVE | PZBMode._HIDDEN
 	else:
 		pzb_mode = PZBMode.IDLE
+	Log.verbose("%s: PZB 250m reached, 500Hz monitor ended." % name, self)
 
 	emit_signal("pzb_changed", self)
 

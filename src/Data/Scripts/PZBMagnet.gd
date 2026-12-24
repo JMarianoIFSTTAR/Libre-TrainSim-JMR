@@ -31,7 +31,7 @@ func _ready() -> void:
 		attached_signal_node = get_node_or_null(attached_signal)
 		#print(name, ": Attached to: ", attached_signal_node.name)
 		if attached_signal_node == null:
-			print(name, ": CAN'T FIND ATTACHED SIGNAL NODE! (", attached_signal,")")
+			Log.err("%s: Cannot find attached signal node (%s)! PZB magnet stays inactive." % [name, attached_signal], self)
 			#queue_free()
 			return
 

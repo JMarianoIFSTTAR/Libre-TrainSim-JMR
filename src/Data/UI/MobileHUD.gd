@@ -7,6 +7,7 @@ var player: LTSPlayer
 
 
 func _ready() -> void:
+	Log.verbose("MobileHUD initialized", self)
 	player = world.get_node("Players/Player")
 
 

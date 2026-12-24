@@ -30,6 +30,7 @@ const _destination_tolerance := 0.1
 var _action: int = Action.IDLE
 
 var _debug_color := Color(randf(), randf(), randf(), 0.75)
+var _fatal_logged := false # One-shot guard to avoid per-frame Log.err spam on frozen persons
 
 func _ready() -> void:
 	walking_speed = randf_range(walking_speed, walking_speed+0.3)
@@ -62,6 +63,9 @@ func _handle_walk(delta: float) -> void:
 	# Handle next _destination point if required. if we change _destination type, exit.
 	match _destination:
 		Destination.NONE:
+			if not _fatal_logged:
+				Log.err("Some person has no _destination. Spawn failure?", self)
+				_fatal_logged = true
 			assert(false, "Some person has no _destination. Spawn failure?")
 			return
 		Destination.DOOR_OUTSIDE:
@@ -100,6 +104,9 @@ func _handle_walk(delta: float) -> void:
 			# Just walk around and wait for the train
 			if not _attached_station:
 				# Something gone really bad
+				if not _fatal_logged:
+					Log.err("Person has no attached station while STATION_IDLE", self)
+					_fatal_logged = true
 				assert(false)
 				return
 			if _destination_path.is_empty():
@@ -184,8 +191,10 @@ func is_assigned_door_open() -> bool:
 
 # Called by train/wagon when arrived to station
 func arriving_to_station(current_station: Node) -> void:
+	Log.verbose("Person unboarding at station %s" % current_station.name, self)
 	var door_info: Array = _attached_wagon.get_route_from_seat_to_door(_attached_seat)
 	if door_info.is_empty():
+		Log.err("Unable to unboard at the station. Side mismatch?", self)
 		assert(false, "Unable to unboard at the station. Side mismatch?")
 		return
 
@@ -235,6 +244,8 @@ func try_leave_current_wagon() -> bool:
 	var route_path: Array = _attached_station.register_person(self)
 	global_transform.origin = old_position
 
+	if route_path.is_empty():
+		Log.err("register_person returned an empty path when leaving wagon", self)
 	assert(len(route_path) > 0)
 	_destination_path.append_array(route_path)
 	_destination = Destination.STATION
@@ -260,13 +271,17 @@ func navigate_to_assigned_seat() -> void:
 
 
 func spawn_at_station(station: Node3D) -> void:
+	Log.verbose("Person spawned at station %s" % station.name, self)
 	_attached_station = station
 	var route_info: Array = _attached_station.register_person(self)
+	if route_info.is_empty():
+		Log.err("register_person returned an empty path at spawn", self)
 	assert(len(route_info) > 0)
 	global_transform.origin = route_info.back()
 
 
 func despawn() -> void:
+	Log.verbose("Person despawned", self)
 	if _attached_station and _attached_station.is_person_registered(self):
 		_attached_station.deregister_person(self)
 	if _attached_wagon and _attached_wagon.is_person_registered(self):

@@ -22,6 +22,7 @@ func init() -> void:
 		return
 
 	scenario = Root.current_scenario.get_file().get_basename()
+	Log.info("Running Safety Tutorial scenario '%s'!" % scenario, self)
 	world = find_parent("World")
 	player = world.get_node("Players/Player")
 
@@ -35,6 +36,14 @@ func init() -> void:
 	player.command = 0
 	player.soll_command = 0
 	player.reverser = ReverserState.FORWARD
+	# The fiche (and this script's driving steps) expect combined arrow-key
+	# control. JFR1_Red.tscn ships control_type = SEPARATE; with the default
+	# brakeRoll = -1 that locks soll_command at full brake (blockedAcceleration
+	# latch) and the train can never move. Force the combined mode so acc+ is
+	# the only input needed, like TutorialScript does for "The Basics".
+	player.control_type = player.ControlType.COMBINED
+	player.accRoll = 0
+	player.brakeRoll = 0
 
 	if player != null and scenario == "SiFa":
 		Log.info("Running Sifa Scenario!", self)
@@ -193,6 +202,7 @@ func send_message(delta: float) -> void:
 
 
 func next_step() -> void:
+	Log.verbose("Safety tutorial step %d -> %d" % [step, step + 1], self)
 	step += 1
 	message_sent = false
 	send_message_timer = 0

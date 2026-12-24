@@ -127,6 +127,7 @@ func update_parallel_rail_settings() -> void:
 		length = parallel_rail.length * ((radius)/(parallel_rail.radius))
 	position = parallel_rail.get_shifted_pos_at_distance(0, distance_to_parallel_rail) ## Hier verstehe ich das minus nicht
 	rotation.y = parallel_rail.rotation.y
+	Log.verbose("%s: parallel rail settings applied (radius=%.1f, length=%.1f)" % [name, radius, length], self)
 
 
 func _update() -> void:
@@ -201,10 +202,13 @@ func unload_visible_instance() -> void:
 		$MultiMeshInstance.queue_free()
 	if get_node_or_null("OverheadLine") != null:
 		$OverheadLine.queue_free()
+	var removed_count := 0
 	for track_object in track_objects:
 		if is_instance_valid(track_object):
 			track_object.queue_free()
+			removed_count += 1
 	track_objects.clear()
+	Log.verbose("%s: visible instance unloaded (%d track objects removed)" % [name, removed_count], self)
 
 
 func update() -> void:

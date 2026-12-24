@@ -16,6 +16,7 @@ var player: LTSPlayer
 var acceleration_sound_index = 1 # 0: Transistion from 1 to 2. 1: accleration1. 2: acceleration2
 
 func _ready() -> void:
+	Log.verbose("AdvancedEngineSound initialized for %s" % wagon.name, self)
 	$Idle.stream = engine_idle
 	$Acceleration1.stream = acceleration_1
 	$Acceleration2.stream = acceleration_2
@@ -57,9 +58,11 @@ func _process(delta) -> void:
 	### Control acceleration_sound_index
 	var speed = Math.speed_to_kmh(player.speed)
 	if speed > 10 and acceleration_sound_index == 1:
+		Log.verbose("Acceleration sound transition start (index 1 -> 0), speed=%s" % speed, self)
 		acceleration_sound_index = 0
 		acceleration_timer = 0.0
 	if speed < 9 and acceleration_sound_index == 2:
+		Log.verbose("Acceleration sound back to stage 1 (index 2 -> 1), speed=%s" % speed, self)
 		acceleration_sound_index = 1
 
 	### Acceleration Mixing:

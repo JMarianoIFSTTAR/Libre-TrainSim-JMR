@@ -71,6 +71,8 @@ func set_waiting_persons(count: int) -> void:
 func handle_persons() -> void:
 	if platform_side == PlatformSide.NONE:
 		return
+	if rail == null:
+		Log.err("%s: handle_persons with null rail" % name, self)
 	assert(rail != null)
 
 	if rail.visible and _attached_persons.size() < waitingPersonCount:
@@ -134,6 +136,8 @@ func is_person_registered(person: Node3D) -> bool:
 
 
 func deregister_person(personToDelete: Node3D) -> void:
+	if not _attached_persons.has(personToDelete):
+		Log.err("%s: Trying to deregister unknown Person" % name, self)
 	assert(_attached_persons.has(personToDelete), "Trying to deregister unknown Person")
 	_attached_persons.erase(personToDelete)
 	# Reduce waiting person count to prevent spawning new persons

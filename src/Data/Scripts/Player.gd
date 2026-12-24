@@ -1195,6 +1195,8 @@ func get_closest_door_to_position(position: Vector3, doors_array: Array) -> int:
 func auto_open_doors_at_station() -> void:
 	if not current_station_node:
 		return
+	if not is_instance_valid(current_station_node):
+		Log.err("current_station_node is freed at auto_open_doors_at_station", self)
 	assert(is_instance_valid(current_station_node))
 	match current_station_node.platform_side:
 		PlatformSide.NONE:
@@ -1367,6 +1369,8 @@ func spawnWagons() -> void:
 
 	# Right now we are assuming that all doors works same way, so we track only first wagon
 	# Connect to first
+	if wagonsI.is_empty():
+		Log.err("No wagons spawned for player, cannot connect doors", self)
 	assert(not wagonsI.is_empty())
 	door_left = wagonsI[0].door_left
 	door_right = wagonsI[0].door_right

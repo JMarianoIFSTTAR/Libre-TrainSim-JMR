@@ -35,7 +35,7 @@ func _unhandled_input(event) -> void:
 				if _is_microsoft_vendor(event.device):
 					last_control_type = ControlType.XBox
 				else:
-					print("Unknown input device (Please report): ", Input.get_joy_guid(event.device))
+					Log.warn("Unknown input device (Please report): %s" % Input.get_joy_guid(event.device), self)
 					last_control_type = ControlType.Joypad
 		emit_signal("control_type_changed")
 

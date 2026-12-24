@@ -42,6 +42,7 @@ func _unhandled_input(_event) -> void:
 
 var messages: int = 0
 func send_message(text: String, actions := []) -> void:
+	Log.verbose("HUD transient message (%d actions): %s" % [actions.size(), text], self)
 	message_label.set_text_with_actions(text, actions)
 	$Bling.play()
 	if messages == 0:

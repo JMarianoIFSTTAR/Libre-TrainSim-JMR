@@ -32,6 +32,8 @@ var world: Node
 
 
 func initalize() -> void:
+	if player == null:
+		Log.err("%s: initalize called without a player" % name, self)
 	assert(player != null)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	if cabinMode:
@@ -253,6 +255,7 @@ func _animate_side_door(animation: AnimationPlayer, sound: AudioStreamPlayer3D, 
 		if sound and not sound.playing:
 			sound.play()
 		return true
+	Log.err("%s: door animation requested while another is playing" % name, self)
 	assert(false, "Animations should be requested only when appropriate")
 	return false
 
@@ -398,6 +401,7 @@ func get_route_from_seat_to_door(seat: Node3D) -> Array:
 	var possible_doors := []
 	match player.current_station_node.platform_side:
 		PlatformSide.NONE:
+			Log.err("Train should not try to unboard persons at PlatformSide.NONE station", self)
 			assert(false, "Train should not try to unboard persons at PlatformSide.NONE station")
 		PlatformSide.LEFT:
 			possible_doors.append_array(leftDoors)
@@ -430,6 +434,8 @@ func is_person_registered(person: Node3D) -> bool:
 
 
 func deregister_person(person_node: Node3D) -> void:
+	if not _attached_persons.has(person_node):
+		Log.err("%s: Trying to deregister unknown Person" % name, self)
 	assert(_attached_persons.has(person_node), "Trying to deregister unknown Person")
 	seats_free.append(_attached_persons[person_node])
 	_attached_persons.erase(person_node)

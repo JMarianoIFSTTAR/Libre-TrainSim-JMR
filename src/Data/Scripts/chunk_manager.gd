@@ -57,10 +57,14 @@ func is_position_in_loaded_chunk(position: Vector3):
 
 
 func _ready():
-	assert(world != null)
+	if world == null:
+		Log.err("ChunkManager: world is null at _ready, cannot initialize chunk management.", self)
+		return
 	if Root.Editor:
 		editor = find_parent("Editor")
-		assert(editor != null)
+		if editor == null:
+			Log.err("ChunkManager: running in editor but no Editor node found, skipping editor setup.", self)
+			return
 		_test_position_calc()
 
 	_dir = DirAccess.open("res://")
@@ -104,7 +108,9 @@ func _order_rails_by_chunk():
 
 
 func _process(_delta: float):
-	assert(world != null)
+	if world == null:
+		Log.err("ChunkManager: world is null in _process, skipping frame.", self)
+		return
 
 	# get position of active camera
 	var position_provider = get_viewport().get_camera_3d()
@@ -346,9 +352,8 @@ func _test_position_calc() -> void:
 		Vector3(-700, 0, -700),
 	])
 
-	Log.warn("Running position test", self)
-
 	for case in cases:
-		printt(case, position_to_chunk(case))
+		Log.verbose("position_to_chunk(%s) = %s" % [case, position_to_chunk(case)], self)
 
-	print(Vector3() == position_to_chunk(Vector3(-499, 0, 152)))
+	Log.verbose("chunk origin wrap check (Vector3(0,0,0) == position_to_chunk(Vector3(-499,0,152))): %s" \
+			% (Vector3() == position_to_chunk(Vector3(-499, 0, 152))), self)

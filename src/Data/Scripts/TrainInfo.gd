@@ -4,7 +4,12 @@ var red: Texture = preload("res://Data/Misc/DotRed.png")
 var green: Texture = preload("res://Data/Misc/DotGreen.png")
 var orange: Texture = preload("res://Data/Misc/DotOrange.png")
 
+var _logged_context: bool = false
+
 func update_info(player: LTSPlayer) -> void:
+	if not _logged_context:
+		Log.verbose("TrainInfo panel active for %s" % player.name, self)
+		_logged_context = true
 	if player.engine:
 		$ScrollContainer/VBoxContainer/Engine/dot.texture = green
 	else:

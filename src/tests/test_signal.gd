@@ -115,3 +115,56 @@ func test_reset_delegates_to_red() -> void:
 	assert_int(s.status).is_equal(SignalStatus.RED)
 	assert_int(s.signal_free_time).is_equal(-1)
 	assert_float(s.speed).is_equal(-1.0)
+
+
+func test_get_type_is_signal() -> void:
+	var s := _a_signal(RailSignal.SignalType.COMBINED)
+	assert_str(s._get_type()).is_equal(RailLogicTypes.SIGNAL)
+
+
+func test_set_speed_stores_and_emits() -> void:
+	var s := _a_signal(RailSignal.SignalType.COMBINED)
+	_signal_events = 0
+	s.signal_changed.connect(Callable(self, "_on_signal_changed"))
+	s.set_speed(42.5)
+	assert_float(s.speed).is_equal_approx(42.5, 1e-4)
+	assert_int(_signal_events).is_equal(1)
+
+
+func test_set_warn_speed_stores_and_emits() -> void:
+	var s := _a_signal(RailSignal.SignalType.COMBINED)
+	_signal_events = 0
+	s.signal_changed.connect(Callable(self, "_on_signal_changed"))
+	s.set_warn_speed(33.0)
+	assert_float(s.warn_speed).is_equal_approx(33.0, 1e-4)
+	assert_int(_signal_events).is_equal(1)
+
+
+func test_give_signal_free_block_mode_turns_green() -> void:
+	var s := _a_signal(RailSignal.SignalType.COMBINED)
+	s.set_operation_mode(SignalOperationMode.BLOCK)
+	s.set_status(SignalStatus.RED)  # error path must not prevent release
+	s.give_signal_free()
+	assert_int(s.status).is_equal(SignalStatus.GREEN)
+
+
+func test_give_signal_free_station_mode_keeps_red() -> void:
+	var s := _a_signal(RailSignal.SignalType.COMBINED)
+	s.set_operation_mode(SignalOperationMode.STATION)
+	s.give_signal_free()
+	assert_int(s.status).is_equal(SignalStatus.RED)
+
+
+func test_set_data_applies_settings() -> void:
+	var s := _a_signal(RailSignal.SignalType.COMBINED)
+	var d := SignalSettings.new()
+	d.status = SignalStatus.GREEN
+	d.signal_free_time = 1234
+	d.speed = 60
+	d.operation_mode = SignalOperationMode.BLOCK
+	s.set_status(SignalStatus.RED)
+	s.set_data(d)
+	assert_int(s.status).is_equal(SignalStatus.GREEN)
+	assert_int(s.signal_free_time).is_equal(-1)  # BLOCK mode resets the timer
+	assert_float(s.speed).is_equal_approx(60.0, 1e-4)
+	assert_int(s.operation_mode).is_equal(SignalOperationMode.BLOCK)

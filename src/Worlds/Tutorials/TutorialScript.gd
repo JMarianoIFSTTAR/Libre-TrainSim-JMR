@@ -15,7 +15,10 @@ func _ready() -> void:
 
 	await get_tree().process_frame
 	player = world.get_node("Players/Player")
+	if player == null:
+		Log.err("TutorialScript: player node missing under World/Players/Player", self)
 	assert(player)
+	Log.verbose("TutorialScript: scenario '%s'" % (world.current_scenario.resource_path.get_file().get_basename() if world.current_scenario else "<none>"), self)
 	if world.current_scenario == THE_BASICS:
 		Root.EasyMode = true
 		player.control_type = player.ControlType.COMBINED
@@ -94,7 +97,7 @@ func basics() -> void:
 		9:
 			# message: Hint: If you don't know further on at any time or you just want to enjoy the ride, press 'ctr' + 'a' to activate the autopilot.
 			message = TranslationServer.translate("TUTORIAL_0_11")
-			print(player.whole_train_in_station)
+			Log.verbose("Tutorial step 9: whole_train_in_station=%s" % player.whole_train_in_station, self)
 			if is_zero_approx(player.speed) and player.current_station_table_entry.station_name == "Tutorialbach" and player.whole_train_in_station:
 				next_step()
 		10:
@@ -232,6 +235,7 @@ func send_message(delta: float) -> void:
 
 
 func next_step() -> void:
+	Log.verbose("Tutorial step %d -> %d" % [step, step + 1], self)
 	step += 1
 	message_sent = false
 	send_message_timer = 0

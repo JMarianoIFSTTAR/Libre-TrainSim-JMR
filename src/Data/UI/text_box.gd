@@ -8,6 +8,7 @@ var _previous_mouse_mode: int
 
 
 func message(text: String) -> void:
+	Log.verbose("TextBox message: %s" % text, self)
 	_previous_mouse_mode = Input.get_mouse_mode()
 	assert(_previous_mouse_mode != null)
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
@@ -19,6 +20,7 @@ func message(text: String) -> void:
 
 
 func _on_Ok_pressed():
+	Log.verbose("TextBox closed by OK", self)
 	visible = false
 	Root.set_game_pause("message", false)
 	Input.set_mouse_mode(_previous_mouse_mode)

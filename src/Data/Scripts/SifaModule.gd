@@ -21,6 +21,7 @@ func _on_settings_changed() -> void:
 
 	# If the train is an ai train, the "Player" node can't be found and player is null => disable Sifa
 	is_sifa_enabled = (not Root.EasyMode) and jSettings.get_sifa() and player != null
+	Log.verbose("%s: Sifa %s (EasyMode=%s, setting=%s, player_found=%s)." % [name, "enabled" if is_sifa_enabled else "disabled", Root.EasyMode, jSettings.get_sifa(), player != null], self)
 	set_process(is_sifa_enabled)
 	set_process_unhandled_input(is_sifa_enabled)
 
@@ -29,6 +30,7 @@ func _on_settings_changed() -> void:
 # _force_enabled(false) = disabled
 func _force_enabled(is_enabled: bool) -> void:
 	is_sifa_enabled = is_enabled
+	Log.verbose("%s: Sifa force %s." % [name, "enabled" if is_enabled else "disabled"], self)
 	set_process(is_enabled)
 	set_process_unhandled_input(is_enabled)
 
@@ -49,6 +51,7 @@ func _unhandled_input(_event: InputEvent) -> void:
 		was_sifa_reset = true
 		stage = 0
 		release_emergency_brakes()
+		Log.verbose("%s: Sifa re-armed by driver." % name, self)
 
 
 var stage: int = 0
@@ -59,6 +62,7 @@ func _on_SifaTimer_timeout() -> void:
 	was_sifa_reset = false
 
 	stage = 1
+	Log.verbose("%s: Sifa stage 1: warning lamp." % name, self)
 
 	await $WarningTimer.timeout
 	if was_sifa_reset:
@@ -68,6 +72,7 @@ func _on_SifaTimer_timeout() -> void:
 
 	$SifaSound.play()
 	$WarningTimer.start()
+	Log.info("%s: Sifa stage 2: alarm sound." % name, self)
 
 	await $WarningTimer.timeout
 	if was_sifa_reset:
@@ -75,3 +80,4 @@ func _on_SifaTimer_timeout() -> void:
 
 	stage = 3
 	enable_emergency_brakes()
+	Log.warn("%s: Sifa stage 3: emergency brake!" % name, self)

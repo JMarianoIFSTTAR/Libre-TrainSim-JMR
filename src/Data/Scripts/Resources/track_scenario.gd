@@ -22,6 +22,8 @@ func _init() -> void:
 
 
 func is_route_playable(route_name: String) -> bool:
+	if not routes.has(route_name):
+		Log.err("Route '%s' not found in scenario" % route_name, self)
 	assert(routes.has(route_name))
 	return routes[route_name].is_playable
 

@@ -8,6 +8,7 @@ var player: LTSPlayer
 
 
 func _ready() -> void:
+	Log.verbose("EasyEngineSound initialized for %s" % wagon.name, self)
 	$Idle.stream = engine_idle
 	$Acceleration.stream = acceleration
 
