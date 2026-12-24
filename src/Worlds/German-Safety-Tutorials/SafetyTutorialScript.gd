@@ -156,6 +156,12 @@ func pzb(delta: float) -> void:
 		5:
 			message = tr("PZB_TUTORIAL_6") % InputHelper.make_strings_from_actions(["pzb_free"])
 			if pzb_module.pzb_mode & pzb_module.PZBMode.IDLE:
+				# E3 unblock: the next speed-relevant magnet (PZBMagnet4, 1000 Hz) is
+				# only active while its signal (Signal3) is ORANGE (PZBMagnet.gd).
+				# Without this, PZB stays IDLE after "pzb_free" and the 500 Hz magnet
+				# (PZBMagnet5) always triggers an illegal-free emergency brake, making
+				# the PZB_TUTORIAL_8 "_500Hz" step unreachable.
+				world.get_node("Signals/Signal3").set_status(SignalStatus.ORANGE)
 				next_step()
 		6:
 			message = tr("PZB_TUTORIAL_7")

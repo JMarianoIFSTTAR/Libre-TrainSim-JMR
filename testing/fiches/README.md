@@ -19,8 +19,8 @@ and `run_probe.sh` (world load / player spawn in Tutorials • Free Driving).
 | F-SIG-02 | Signal-Tutorial | HV-Form-Signals | `Signal-Tutorial/scenarios/HV-Form-Signals.tres` | Player | drive, signals | READY |
 | F-SIG-03 | Signal-Tutorial | HV-Light-Signals | `Signal-Tutorial/scenarios/HV-Light-Signals.tres` | Player | drive, signals | READY |
 | F-SIG-04 | Signal-Tutorial | KS-Signals | `Signal-Tutorial/scenarios/KS-Signals.tres` | Player | drive, signals | READY |
-| F-GST-01 | German-Safety-Tutorials | PZB | `German-Safety-Tutorials/scenarios/PZB.tres` | Player | PgDn, End, ↑ ↓ | READY |
-| F-GST-02 | German-Safety-Tutorials | SiFa | `German-Safety-Tutorials/scenarios/SiFa.tres` | Player | Space (SiFa) | READY |
+| F-GST-01 | German-Safety-Tutorials | PZB | `German-Safety-Tutorials/scenarios/PZB.tres` | Player | PgDn, End, ↑ ↓ | FAILED (retest) |
+| F-GST-02 | German-Safety-Tutorials | SiFa | `German-Safety-Tutorials/scenarios/SiFa.tres` | Player | Space (SiFa) | PASSED |
 
 Statuses: `DRAFT → READY → IN PROGRESS → PASSED / FAILED / BLOCKED`.
 

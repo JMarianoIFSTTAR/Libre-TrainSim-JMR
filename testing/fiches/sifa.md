@@ -13,7 +13,7 @@
 | Start time | 12:00 (`interval_start = 43200`) |
 | Control mode | COMBINED, forced by script (`SafetyTutorialScript.gd:44-46`: `control_type = ControlType.COMBINED`, `accRoll = 0`, `brakeRoll = 0`) — fixes JFR1_Red's default `control_type = 1` (SEPARATE) |
 | Est. duration | ~15 min |
-| Status | READY |
+| Status | PASSED |
 | Related automation | none (tutorial flow is scripted in `Worlds/German-Safety-Tutorials/SafetyTutorialScript.gd`) |
 
 ## Objective

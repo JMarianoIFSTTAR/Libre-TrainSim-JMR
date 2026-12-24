@@ -13,7 +13,7 @@
 | Start time | 12:00 (`interval_start = 43200`) |
 | Control mode | COMBINED (unchanged by script) |
 | Est. duration | ~20 min |
-| Status | READY |
+| Status | FAILED (retest) |
 | Related automation | none (tutorial flow is scripted in `Worlds/German-Safety-Tutorials/SafetyTutorialScript.gd`) |
 
 ## Objective
@@ -76,4 +76,5 @@ reverser forward, `speed = 120 km/h`, `currentSpeedLimit = 120`.
 
 | Date | Tester | Commit | Status | Deviations / notes | Evidence |
 |------|--------|--------|--------|--------------------|----------|
-| — | | | READY | | `testing/results/fiches/F-GST-01.md` |
+| 2026-12-24 | JMR | `d6ed8e5` | FAILED (retest needed) | Run PZB: attempt 1 failed 1000-Hz ack (warning without reason, see below); attempt 2 walked steps 0→7 (monitoring, 85 km/h, 700 m hidden, Signal2 green, `pzb_free`→IDLE) then **500-Hz overtake while PZB in IDLE** → `PZB_ILLEGAL_FREE` + `emergency_brake("500Hz without prior monitoring") speed=35.9 km/h` (reason logged OK). Tester quit via pause menu → steps 8-13 + auto menu return not exercised. **0 SCRIPT ERROR** both attempts; no `PZB_TUTORIAL_200`. **Gap found & FIXED:** `PZBModule.tscn` connected `AckTimer.timeout → method=emergency_brake` directly (no `reason` arg) so the ack-timeout warning logged without a reason. Fixed by routing through `_on_AckTimer_timeout()` → `emergency_brake("ack timeout")` (see `src/Data/Scripts/PZBModule.gd`, `PZBModule.tscn`); validated headless: 2 new `test_log.gd` cases + deep probe OK. | `testing/results/game.log` (11:51-11:58), `testing/results/game-pzb-2026-12-24.log` (archived) |
+| 2026-12-24 | JMR | working tree (`d6ed8e5`+) | FAILED (retest needed) | Run PZB (post-fix, E3 unblock live): steps 0→6 walked; `pzb_free`→IDLE (12:52:27) then **PZBMagnet4 passed active (1000 Hz) at 12:52:42** → E3 unblock confirmed live (Signal3 ORANGE, magnet active). Tester missed the re-ack (no PgDn, 111.9 km/h) → **4 s AckTimer timeout** at 12:52:46 → `emergency_brake (reason: ack timeout)` logged **with named reason** (AckTimer fix proven live, backtrace `_on_AckTimer_timeout` → `emergency_brake`). Steps 8-13 + auto menu return still not exercised; **0 SCRIPT ERROR**; no `PZB_TUTORIAL_100/200`. Remaining risk: re-ack on PZBMagnet4 is required for the 500-Hz step (tutorial now unblocked; a clean run with PgDn held at the second 1000 Hz should reach `_500Hz`). | `testing/results/game-pzb2-2026-12-24.log` (archived, sha256 `2817e0de…`) |
