@@ -11,7 +11,7 @@
 | Route | Player |
 | Train | JFR1_Red |
 | Start time | 12:00 (`interval_start = 43200`) |
-| Control mode | COMBINED (unchanged by script) |
+| Control mode | COMBINED, forced by script (`SafetyTutorialScript.gd:44-46`: `control_type = ControlType.COMBINED`, `accRoll = 0`, `brakeRoll = 0`) — fixes JFR1_Red's default `control_type = 1` (SEPARATE) |
 | Est. duration | ~15 min |
 | Status | READY |
 | Related automation | none (tutorial flow is scripted in `Worlds/German-Safety-Tutorials/SafetyTutorialScript.gd`) |
@@ -66,8 +66,24 @@ step 4 — during steps 1–3 pressing Space has no effect, by design.
 - [ ] Space resets the system (stage 0) and releases the emergency brake.
 - [ ] Automatic return to main menu works.
 
+## Spec conformance (see `Documentation/Sifa/`)
+
+The game implements the German **Zeit-Zeit-Sifa**: 30 s → optical hint, +2.5 s →
+warning sound, +2.5 s → emergency brake (held until re-arm), active above
+3 km/h. Specification and full traceability matrix: `Documentation/Sifa/`.
+
+Two documented deviations (all permissive/didactic, no blocker):
+
+- **E1 — re-arm without traction-controller-to-zero**: the real spec releases
+  the brake only after the pedal is released *and re-operated* plus the
+  Fahrschalter is returned to zero once; the game frees the brake on the
+  `SiFa` button press alone (`SifaModule.gd:53`).
+- **E2 — activation threshold 3 km/h vs EBO § 28(1) Nr. 6 (20 km/h)**:
+  the game follows general practice (> 3 km/h) rather than the German legal
+  minimum engagement speed — stricter, and needed for the tutorial.
+
 ## Result log
 
 | Date | Tester | Commit | Status | Deviations / notes | Evidence |
 |------|--------|--------|--------|--------------------|----------|
-| — | | | READY | | `testing/results/fiches/F-GST-02.md` |
+| 2026-12-24 | JMR | `d09969a` | PASS | Headless probe (3 phases: drive → escalate → re-arm) PROBE OK; live run: steps 0→6, escalation 1→2→3, re-arm ×2, « Félicitations, vous avez fini le tutoriel sur le Sifa. », return to menu, `GAME EXIT 0`; **0 SCRIPT ERROR**. Deviations E1/E2 above. | `testing/results/probe_sifa_drive.log`, `testing/results/game.log` |
