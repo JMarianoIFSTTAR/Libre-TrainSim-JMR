@@ -19,7 +19,7 @@ Stable numbering: identifiers already referenced elsewhere are kept (T10, T12–
 - T14. Remove dead code and remaining Godot 3 examples (addon examples, `Test.wav`/`Test.ogg`, unused utilities).
 - T15. Normalize GDScript style (4-space indentation, typed signatures, `@onready`) on the migrated files.
 - T21. Restore mobile font autoscaling by designing an `AutoDynamicFont` equivalent (resolution-based sizes via `Theme.default_font_size`/`theme_override_font_sizes`), consistent with `MobileHUD.tscn` and the `screen_*` variables.
-- T27. Finish updating `Documentation/` (remaining Godot 3 → Godot 4 paths and terminology) and consolidate the build/run procedure (Nix + Mesa) into a single versioned script.
+- T27. Finish updating `Documentation/` (remaining Godot 3 → Godot 4 paths and terminology) so the modding docs match the fork's 4.7 layout.
 
 ## P3 — Optional
 

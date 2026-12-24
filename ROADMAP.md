@@ -15,11 +15,10 @@ Evolution outlook for the JMR fork of Libre Train Sim (Godot 4.7).
 ## 3. Repository hygiene and sustainability
 
 - R5 — Define an explicit policy for regenerable files (PNGs extracted from the `.gltf` files, font `.import` sidecars, orphan sidecars): a versioned regeneration script or an accepted Git-tracking decision, with documentation. Justification: 4 orphan `.import` sidecars and the regenerable PNGs make the repository state opaque for a new contributor.
-- R6 — Guarantee reproducibility of the Godot chain outside NixOS (Nix binary + Mesa drivers from the store) through a single documented and versioned launch script. Justification: `testing/run_game.sh` currently hard-codes a Nix-store Mesa path; it must be resolved on the fly and frozen in a single script so any contributor can reproduce the exact validated runtime.
 
 ## 4. Content and documentation
 
-- R7 — Keep the internal documentation aligned on Godot 4 (editor paths, terminology, build/run procedure) so it stays usable by contributors. Justification: most of `Documentation/` is now aligned (`AnimationSystem.md`, `LibreTrainSim_Trains.md`, `Documentation/Sifa/`); what remains is the consolidated build/run procedure (Nix + Mesa) and the residual 3.x wording.
+- R7 — Keep the internal documentation aligned on Godot 4 (editor paths, terminology, build/run procedure) so it stays usable by contributors. Justification: most of `Documentation/` is now aligned (`AnimationSystem.md`, `LibreTrainSim_Trains.md`, `Documentation/Sifa/`); the launch/build procedure is pinned by the flake and documented in the README, only residual 3.x wording remains in the modding docs.
 - R8 — Enrich the fork with demonstration content (trains, worlds, railway-safety tutorials) once driving is reliable. Justification: beyond the validated SiFa/PZB tutorials and migration learnings, the fork still ships no own content.
 
 ## 5. Mobile port

@@ -52,6 +52,7 @@ Demonstration/experimentation fork of Libre Train Sim (a railway driving simulat
   - `src/Trains/JFR1/` — the only tracked train (git-excluding the other trains/worlds is intentional, see `.gitignore`).
   - `src/addons/` — third-party Godot plugins (jTools, controller_icons, gdUnit4, debug_draw…), including the gdUnit4 test suite.
   - `src/tests/` — gdUnit4 test files (7 files, 77 cases); **must stay under `res://` so gdUnit4 can run them**.
+- `flake.nix` / `flake.lock` — reproducible Godot 4.7 + Mesa 26.3.2 runtime (pinned nixpkgs), used by the launch and validation scripts.
 - `testing/` — execution portal: `run_tests.sh` (gdUnit4), `run_probe.sh` (deep world probe), `run_probe_tutorial.sh`, `run_probe_sifa_drive.sh`, `run_game.sh` (windowed launch), `probes/` (5 versioned probes), `results/` (generated reports, git-ignored).
 - `.github/workflows/` — `validate.yml` (headless import + parse-check of every `.gd` + boot smoke of the main scene on Godot 4.7.2) and `export.yml` (Windows/Linux exports on Godot 4.7.2).
 - `Documentation/` — modding documentation (Markdown + PDF), aligned with the 4.7 fork (AnimationSystem.md and LibreTrainSim_Trains.md audited on 2026-12-23), plus the SiFa reference folder (`Documentation/Sifa/`: consolidated spec, spec↔code traceability, sources).
@@ -69,7 +70,17 @@ Demonstration/experimentation fork of Libre Train Sim (a railway driving simulat
 
 ### Launching (Nix)
 
-The Nix Godot binary cannot see the system GPU drivers (non-NixOS); Mesa must be provided from the Nix store:
+The Nix Godot binary cannot see the system GPU drivers (non-NixOS); Mesa must be provided from the Nix store. The fork ships a reproducible flake (`flake.nix` + `flake.lock`) pinning the validated toolchain (Godot 4.7.2 + Mesa 26.3.2):
+
+```bash
+# Preferred: pinned flake (same runtime for every contributor)
+./testing/run_game.sh                       # windowed Vulkan launch (menu)
+./testing/run_game.sh res://Worlds/Signal-Tutorial/Signal-Tutorial.tscn
+```
+
+`testing/run_game.sh` resolves Mesa with a cascade: **flake** (`nix build .#mesa`) → **channel** (`nix build nixpkgs#mesa`) → **known store path** (offline, 26.3.2). Other helper scripts (`run_tests.sh`, `run_probe*.sh`) use `nix shell nixpkgs#godot_4` directly.
+
+Manual equivalent:
 
 ```bash
 cd src && nix shell nixpkgs#godot_4 nixpkgs#mesa nixpkgs#vulkan-loader -c bash -c '
@@ -79,4 +90,4 @@ cd src && nix shell nixpkgs#godot_4 nixpkgs#mesa nixpkgs#vulkan-loader -c bash -
   godot --path .'
 ```
 
-First import: `nix shell nixpkgs#godot_4 -c godot --headless --path src --import`. For a windowed launch with the Vulkan driver setup handled for you, use `./testing/run_game.sh`.
+First import: `nix shell nixpkgs#godot_4 -c godot --headless --path src --import`.
