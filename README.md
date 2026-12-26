@@ -2,7 +2,7 @@
 
 > **⚠️ Disclaimer**
 >
-> This repository is a fork — **a migration of the game from Godot 3.6 to Godot 4.7.2** — whose code (GDScript, scripts, CI, supplementary documentation) was **to a very large extent produced with AI-assisted coding (via opencode)**. It strives to **follow the available technical documentation, including the railway documentation when publicly available** (official Libre Train Sim documentation, Godot 4 documentation, railway specifications) in order to remain **faithful to reality**; however, it is not a substitute for the official source code or for human review.
+> This repository is a fork — **a migration of the game from Godot 3.6 to Godot 4.7.2** — whose code (GDScript, scripts, CI, supplementary documentation) was **to a very large extent produced with AI-assisted coding (via opencode)**. It strives to **follow the available technical documentation, including the railway documentation when publicly available** (official Libre Train Sim documentation, Godot 4 documentation, railway specifications) in order to remain **faithful to reality**; however, it is not a substitute for the official source code or for human review, and **some bugs are certainly still present**.
 
 ![Banner](src/Data/Misc/banner/lts_banner_both.png)
 
