@@ -218,6 +218,9 @@ the natural templates for KVB:
 
 ## Related
 
+* **Consolidated requirement spec** (numbered requirements for a simulator or
+  digital twin of the KVB operating mode, with traceability to the sources):
+  [`spec-kvb.md`](spec-kvb.md).
 * Existing templates: `docs/Sifa/` (spec + traceability structure),
   `testing/fiches/pzb.md` and `testing/fiches/sifa.md`.
 * Roadmap: fits R8 (demonstration content) and R3 (traceability of safety
