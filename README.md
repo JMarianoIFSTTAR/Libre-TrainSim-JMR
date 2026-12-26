@@ -59,7 +59,7 @@ Demonstration/experimentation fork of Libre Train Sim (a railway driving simulat
 - `testing/` — execution portal: `run_tests.sh` (gdUnit4), `run_probe.sh` (deep world probe), `run_probe_tutorial.sh`, `run_probe_sifa_drive.sh`, `run_game.sh` (windowed launch), `probes/` (5 versioned probes), `results/` (generated reports, git-ignored).
 - `USER_GUIDE.md` — user manual: install/launch, controls, driving modes, step-by-step walkthrough of every shipped scenario.
 - `.github/workflows/` — `validate.yml` (headless import + parse-check of every `.gd` + boot smoke of the main scene on Godot 4.7.2) and `export.yml` (Windows/Linux exports on Godot 4.7.2).
-- `Documentation/` — modding documentation (Markdown + PDF), aligned with the 4.7 fork (AnimationSystem.md and LibreTrainSim_Trains.md audited on 2026-12-23), plus the SiFa reference folder (`Documentation/Sifa/`: consolidated spec, spec↔code traceability, sources).
+- `docs/` — modding documentation (Markdown + PDF), aligned with the 4.7 fork (AnimationSystem.md and LibreTrainSim_Trains.md audited on 2026-12-23), plus the SiFa reference folder (`docs/Sifa/`: consolidated spec, spec↔code traceability, sources).
 
 ### Status
 

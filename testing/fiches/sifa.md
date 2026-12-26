@@ -66,11 +66,11 @@ step 4 — during steps 1–3 pressing Space has no effect, by design.
 - [ ] Space resets the system (stage 0) and releases the emergency brake.
 - [ ] Automatic return to main menu works.
 
-## Spec conformance (see `Documentation/Sifa/`)
+## Spec conformance (see `docs/Sifa/`)
 
 The game implements the German **Zeit-Zeit-Sifa**: 30 s → optical hint, +2.5 s →
 warning sound, +2.5 s → emergency brake (held until re-arm), active above
-3 km/h. Specification and full traceability matrix: `Documentation/Sifa/`.
+3 km/h. Specification and full traceability matrix: `docs/Sifa/`.
 
 Two documented deviations (all permissive/didactic, no blocker):
 

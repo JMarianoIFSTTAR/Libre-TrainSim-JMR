@@ -261,7 +261,7 @@ JFR1_Red → Easy Mode **OFF**.
 Implemented per the German *Zeit-Zeit-Sifa*: **30 s** → optical hint, **+2.5 s**
 → warning sound, **+2.5 s** → emergency brake (held until re-armed); active
 above **3 km/h**. Specification and full spec↔code traceability:
-[`Documentation/Sifa/`](Documentation/Sifa/README.md).
+[`docs/Sifa/`](docs/Sifa/README.md).
 
 Two documented, permissive deviations (E1: the brake is freed on the SiFa
 button press alone, without the traction-controller-to-zero dance; E2:
@@ -313,7 +313,7 @@ indicator and speed restrictions.
 - [`testing/fiches/README.md`](testing/fiches/README.md) — fiche inventory,
   shared prerequisites, key reference, and how results are recorded.
 - [`testing/README.md`](testing/README.md) — test suite and probe scripts.
-- [`Documentation/`](Documentation/) — technical / modding documentation
+- [`docs/`](docs/) — technical / modding documentation
   (trains, animation system, SiFa specification and sources).
 - [Libre Train Sim wiki](https://github.com/Libre-TrainSim/Libre-TrainSim/wiki)
   — official documentation (modding-oriented).

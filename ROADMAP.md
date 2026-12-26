@@ -9,7 +9,7 @@ Evolution outlook for the JMR fork of Libre Train Sim (Godot 4.7).
 
 ## 2. Code quality and traceability
 
-- R3 — Extend upstream/downstream traceability (specification ↔ code ↔ test) to the critical driving modules, verifiable by running the test engine. Justification: a spec-to-code traceability matrix exists for SiFa (`Documentation/Sifa/traceability.md`); the `Player`/`Rail`/`PZB`/`SiFa` modules are railway-safety relevant and behaviour without a test must not be considered validated.
+- R3 — Extend upstream/downstream traceability (specification ↔ code ↔ test) to the critical driving modules, verifiable by running the test engine. Justification: a spec-to-code traceability matrix exists for SiFa (`docs/Sifa/traceability.md`); the `Player`/`Rail`/`PZB`/`SiFa` modules are railway-safety relevant and behaviour without a test must not be considered validated.
 - R4 — Guarantee behavioural parity between windowed rendering and headless mode through a dedicated validation (identical driving-state captures, absence of render-specific errors). Justification: errors invisible in headless mode were revealed by the windowed launch; parity must become a systematic validation criterion.
 
 ## 3. Repository hygiene and sustainability
@@ -18,7 +18,7 @@ Evolution outlook for the JMR fork of Libre Train Sim (Godot 4.7).
 
 ## 4. Content and documentation
 
-- R7 — Keep the internal documentation aligned on Godot 4 (editor paths, terminology, build/run procedure) so it stays usable by contributors. Justification: most of `Documentation/` is now aligned (`AnimationSystem.md`, `LibreTrainSim_Trains.md`, `Documentation/Sifa/`); the launch/build procedure is pinned by the flake and documented in the README, only residual 3.x wording remains in the modding docs.
+- R7 — Keep the internal documentation aligned on Godot 4 (editor paths, terminology, build/run procedure) so it stays usable by contributors. Justification: most of `docs/` is now aligned (`AnimationSystem.md`, `LibreTrainSim_Trains.md`, `docs/Sifa/`); the launch/build procedure is pinned by the flake and documented in the README, only residual 3.x wording remains in the modding docs.
 - R8 — Enrich the fork with demonstration content (trains, worlds, railway-safety tutorials) once driving is reliable. Justification: beyond the validated SiFa/PZB tutorials and migration learnings, the fork still ships no own content.
 - R10 — Keep the user documentation (`USER_GUIDE.md`) aligned with the fiche-based validation chain and grow it as demonstration content ships. Justification: the fork now includes a consolidated user manual; as a usage contract it must stay consistent with the fiches (`testing/fiches/`) and with the content additions planned in R8.
 
