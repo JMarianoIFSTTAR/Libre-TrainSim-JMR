@@ -1,5 +1,9 @@
 # Libre-TrainSim-JMR
 
+> **⚠️ Disclaimer**
+>
+> This repository is a fork whose code (GDScript, scripts, CI, supplementary documentation) was **to a very large extent produced with AI-assisted coding**. It strives to **follow the available technical documentation** (official Libre Train Sim documentation, Godot 4 documentation, railway specifications) in order to remain **faithful to reality**; however, it is not a substitute for the official source code or for human review.
+
 ![Banner](src/Data/Misc/banner/lts_banner_both.png)
 
 [Libre Train Sim](https://libretrainsim.de) is a free and open source train driving simulator created using the Godot Engine. It is licensed under the [GPL v3 license](LICENSE).
