@@ -8,6 +8,7 @@ mkdir -p ../testing/results
 
 set +e
 nix shell nixpkgs#godot_4 -c bash -c '
+  set -o pipefail
   godot --headless --path . \
     -s res://addons/gdUnit4/bin/GdUnitCmdTool.gd \
     -a res://tests \
@@ -15,6 +16,6 @@ nix shell nixpkgs#godot_4 -c bash -c '
     --ignoreHeadlessMode \
     2>&1 | tee ../testing/results/tests.log | sed "s/\x1b\[[0-9;]*m//g"
 '
-GODOT_EXIT=${PIPESTATUS[0]}
+GODOT_EXIT=$?
 set -e
 exit "$GODOT_EXIT"
