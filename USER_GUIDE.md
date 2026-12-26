@@ -43,7 +43,7 @@ Then launch the game:
 ./testing/run_game.sh res://Worlds/Signal-Tutorial/Signal-Tutorial.tscn   # open a world directly
 ```
 
-The fork ships a single train (`JFR1_Red`) and four worlds:
+The fork ships the JFR1 train family (Red and Grey variants) and four worlds:
 
 | World | Scenarios |
 |-------|-----------|
@@ -63,7 +63,7 @@ All scenarios follow the same menu path:
 4. Route: **Player Route** (Tutorials) or **Player** (Signal-Tutorial and
    German-Safety-Tutorials)
 5. Time: **12:00** (every shipped scenario has `interval_start = 43200`)
-6. Train: **JFR1_Red** (the only tracked train in this fork)
+6. Train: **JFR1_Red** (the scenarios hard-code this variant; the fork tracks the whole JFR1 family, Red and Grey)
 7. **Easy Mode**: see below — the tutorials force it in some cases
 
 The menu checkbox matters:
