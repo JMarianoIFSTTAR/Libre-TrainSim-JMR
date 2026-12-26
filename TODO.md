@@ -1,7 +1,7 @@
 # TODO
 
 Corrective actions remaining on the JMR fork (Godot 4.7 migration and validation).
-Stable numbering: identifiers already referenced elsewhere are kept (T10, T12–T15, T17, T21); new items start at T28.
+Stable numbering: identifiers already referenced elsewhere are kept (T10, T12–T15, T17, T21); new items start at T30.
 
 ## P1 — Blocking fixes
 
@@ -21,6 +21,8 @@ Stable numbering: identifiers already referenced elsewhere are kept (T10, T12–
 - T21. Restore mobile font autoscaling by designing an `AutoDynamicFont` equivalent (resolution-based sizes via `Theme.default_font_size`/`theme_override_font_sizes`), consistent with `MobileHUD.tscn` and the `screen_*` variables.
 - T27. Finish updating `Documentation/` (remaining Godot 3 → Godot 4 paths and terminology) so the modding docs match the fork's 4.7 layout.
 - T28. Validate every walkthrough step of `USER_GUIDE.md` against the running game for the scenarios whose fiche is not yet PASSED (Free Driving, Advanced Train Driving, HV-Form, HV-Light, KS, PZB).
+- T30. Validate `JFR1_Grey` end-to-end: boot it (via a test scenario referencing it or a direct scene probe) with the headless probe and a windowed fiche run, and confirm 0 `SCRIPT ERROR` plus working doors, screens and sounds.
+- T31. Align `SpecificScriptingGrey.gd` with the Red cabin script: branch on `control_type` (drive the Acc/Brake rolls separately in SEPARATE mode) and add the `failed_scenario` guard.
 
 ## P3 — Optional
 
