@@ -1,10 +1,11 @@
 # KVB — perspective: a French KVB-controlled line
 
-> **Status:** perspective / design sketch — nothing implemented.
-> This document imagines what it would take to build a railway line operated
-> under the French **KVB** system in the JMR fork of Libre Train Sim, reusing
-> the patterns already proven by the PZB and SiFa implementations. No code was
-> modified to produce this document.
+> **Status:** perspective / design sketch for the **in-game** integration —
+> nothing of the game code was modified to produce this document.
+> The KVB operating mode has meanwhile been transposed as a **standalone,
+> headless-tested Godot module** (RefCounted classes, no interaction with the
+> game code): see [`module.md`](module.md) and
+> [`traceability.md`](traceability.md).
 
 ## 1. What KVB is (sourced)
 
