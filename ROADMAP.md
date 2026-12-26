@@ -20,6 +20,7 @@ Evolution outlook for the JMR fork of Libre Train Sim (Godot 4.7).
 
 - R7 — Keep the internal documentation aligned on Godot 4 (editor paths, terminology, build/run procedure) so it stays usable by contributors. Justification: most of `Documentation/` is now aligned (`AnimationSystem.md`, `LibreTrainSim_Trains.md`, `Documentation/Sifa/`); the launch/build procedure is pinned by the flake and documented in the README, only residual 3.x wording remains in the modding docs.
 - R8 — Enrich the fork with demonstration content (trains, worlds, railway-safety tutorials) once driving is reliable. Justification: beyond the validated SiFa/PZB tutorials and migration learnings, the fork still ships no own content.
+- R10 — Keep the user documentation (`USER_GUIDE.md`) aligned with the fiche-based validation chain and grow it as demonstration content ships. Justification: the fork now includes a consolidated user manual; as a usage contract it must stay consistent with the fiches (`testing/fiches/`) and with the content additions planned in R8.
 
 ## 5. Mobile port
 

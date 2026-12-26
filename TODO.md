@@ -1,7 +1,7 @@
 # TODO
 
 Corrective actions remaining on the JMR fork (Godot 4.7 migration and validation).
-Stable numbering: identifiers already referenced elsewhere are kept (T10, T12–T15, T17, T21); new items start at T22.
+Stable numbering: identifiers already referenced elsewhere are kept (T10, T12–T15, T17, T21); new items start at T28.
 
 ## P1 — Blocking fixes
 
@@ -20,7 +20,9 @@ Stable numbering: identifiers already referenced elsewhere are kept (T10, T12–
 - T15. Normalize GDScript style (4-space indentation, typed signatures, `@onready`) on the migrated files.
 - T21. Restore mobile font autoscaling by designing an `AutoDynamicFont` equivalent (resolution-based sizes via `Theme.default_font_size`/`theme_override_font_sizes`), consistent with `MobileHUD.tscn` and the `screen_*` variables.
 - T27. Finish updating `Documentation/` (remaining Godot 3 → Godot 4 paths and terminology) so the modding docs match the fork's 4.7 layout.
+- T28. Validate every walkthrough step of `USER_GUIDE.md` against the running game for the scenarios whose fiche is not yet PASSED (Free Driving, Advanced Train Driving, HV-Form, HV-Light, KS, PZB).
 
 ## P3 — Optional
 
 - T17. (Optional) Publish the `godot-3x-to-4x` skill as an upstream PR to `github.com/vl4dt/godot-skills`: first check compliance with the repository conventions (`lint-skills.sh`, `validate-skills.sh`, `verify.sh`).
+- T29. (Optional) Update `USER_GUIDE.md` (controls, launch paths, milestone tables) whenever the fiche inventory or the input layout changes.
