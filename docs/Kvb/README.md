@@ -34,30 +34,62 @@ an **on-board installation** and a **trackside installation**:
     switchable balises.
 
 **Supervision law:** the on-board computer computes **two speed curves** from
-the balise data. Crossing the **first curve** triggers an **audible alarm** on
-the visualizer urging the driver to slow down as early as possible; crossing
-the **second curve** triggers **emergency braking**.
+the balise data — on a distance/speed diagram the envelopes of minimum
+distances form **parabolas** (hence "the KVB curves"): an **alert curve**
+and a **control curve**. Crossing the **first curve** triggers an **audible
+alarm** on the visualizer urging the driver to slow down as early as possible,
+and if the speed has not sufficiently dropped the computer starts automatic
+stop **5 seconds later**; crossing the **second curve** triggers **emergency
+braking**. The concrete public thresholds (see `sources/godard-kvb.md`) are:
+
+* **Execution speeds** (*vitesses d'exécution*): exceeding the controlled speed
+  by **+5 km/h** → audible alarm; **+10 km/h** → automatic stop;
+* **Approach of a closed stop signal** (the deceleration curve is substituted
+  by an execution-speed control): **30 km/h** (alarm at 35, stop at 40) when
+  the signal is more than 200 m from the protected point, **10 km/h** (12.5 /
+  15) otherwise; the *PROX* balise communicates the restrictive character only
+  if the signal is still closed;
+* **Stop-signal crossing:** a zero execution speed of a non-permissive stop
+  signal triggers automatic stop.
 
 **Deployment & scope:** decided after the Argenton-sur-Creuse accident (1985)
-and accelerated after the accidents of 1986/1987 and Melun (1991), deployed
-from the early 1990s. Since the 2010s all traction units operating on the
-national network (except shunting vehicles) must be equipped: **more than
-5 000 units**. KVB can be installed punctually (sharp curves, temporary speed
-restrictions) or generalized (converging zones, electrified dead-end tracks) —
-unlike ETCS which needs about 100 km minimum to be worth it. The mobile unit
-sends **nothing back to the ground**; train location is tracked by separate
-systems (SNST, SAATC, SAATP…).
+and accelerated after the accidents of 1986/1987 and Melun (1991 — which
+triggered the second stage in 1992), deployed from the early 1990s in **two
+stages**: 1st stage (closed 1995) **5 000 signals** + **3 700 electric
+units**; 2nd stage (completed **2006**) **+11 100 signals** + **+1 888
+thermal units**, for a total programme cost of ≈ **1 041 M€ (2005), +24 %**
+over budget (CGPC figures). Recorded effectiveness (bilan LOTI): KVB
+intervened **7 300 times** against overspeed (2001–03); closed-signal
+violations dropped **≈ 38 %** (140 in 1993 → ~65 per year 1994–2006, **49 in
+2006**); no serious accident since Melun (1991). Since the 2010s all traction
+units operating on the national network (except shunting vehicles) must be
+equipped: **more than 5 000 units**. KVB can be installed punctually (sharp
+curves, temporary speed restrictions) or generalized (converging zones,
+electrified dead-end tracks) — unlike ETCS which needs about 100 km minimum to
+be worth it. The mobile unit sends **nothing back to the ground**; train
+location is tracked by separate systems (SNST, SAATC, SAATP…).
 
 **Overlay features (out of driving scope):** digital balises can inject
 BWC/LWC messages (toilet block/release at tunnel entrances), some trains read
 platform height and service side (EAS single-agent operation). KVB also replaced
 the early pre-announcement balises on 160–220 km/h sections.
 
-> Sources: French Wikipedia, *Contrôle de vitesse par balises* — fetched
-> 2026-12-26 via the REST summary API and the `explaintext` extracts API.
-> Detailed curve shapes and exact balise message formats are **not public** and
-> are **not** reported here; the game would implement a simplified, didactic
-> model (same spirit as the existing PZB, which states
+> Sources, fetched 2026-12-26, extracts kept in `sources/`:
+> * the official **CGPC avis n° 005721-01** — *bilan LOTI* of the KVB (March
+>   2008), the ministry's own evaluation of the programme
+>   (`sources/cgpc-loti-2008.md`,
+>   https://www.vie-publique.fr/files/rapport/pdf/084000322.pdf);
+> * the **Marc Godard** technical page (retired SNCF engineer, archived on the
+>   Wayback Machine) — the most precise public functional description,
+>   including the +5/+10 km/h and 30/10 km/h thresholds
+>   (`sources/godard-kvb.md`);
+> * **Retiveau, *La signalisation ferroviaire*** (1987) — the pre-KVB
+>   balise-repetition baseline (`sources/retiveau-1987.md`);
+> * French Wikipedia, *Contrôle de vitesse par balises* (REST summary +
+>   `explaintext` extracts API), kept as a secondary reference.
+> Exact SNCF curve parametrisation and balise telegram formats are **not
+> public** and are **not** reported here; the game would implement a
+> simplified, didactic model (same spirit as the existing PZB, which states
 > *"This is a simplified version of PZB"* — `src/Data/Scripts/PZBModule.gd:1-5`).
 
 ## 2. Why it maps well onto the fork
@@ -117,8 +149,9 @@ the natural templates for KVB:
    * **two-curve supervision**: on balise crossing (`RailLogic` signal,
      connected in the same style as `_on_passed_signal` in `PZBModule.gd:259`)
      store the telegram, then per frame extrapolate the target point and
-     compute the **control curve** and the **braking curve** (didactic linear
-     curves over distance/energy; exact SNCF curves are not public). Crossing
+     compute the **control curve** and the **braking curve** (didactic
+     parabola-shaped curves over distance/energy, in line with the public
+     principle; the exact SNCF parametrisation is not public). Crossing
      curve 1 → `send_message` + audible alarm + visualizer lamp; crossing
      curve 2 → `emergency_brake("overspeed")` through the shared
      `SafetySystem` channel;
@@ -167,8 +200,9 @@ the natural templates for KVB:
 
 ## 4. What is explicitly out of scope (didactic simulator)
 
-* Exact SNCF curve shapes, balise telegram formats and coding cabinet
-  protocols — **not public**; a transparently simplified model is used instead.
+* Exact SNCF curve **parametrisation**, balise telegram formats and coding
+  cabinet protocols — **not public**; the parabola *principle* is documented
+  but the game keeps a transparently simplified model.
 * Mobile-to-ground transmission (KVB emits nothing; nor would the game).
 * Overlay features: BWC/LWC toilet messages, platform-height reading, EAS
   service-side, SAATC/SAATP tracking.

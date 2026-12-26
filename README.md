@@ -72,26 +72,9 @@ Demonstration/experimentation fork of Libre Train Sim (a railway driving simulat
 - **Known residuals (outside migration scope)**: single image-fallback warning (no `screenshot.png` for the `Signal-Tutorial` and `German-Safety-Tutorials` worlds), 4 orphan `.import` sidecars (missing source file: `LibreTrainSimBanner.png`, `LibreTrainSimLogo.png`, `Resources/Sounds/AccelerationTransition.wav`, `Resources/Textures/wood floor 2.png`), `SiFa`/`map_center_player` binding conflict on Space.
 - **Git hygiene**: `src/.godot/` and `*.uid` ignored; only `.opencode/` and `src/reports/` remain untracked (generated locally, kept out of the repository on purpose).
 
-### Launching (Nix)
+### Launching
 
-The Nix Godot binary cannot see the system GPU drivers (non-NixOS); Mesa must be provided from the Nix store. The fork ships a reproducible flake (`flake.nix` + `flake.lock`) pinning the validated toolchain (Godot 4.7.2 + Mesa 26.3.2):
-
-```bash
-# Preferred: pinned flake (same runtime for every contributor)
-./testing/run_game.sh                       # windowed Vulkan launch (menu)
-./testing/run_game.sh res://Worlds/Signal-Tutorial/Signal-Tutorial.tscn
-```
-
-`testing/run_game.sh` resolves Mesa with a cascade: **flake** (`nix build .#mesa`) → **channel** (`nix build nixpkgs#mesa`) → **known store path** (offline, 26.3.2). Other helper scripts (`run_tests.sh`, `run_probe*.sh`) use `nix shell nixpkgs#godot_4` directly.
-
-Manual equivalent:
-
-```bash
-cd src && nix shell nixpkgs#godot_4 nixpkgs#mesa nixpkgs#vulkan-loader -c bash -c '
-  MESA=$(nix build nixpkgs#mesa --no-link --print-out-paths 2>/dev/null)
-  VK_ICD_FILENAMES=$MESA/share/vulkan/icd.d/intel_icd.x86_64.json \
-  LD_LIBRARY_PATH=$MESA/lib \
-  godot --path .'
-```
-
-First import: `nix shell nixpkgs#godot_4 -c godot --headless --path src --import`.
+All launch methods — **with or without Nix** — are consolidated in
+[`QUICKSTART.md`](QUICKSTART.md): prerequisites, first-run Godot import pass,
+windowed launch (main menu or a world directly), manual invocations, and the
+validation helpers (`run_tests.sh`, `run_probe*.sh`).

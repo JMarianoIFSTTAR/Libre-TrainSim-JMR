@@ -23,24 +23,17 @@
 
 ## 1. Quick start
 
-Prerequisites:
+> This guide assumes the fork is already **installed and initialised** (first
+> Godot import pass done, game window launches). If you still need to install
+> Godot, run the import pass or pick a launch method (with or without Nix),
+> read [`QUICKSTART.md`](QUICKSTART.md) first — it covers prerequisites, the
+> import pass, launching via the flake / `run_game.sh` / manually, direct
+> world launches, and the validation scripts.
 
-- [Nix](https://nixos.org/) with access to `nixpkgs` (the launch scripts use
-  `nix shell nixpkgs#godot_4`). A pinned, reproducible Godot 4.7.2 + Mesa
-  26.3.2 runtime is provided by the flake (`flake.nix`).
-- The game window needs a real display (Vulkan / Mesa ANV).
-
-First run — Godot import pass (required once per clean checkout):
-
-```bash
-nix shell nixpkgs#godot_4 -c godot --headless --path src --import
-```
-
-Then launch the game:
+Launch the game (windowed, main menu):
 
 ```bash
-./testing/run_game.sh                       # windowed launch, main menu
-./testing/run_game.sh res://Worlds/Signal-Tutorial/Signal-Tutorial.tscn   # open a world directly
+./testing/run_game.sh
 ```
 
 The fork ships the JFR1 train family (Red and Grey variants) and four worlds:
